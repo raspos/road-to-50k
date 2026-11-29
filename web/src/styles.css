@@ -459,6 +459,45 @@ input {
   border-bottom: 1px solid var(--rule);
 }
 
+/* Bar Chart Race Theater Container */
+.bar-race-stage {
+  position: relative;
+  width: 100%;
+  border-top: 2.5px solid var(--ink);
+  border-bottom: 2px solid var(--ink);
+  padding: 16px 0 12px;
+  margin-top: 8px;
+}
+
+.bar-race-year-watermark {
+  position: absolute;
+  right: 20px;
+  bottom: 24px;
+  font-family: var(--font-mono);
+  font-size: clamp(4.2rem, 9.5vw, 8.4rem);
+  font-weight: 700;
+  line-height: 0.9;
+  letter-spacing: -0.05em;
+  color: rgba(17, 19, 18, 0.14);
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.bar-race-kor-rank-tag {
+  position: absolute;
+  right: 24px;
+  bottom: calc(24px + clamp(4.2rem, 9.5vw, 8.4rem));
+  font-family: var(--font-mono);
+  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  font-weight: 700;
+  color: var(--green);
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+  text-align: right;
+}
+
 .ed-btn-group {
   display: flex;
   flex-wrap: wrap;

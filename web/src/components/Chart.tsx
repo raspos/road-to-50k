@@ -8,6 +8,7 @@ import {
   MarkPointComponent,
   MarkAreaComponent,
   LegendComponent,
+  GraphicComponent,
 } from "echarts/components";
 import { SVGRenderer } from "echarts/renderers";
 
@@ -22,33 +23,36 @@ echarts.use([
   MarkPointComponent,
   MarkAreaComponent,
   LegendComponent,
+  GraphicComponent,
   SVGRenderer,
 ]);
 
 export const PALETTE = {
-  bg: "#F9F6F0",
-  ink: "#121212",
-  inkSecondary: "#4A4843",
-  muted: "#7D7970",
-  rule: "#D8D2C5",
-  ruleLight: "#EAE4D8",
-  greenDeep: "#0B4F36",
-  greenAccent: "#12734E",
+  bg: "#F6F3EC",
+  ink: "#111312",
+  inkSecondary: "#3E423F",
+  muted: "#6E726E",
+  rule: "#CFC8B8",
+  ruleLight: "#E5DFD2",
+  greenDeep: "#084C33",
+  greenAccent: "#0C6E4B",
   greenMuted: "#688F7E",
-  crimson: "#A62626",
-  amber: "#9C6514",
-  slate: "#4E6172",
-  peerLine: "#ABA59A",
+  crimson: "#B82222",
+  amber: "#C06014",
+  slate: "#4B524E",
+  peerLine: "#9CA39E",
 };
 
 export default function Chart({
   option,
   height = 380,
   label,
+  notMerge = true,
 }: {
   option: echarts.EChartsCoreOption;
   height?: number;
   label: string;
+  notMerge?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const inst = useRef<echarts.ECharts | null>(null);
@@ -65,8 +69,8 @@ export default function Chart({
   }, []);
 
   useEffect(() => {
-    inst.current?.setOption(option, { notMerge: true });
-  }, [option]);
+    inst.current?.setOption(option, { notMerge });
+  }, [option, notMerge]);
 
   return <div ref={ref} style={{ width: "100%", height }} role="img" aria-label={label} />;
 }

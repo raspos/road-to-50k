@@ -10,11 +10,27 @@ import type {
 } from "./types";
 
 const KOR_COLOR = "#084C33";
-const PEER_DARK = "#5C635F";
-const PEER_MUTED = "#9CA39E";
+const PEER_DARK = "#4A524D";
+const PEER_MUTED = "#A3AAA5";
 const CRIMSON = "#B82222";
 
-const CORE_TRAJECTORY_PEERS = ["KOR", "USA", "JPN", "DEU", "SGP", "IRL", "CHE"];
+const COUNTRY_FLAGS: Record<string, string> = {
+  KOR: "🇰🇷",
+  USA: "🇺🇸",
+  JPN: "🇯🇵",
+  DEU: "🇩🇪",
+  GBR: "🇬🇧",
+  FRA: "🇫🇷",
+  ITA: "🇮🇹",
+  CHE: "🇨🇭",
+  SGP: "🇸🇬",
+  IRL: "🇮🇪",
+  DNK: "🇩🇰",
+  NLD: "🇳🇱",
+  AUS: "🇦🇺",
+  CAN: "🇨🇦",
+  ESP: "🇪🇸",
+};
 
 const DNA_SHOWCASE_NATIONS: {
   iso3: string;
@@ -238,13 +254,14 @@ function CoverSection({ hero, korRace }: { hero: HeroData; korRace: RaceCountry 
    02. THE RACE — 5만 달러를 향한 경주
    - Primary visual 1: Horizontal bar chart of Current GNI per capita with $50,000 line
    - Primary visual 2: Horizontal bar chart of Years from $30,000 to $50,000 (or years stagnant)
-   - Auxiliary visual 3: Long-term growth trajectory line chart (aligned at $30k t=0 or 1980-2025)
-     with Play/Pause and Year slider (auto-play OFF by default).
+   - Core dynamic feature: Animated Bar Chart Race (1980–2025) using EChartsrealtimeSort
+     with flags, direct labels, $50,000 line, distinct $50k+ vs <$50k styling,
+     giant bottom-right year watermark, Play / Pause / Replay / Speed (0.5x, 1x, 2x) / Year Slider (~30s at 1x).
    ============================================================================ */
 function RaceSection({ data }: { data: RoadTo50kDataset }) {
-  const [lineMode, setLineMode] = useState<"aligned_30k" | "year_1980">("aligned_30k");
-  const [playYear, setPlayYear] = useState<number>(2025);
+  const [raceYear, setRaceYear] = useState<number>(1980);
   const [isPlaying, setIsPlaying] = useState<boolean>(false);
+  const [speed, setSpeed] = useState<0.5 | 1 | 2>(1);
 
   const peers = useMemo(() => {
     return data.default_peers
@@ -252,27 +269,46 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
       .filter((c): c is RaceCountry => Boolean(c));
   }, [data]);
 
+  // Pre-index yearly official GNI per capita for each country (1980–2025)
+  const peerYearMaps = useMemo(() => {
+    const out: Record<string, Map<number, number>> = {};
+    for (const c of peers) {
+      out[c.iso3] = new Map(c.series_1980_2025.map((pt) => [pt.year, pt.gni_pc]));
+    }
+    return out;
+  }, [peers]);
+
+  // 46 years (1980..2025): 660ms per year at 1x speed = ~30.3 seconds full playback
+  const stepIntervalMs = Math.round(660 / speed);
+
   useEffect(() => {
     if (!isPlaying) return;
     const id = window.setInterval(() => {
-      setPlayYear((prev) => {
+      setRaceYear((prev) => {
         if (prev >= 2025) {
           setIsPlaying(false);
           return 2025;
         }
         return prev + 1;
       });
-    }, 100);
+    }, stepIntervalMs);
     return () => window.clearInterval(id);
-  }, [isPlaying]);
+  }, [isPlaying, stepIntervalMs]);
 
-  const togglePlay = () => {
+  const handlePlayPause = () => {
     if (isPlaying) {
       setIsPlaying(false);
     } else {
-      setPlayYear(1982);
+      if (raceYear >= 2025) {
+        setRaceYear(1980);
+      }
       setIsPlaying(true);
     }
+  };
+
+  const handleReplay = () => {
+    setRaceYear(1980);
+    setIsPlaying(true);
   };
 
   // Horizontal Bar Chart 1: Current GNI per capita ($ USD, 2025) with $50,000 reference line
@@ -281,7 +317,7 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
 
     return {
       animation: false,
-      grid: { top: 28, right: 110, bottom: 20, left: 86 },
+      grid: { top: 28, right: 110, bottom: 20, left: 102 },
       tooltip: {
         trigger: "axis",
         axisPointer: { type: "shadow" },
@@ -291,7 +327,7 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
         textStyle: { color: "#111312", fontSize: 13 },
         formatter: (p: any) => {
           const c = sorted[p[0].dataIndex];
-          return `<b>${c.name_ko}</b> (${c.latest_year})<br/>1인당 GNI: <b>${fmtUsd(c.latest_gni_pc, 0)}</b>`;
+          return `<b>${COUNTRY_FLAGS[c.iso3] ?? ""} ${c.name_ko}</b> (${c.latest_year})<br/>1인당 GNI: <b>${fmtUsd(c.latest_gni_pc, 0)}</b>`;
         },
       },
       xAxis: {
@@ -304,15 +340,15 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
       },
       yAxis: {
         type: "category",
-        data: sorted.map((c) => c.name_ko),
+        data: sorted.map((c) => `${COUNTRY_FLAGS[c.iso3] ?? ""} ${c.name_ko}`),
         inverse: true,
         axisLine: { lineStyle: { color: "#111312", width: 1.5 } },
         axisTick: { show: false },
         axisLabel: {
           fontFamily: "IBM Plex Sans KR",
           fontSize: 13,
-          fontWeight: (v: string) => (v === "한국" ? 800 : 600),
-          color: (v: string) => (v === "한국" ? KOR_COLOR : "#111312"),
+          fontWeight: (v: string) => (v.includes("한국") ? 800 : 600),
+          color: (v: string) => (v.includes("한국") ? KOR_COLOR : "#111312"),
         },
       },
       series: [
@@ -370,7 +406,7 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
           s.years_to_50k !== undefined ? s.years_to_50k : s.years_elapsed_since_30k ?? 0;
         return {
           iso: c.iso3,
-          name: c.name_ko,
+          name: `${COUNTRY_FLAGS[c.iso3] ?? ""} ${c.name_ko}`,
           years: yrs,
           first30: s.first_30k_year,
           first50: s.first_50k_year,
@@ -382,7 +418,7 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
 
     return {
       animation: false,
-      grid: { top: 28, right: 155, bottom: 20, left: 86 },
+      grid: { top: 28, right: 155, bottom: 20, left: 102 },
       tooltip: {
         trigger: "axis",
         axisPointer: { type: "shadow" },
@@ -418,8 +454,8 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
         axisLabel: {
           fontFamily: "IBM Plex Sans KR",
           fontSize: 13,
-          fontWeight: (v: string) => (v === "한국" ? 800 : 600),
-          color: (v: string) => (v === "한국" ? KOR_COLOR : "#111312"),
+          fontWeight: (v: string) => (v.includes("한국") ? 800 : 600),
+          color: (v: string) => (v.includes("한국") ? KOR_COLOR : "#111312"),
         },
       },
       series: [
@@ -459,173 +495,148 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
     };
   }, [peers]);
 
-  // Line Chart 3: Long-term Growth Trajectory (Only used for long-term trajectory)
-  const trajectoryOption = useMemo(() => {
-    const focusList = CORE_TRAJECTORY_PEERS.map((iso) => data.race.countries[iso]).filter(
-      (c): c is RaceCountry => Boolean(c)
-    );
+  // Compute Korea's current rank & GNI among the 14 comparison economies in raceYear
+  const korRaceStats = useMemo(() => {
+    const vals = peers
+      .map((c) => ({
+        iso: c.iso3,
+        val: peerYearMaps[c.iso3]?.get(raceYear) ?? 0,
+      }))
+      .sort((a, b) => b.val - a.val);
+    const korIdx = vals.findIndex((v) => v.iso === "KOR");
+    const korVal = vals[korIdx]?.val ?? 0;
+    const passed50kCount = vals.filter((v) => v.val >= 50000).length;
+    return {
+      rank: korIdx + 1,
+      total: vals.length,
+      gni: Math.round(korVal),
+      passed50kCount,
+    };
+  }, [peers, peerYearMaps, raceYear]);
 
-    if (lineMode === "aligned_30k") {
-      const maxOffset = Math.min(28, Math.max(4, Math.round(((playYear - 1980) / 45) * 28)));
-      const tValues = Array.from({ length: 29 }, (_, i) => i); // t = 0 .. +28 years after $30k
+  // Animated Bar Chart Race Option (ECharts realtimeSort)
+  const barRaceOption = useMemo(() => {
+    // Keep category array in a fixed canonical order so ECharts realtimeSort
+    // animates both bar length and vertical rank smoothly without losing series identity.
+    const categories = peers.map((c) => c.iso3);
 
-      const series = focusList.map((c) => {
-        const isKor = c.iso3 === "KOR";
-        const isJpn = c.iso3 === "JPN";
-        const map = new Map(c.aligned_30k.map((pt) => [pt.t, pt.gni_pc]));
-        return {
-          name: c.name_ko,
-          type: "line",
-          smooth: 0.2,
-          data: tValues.map((t) => (t <= maxOffset ? map.get(t) ?? null : null)),
-          showSymbol: false,
-          endLabel: {
-            show: true,
-            formatter: isKor ? `한국 (t+11년, $36.8k)` : c.name_ko,
-            fontFamily: "IBM Plex Sans KR",
-            fontSize: isKor ? 13 : 11.5,
-            fontWeight: isKor ? 800 : 600,
-            color: isKor ? KOR_COLOR : isJpn ? CRIMSON : PEER_DARK,
-          },
-          lineStyle: {
-            width: isKor ? 4.5 : isJpn ? 2.5 : 1.8,
-            color: isKor ? KOR_COLOR : isJpn ? CRIMSON : PEER_MUTED,
-          },
-          itemStyle: {
-            color: isKor ? KOR_COLOR : isJpn ? CRIMSON : PEER_MUTED,
-          },
-          z: isKor ? 10 : isJpn ? 5 : 2,
-          ...(isKor
-            ? {
-                markLine: {
-                  silent: true,
-                  symbol: "none",
-                  lineStyle: { color: CRIMSON, type: "dashed", width: 1.8 },
-                  label: {
-                    formatter: "$50,000 기준선",
-                    position: "insideStartTop",
-                    fontFamily: "IBM Plex Mono",
-                    fontSize: 11.5,
-                    fontWeight: 700,
-                    color: CRIMSON,
-                  },
-                  data: [{ yAxis: 50000 }],
-                },
-              }
-            : {}),
-        };
-      });
+    const barData = peers.map((c) => {
+      const rawVal = peerYearMaps[c.iso3]?.get(raceYear) ?? 0;
+      const val = Math.round(rawVal);
+      const isKor = c.iso3 === "KOR";
+      const above50k = val >= 50000;
 
       return {
-        animation: false,
-        grid: { top: 24, right: 135, bottom: 32, left: 56 },
-        tooltip: {
-          trigger: "axis",
-          backgroundColor: "#FFFFFF",
-          borderColor: "#111312",
-          borderWidth: 1,
-          textStyle: { color: "#111312", fontSize: 13 },
-          valueFormatter: (v: number | null) => (v !== null && v !== undefined ? fmtUsd(v, 0) : "—"),
+        name: c.iso3,
+        value: val,
+        itemStyle: {
+          color: isKor ? KOR_COLOR : above50k ? PEER_DARK : PEER_MUTED,
         },
-        xAxis: {
-          type: "category",
-          data: tValues.map((t) => `+${t}년`),
-          axisLine: { lineStyle: { color: "#111312" } },
-          axisLabel: { fontFamily: "IBM Plex Mono", fontSize: 11.5, color: "#3E423F" },
-        },
-        yAxis: {
-          type: "value",
-          min: 20000,
-          axisLabel: {
-            fontFamily: "IBM Plex Mono",
-            fontSize: 11.5,
-            color: "#3E423F",
-            formatter: (v: number) => `$${v / 1000}k`,
-          },
-          splitLine: { show: false },
-        },
-        series,
       };
-    } else {
-      const years = Array.from({ length: 2025 - 1980 + 1 }, (_, i) => 1980 + i);
-      const series = focusList.map((c) => {
-        const isKor = c.iso3 === "KOR";
-        const isJpn = c.iso3 === "JPN";
-        const map = new Map(c.series_1980_2025.map((pt) => [pt.year, pt.gni_pc]));
-        return {
-          name: c.name_ko,
-          type: "line",
-          smooth: 0.2,
-          data: years.map((y) => (y <= playYear ? map.get(y) ?? null : null)),
-          showSymbol: false,
-          endLabel: {
-            show: true,
-            formatter: isKor ? "한국 $36.8k" : c.name_ko,
-            fontFamily: "IBM Plex Sans KR",
-            fontSize: isKor ? 13 : 11.5,
-            fontWeight: isKor ? 800 : 600,
-            color: isKor ? KOR_COLOR : isJpn ? CRIMSON : PEER_DARK,
-          },
-          lineStyle: {
-            width: isKor ? 4.5 : isJpn ? 2.5 : 1.8,
-            color: isKor ? KOR_COLOR : isJpn ? CRIMSON : PEER_MUTED,
-          },
-          itemStyle: {
-            color: isKor ? KOR_COLOR : isJpn ? CRIMSON : PEER_MUTED,
-          },
-          z: isKor ? 10 : isJpn ? 5 : 2,
-          ...(isKor
-            ? {
-                markLine: {
-                  silent: true,
-                  symbol: "none",
-                  lineStyle: { color: CRIMSON, type: "dashed", width: 1.8 },
-                  label: {
-                    formatter: "$50,000 기준선",
-                    position: "insideStartTop",
-                    fontFamily: "IBM Plex Mono",
-                    fontSize: 11.5,
-                    fontWeight: 700,
-                    color: CRIMSON,
-                  },
-                  data: [{ yAxis: 50000 }],
-                },
-              }
-            : {}),
-        };
-      });
+    });
 
-      return {
-        animation: false,
-        grid: { top: 24, right: 110, bottom: 32, left: 56 },
-        tooltip: {
-          trigger: "axis",
-          backgroundColor: "#FFFFFF",
-          borderColor: "#111312",
-          borderWidth: 1,
-          textStyle: { color: "#111312", fontSize: 13 },
-          valueFormatter: (v: number | null) => (v !== null && v !== undefined ? fmtUsd(v, 0) : "—"),
+    // Dynamic max axis ceiling so $50,000 target line is always prominent and bars have room for labels
+    const currentMax = Math.max(...barData.map((d) => d.value), 55000);
+    const axisMax = Math.max(65000, Math.ceil((currentMax * 1.22) / 5000) * 5000);
+
+    const isoToCountry = Object.fromEntries(peers.map((c) => [c.iso3, c]));
+
+    return {
+      animation: true,
+      animationDuration: isPlaying ? stepIntervalMs : 500,
+      animationDurationUpdate: isPlaying ? stepIntervalMs : 450,
+      animationEasing: "linear" as const,
+      animationEasingUpdate: "linear" as const,
+      grid: { top: 32, right: 195, bottom: 24, left: 48 },
+      tooltip: {
+        trigger: "axis",
+        axisPointer: { type: "shadow" },
+        backgroundColor: "#FFFFFF",
+        borderColor: "#111312",
+        borderWidth: 1,
+        textStyle: { color: "#111312", fontSize: 13 },
+        formatter: (params: any) => {
+          const item = params[0];
+          const iso = item.name;
+          const c = isoToCountry[iso];
+          const val = item.value;
+          const status = val >= 50000 ? "$50,000 돌파" : `$50,000까지 -${fmtUsd(50000 - val, 0)}`;
+          return `<b>${COUNTRY_FLAGS[iso] ?? ""} ${c?.name_ko ?? iso} (${raceYear}년)</b><br/>1인당 GNI: <b>${fmtUsd(val, 0)}</b> (${status})`;
         },
-        xAxis: {
-          type: "category",
-          data: years,
-          axisLine: { lineStyle: { color: "#111312" } },
-          axisLabel: { fontFamily: "IBM Plex Mono", fontSize: 11.5, color: "#3E423F" },
+      },
+      xAxis: {
+        type: "value",
+        max: axisMax,
+        axisLine: { show: false },
+        axisTick: { show: false },
+        axisLabel: {
+          fontFamily: "IBM Plex Mono",
+          fontSize: 11.5,
+          color: "#6E726E",
+          formatter: (v: number) => `$${v / 1000}k`,
         },
-        yAxis: {
-          type: "value",
-          axisLabel: {
-            fontFamily: "IBM Plex Mono",
-            fontSize: 11.5,
-            color: "#3E423F",
-            formatter: (v: number) => `$${v / 1000}k`,
+        splitLine: { show: false },
+      },
+      yAxis: {
+        type: "category",
+        data: categories,
+        inverse: true,
+        max: 13, // Always display all 14 economies so Korea is always visible regardless of rank
+        axisLine: { lineStyle: { color: "#111312", width: 2 } },
+        axisTick: { show: false },
+        axisLabel: {
+          fontFamily: "IBM Plex Mono",
+          fontSize: 13,
+          fontWeight: 700,
+          color: (iso: string) => (iso === "KOR" ? KOR_COLOR : "#111312"),
+          formatter: (iso: string) => COUNTRY_FLAGS[iso] ?? iso,
+        },
+        animationDuration: 300,
+        animationDurationUpdate: isPlaying ? Math.round(stepIntervalMs * 0.85) : 350,
+      },
+      series: [
+        {
+          realtimeSort: true,
+          name: "1인당 GNI",
+          type: "bar",
+          barWidth: 26,
+          data: barData,
+          label: {
+            show: true,
+            position: "right",
+            distance: 8,
+            fontFamily: "IBM Plex Sans KR",
+            fontSize: 13.5,
+            fontWeight: 700,
+            color: "#111312",
+            formatter: (p: any) => {
+              const iso = p.name;
+              const c = isoToCountry[iso];
+              const flag = COUNTRY_FLAGS[iso] ?? "";
+              const valStr = fmtUsd(p.value, 0);
+              const badge = p.value >= 50000 ? " ★$50k+" : "";
+              return `${flag} ${c?.name_ko ?? iso}  ${valStr}${badge}`;
+            },
           },
-          splitLine: { show: false },
+          markLine: {
+            silent: true,
+            symbol: "none",
+            animation: false,
+            lineStyle: { color: CRIMSON, type: "dashed", width: 2.2 },
+            label: {
+              formatter: "목표 기준선 $50,000",
+              position: "start",
+              fontFamily: "IBM Plex Mono",
+              fontSize: 12,
+              fontWeight: 700,
+              color: CRIMSON,
+            },
+            data: [{ xAxis: 50000 }],
+          },
         },
-        series,
-      };
-    }
-  }, [data, lineMode, playYear]);
+      ],
+    };
+  }, [peers, peerYearMaps, raceYear, isPlaying, stepIntervalMs]);
 
   return (
     <section className="ed-section" id="race">
@@ -634,14 +645,14 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
           <span className="ed-sec-kicker">02 · THE RACE</span>
           <h2 className="ed-sec-title">5만 달러를 향한 경주</h2>
         </div>
-        <span className="ed-sec-unit">단위: 시장환율 명목 GNI (US$, 2025)</span>
+        <span className="ed-sec-unit">단위: 시장환율 명목 GNI (US$, 1980–2025)</span>
       </div>
 
-      {/* Primary Side-by-Side Horizontal Bar Charts */}
+      {/* Primary Side-by-Side Static Horizontal Bar Charts */}
       <div className="ed-grid-2">
         <div className="ed-chart-block">
           <div className="ed-chart-head">
-            <h3 className="ed-chart-title">국가별 현재 1인당 국민소득</h3>
+            <h3 className="ed-chart-title">국가별 현재 1인당 국민소득 (2025)</h3>
             <span className="ed-chart-unit">단위: 미 달러($)</span>
           </div>
           <Chart option={gniBarOption} height={510} label="국가별 현재 1인당 국민소득 가로 막대그래프" />
@@ -656,55 +667,83 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
         </div>
       </div>
 
-      {/* Long-Term Trajectory Line Chart with Play/Pause and Slider */}
-      <div className="ed-chart-block" style={{ marginTop: 48 }}>
+      {/* Animated Bar Chart Race (1980–2025) */}
+      <div className="ed-chart-block" style={{ marginTop: 56 }}>
         <div className="ed-chart-head">
-          <h3 className="ed-chart-title">장기 성장 궤적 (3만 달러 출발선 통일 · 1980–{playYear})</h3>
-          <span className="ed-chart-unit">단위: 미 달러($)</span>
+          <h3 className="ed-chart-title">장기 성장 궤적 — 1980–2025 국민소득 순위 레이스</h3>
+          <span className="ed-chart-unit">
+            짙은 녹색: 대한민국 · 짙은 회색(★$50k+): 5만 달러 돌파 · 연회색: 5만 달러 미만
+          </span>
         </div>
 
         <div className="ed-toolbar">
           <div className="ed-btn-group">
             <button
               type="button"
-              className={`ed-btn ${lineMode === "aligned_30k" ? "active-green" : ""}`}
-              onClick={() => setLineMode("aligned_30k")}
+              className={`ed-btn ${isPlaying ? "active" : "active-green"}`}
+              onClick={handlePlayPause}
             >
-              3만 달러 도달 시점(t=0) 통일
+              {isPlaying ? "일시정지" : "재생"}
             </button>
-            <button
-              type="button"
-              className={`ed-btn ${lineMode === "year_1980" ? "active-green" : ""}`}
-              onClick={() => setLineMode("year_1980")}
-            >
-              연도별 궤적 (1980–2025)
+            <button type="button" className="ed-btn" onClick={handleReplay}>
+              다시 재생 (1980~)
             </button>
           </div>
 
-          <div style={{ display: "flex", alignItems: "center", gap: "14px", flex: 1, maxWidth: 460 }}>
-            <button type="button" className="ed-btn active" onClick={togglePlay}>
-              {isPlaying ? "정지" : "재생"}
-            </button>
+          <div style={{ display: "flex", alignItems: "center", gap: "14px", flex: 1, minWidth: 220 }}>
             <input
               type="range"
               className="sim-range"
-              aria-label="연도 슬라이더"
-              min={1982}
+              aria-label="레이스 연도 슬라이더"
+              min={1980}
               max={2025}
               step={1}
-              value={playYear}
+              value={raceYear}
               onChange={(e) => {
                 setIsPlaying(false);
-                setPlayYear(Number(e.target.value));
+                setRaceYear(Number(e.target.value));
               }}
             />
-            <span style={{ fontFamily: "var(--font-mono)", fontWeight: 700, minWidth: 54 }}>
-              {playYear}
+            <span
+              style={{
+                fontFamily: "var(--font-mono)",
+                fontSize: "1.1rem",
+                fontWeight: 700,
+                minWidth: 56,
+              }}
+            >
+              {raceYear}
             </span>
+          </div>
+
+          <div className="ed-btn-group" role="group" aria-label="재생 속도 조절">
+            {([0.5, 1, 2] as const).map((spd) => (
+              <button
+                key={spd}
+                type="button"
+                className={`ed-btn ${speed === spd ? "active" : ""}`}
+                onClick={() => setSpeed(spd)}
+              >
+                {spd}x
+              </button>
+            ))}
           </div>
         </div>
 
-        <Chart option={trajectoryOption} height={380} label="국가별 장기 성장 궤적 선그래프" />
+        <div className="bar-race-stage">
+          <Chart
+            option={barRaceOption}
+            height={610}
+            label="1980년부터 2025년까지 국가별 1인당 국민소득 Bar Chart Race"
+            notMerge={false}
+          />
+          <div className="bar-race-kor-rank-tag">
+            🇰🇷 대한민국 { fmtUsd(korRaceStats.gni, 0) } ({korRaceStats.rank}위/{korRaceStats.total}개국)
+          </div>
+          <div className="bar-race-year-watermark" aria-live="polite">
+            {raceYear}
+          </div>
+        </div>
       </div>
     </section>
   );
