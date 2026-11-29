@@ -1,0 +1,68 @@
+name: monthly-update-and-deploy
+
+on:
+  schedule:
+    # 매월 15일 03:00 UTC (12:00 KST) 공식 경제통계 자동 수집·검증·재배포
+    - cron: "0 3 15 * *"
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: road-to-50k-pages
+  cancel-in-progress: false
+
+jobs:
+  update-data:
+    if: "!contains(github.event.head_commit.message, '[skip update]')"
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Fetch official WDI & IMF WEO data and rebuild processed JSON
+        run: python -m pipeline.update
+      - name: Verify data accuracy, milestone math, and LMDI decomposition
+        run: python -m pytest -v tests
+      - name: Commit updated data if changed
+        run: |
+          git config user.name "databrew-bot"
+          git config user.email "databrew-bot@users.noreply.github.com"
+          git add data/raw data/processed web/public/data
+          git diff --cached --quiet || git commit -m "data: monthly official data update $(date -u +%Y-%m-%d) [skip update]"
+          git push
+
+  deploy-pages:
+    needs: [update-data]
+    if: always() && (needs.update-data.result == 'success' || needs.update-data.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: "${{ steps.deployment.outputs.page_url }}"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - run: npm ci
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+      - id: deployment
+        uses: actions/deploy-pages@v4

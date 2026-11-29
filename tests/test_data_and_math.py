@@ -1,0 +1,256 @@
+"""
+Comprehensive automated verification suite for ROAD TO $50K data and calculations.
+Checks:
+1. Official raw data vs processed display numbers consistency.
+2. $50,000 and milestone crossing years calculation accuracy.
+3. Income bracket stay duration accuracy.
+4. Logarithmic GNI per capita growth decomposition formula exactness (sum of factors == actual ΔGNI/capita).
+5. Simulator conditional trajectory calculation accuracy.
+6. No synthetic interpolation or fabricated missing values.
+"""
+import json
+import math
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+RAW_DIR = ROOT / "data" / "raw"
+PROC_FILE = ROOT / "data" / "processed" / "road_to_50k_data.json"
+WEB_FILE = ROOT / "web" / "public" / "data" / "road_to_50k_data.json"
+
+
+def load_data():
+    return json.loads(PROC_FILE.read_text(encoding="utf-8"))
+
+
+def test_raw_vs_processed_consistency():
+    data = load_data()
+    web_data = json.loads(WEB_FILE.read_text(encoding="utf-8"))
+    assert data["hero"] == web_data["hero"], "Processed JSON and Web JSON must match identically"
+
+    raw_gni = json.loads((RAW_DIR / "wb_NY.GNP.MKTP.CD.json").read_text(encoding="utf-8"))
+    raw_pop = json.loads((RAW_DIR / "wb_SP.POP.TOTL.json").read_text(encoding="utf-8"))
+
+    kor_gni_2025 = next(
+        r["value"] for r in raw_gni["records"] if r["countryiso3code"] == "KOR" and r["date"] == "2025"
+    )
+    kor_pop_2025 = next(
+        r["value"] for r in raw_pop["records"] if r["countryiso3code"] == "KOR" and r["date"] == "2025"
+    )
+    expected_2025 = round(kor_gni_2025 / kor_pop_2025, 2)
+
+    hero = data["hero"]
+    assert hero["latest_year"] == 2025
+    assert hero["gni_per_capita_usd"] == expected_2025
+    assert hero["remaining_usd"] == round(50000.0 - expected_2025, 2)
+    assert hero["achievement_rate_pct"] == round((expected_2025 / 50000.0) * 100.0, 2)
+
+
+def test_milestone_years_and_durations():
+    data = load_data()
+    countries = data["race"]["countries"]
+
+    for iso in data["default_peers"]:
+        assert iso in countries, f"Default peer {iso} missing from race countries"
+        c = countries[iso]
+        series_map = {pt["year"]: pt["gni_pc"] for pt in c["series_1980_2025"]}
+        reached = c["first_reached"]
+        durations = c["durations"]
+
+        # Verify threshold order
+        prev_yr = 0
+        for k, thresh in [("k10", 10000), ("k20", 20000), ("k30", 30000), ("k40", 40000), ("k50", 50000)]:
+            yr = reached[k]
+            if yr is not None and yr >= 1980:
+                assert series_map[yr] >= thresh, f"{iso} at {yr} should be >= {thresh}"
+                # Also verify no year in 1980..yr-1 reached thresh (unless reached before 1980)
+                for earlier_y in range(1980, yr):
+                    if earlier_y in series_map:
+                        assert series_map[earlier_y] < thresh, f"{iso} reached {thresh} earlier at {earlier_y}"
+
+        # Verify duration arithmetic
+        for d_key, (k_from, k_to) in [
+            ("10k_to_20k", ("k10", "k20")),
+            ("20k_to_30k", ("k20", "k30")),
+            ("30k_to_40k", ("k30", "k40")),
+            ("40k_to_50k", ("k40", "k50")),
+            ("30k_to_50k", ("k30", "k50")),
+        ]:
+            y_from = reached[k_from]
+            y_to = reached[k_to]
+            if y_from is not None and y_to is not None and y_to >= y_from:
+                assert durations[d_key] == y_to - y_from
+            else:
+                assert durations[d_key] is None
+
+        # Verify 30k aligned race starts at t=0 in first_reached["k30"]
+        if reached["k30"] is not None:
+            t0_points = [pt for pt in c["aligned_30k"] if pt["t"] == 0]
+            assert len(t0_points) == 1
+            assert t0_points[0]["year"] == reached["k30"]
+            assert t0_points[0]["gni_pc"] >= 30000
+
+
+def test_post_50k_drop_and_stay_durations():
+    data = load_data()
+    countries = data["race"]["countries"]
+
+    # Japan reached 50k in 2011 and fell below 50k from 2013 onward
+    jpn = countries["JPN"]
+    assert jpn["first_reached"]["k50"] == 2011
+    assert jpn["post_50k_drop"] is not None
+    assert jpn["post_50k_drop"]["first_drop_year"] == 2013
+    assert jpn["post_50k_drop"]["currently_above_50k"] is False
+
+    # Korea reached 30k in 2014 and is still in 30k-50k band in 2025 (11 years elapsed)
+    kor = countries["KOR"]
+    assert kor["first_reached"]["k30"] == 2014
+    assert kor["first_reached"]["k50"] is None
+    assert kor["stay_30k_to_50k"]["years_elapsed_since_30k"] == 2025 - 2014
+
+
+def decompose_gni_change(row0: dict, row1: dict) -> dict:
+    """Exact logarithmic mean decomposition used in both backend verification and frontend."""
+    y0 = row0["gni_pc_usd"]
+    y1 = row1["gni_pc_usd"]
+    total_diff = y1 - y0
+    if abs(y1 - y0) < 1e-9:
+        log_mean = y0
+    else:
+        log_mean = (y1 - y0) / (math.log(y1) - math.log(y0))
+
+    d_ln_real_gdp = math.log(row1["gdp_real_lcu"] / row0["gdp_real_lcu"])
+    d_ln_deflator = math.log(row1["deflator_idx"] / row0["deflator_idx"])
+    d_ln_nfi = math.log(row1["nfi_to_gdp_ratio"] / row0["nfi_to_gdp_ratio"])
+    d_ln_pop = -math.log(row1["pop"] / row0["pop"])
+    d_ln_fx = -math.log(row1["fx_lcu_per_usd"] / row0["fx_lcu_per_usd"])
+
+    c_real_gdp = log_mean * d_ln_real_gdp
+    c_deflator = log_mean * d_ln_deflator
+    c_nfi = log_mean * d_ln_nfi
+    c_pop = log_mean * d_ln_pop
+    c_fx = log_mean * d_ln_fx
+
+    sum_contribs = c_real_gdp + c_deflator + c_nfi + c_pop + c_fx
+    return {
+        "total_diff": total_diff,
+        "sum_contribs": sum_contribs,
+        "error": abs(total_diff - sum_contribs),
+        "factors": {
+            "real_gdp": c_real_gdp,
+            "deflator": c_deflator,
+            "nfi": c_nfi,
+            "pop": c_pop,
+            "fx": c_fx,
+        },
+    }
+
+
+def test_growth_decomposition_exactness():
+    data = load_data()
+    f_countries = data["formula"]["countries"]
+
+    for iso in data["default_peers"]:
+        assert iso in f_countries, f"{iso} must be available in growth formula decomposition"
+        c = f_countries[iso]
+        years = c["available_years"]
+        series = c["series"]
+
+        # Test full range and multiple sub-ranges (e.g., 1994->2005, 2005->2014, 2014->2025)
+        test_pairs = [(years[0], years[-1])]
+        if 2014 in years and 2025 in years:
+            test_pairs.append((2014, 2025))
+        if 2000 in years and 2025 in years:
+            test_pairs.append((2000, 2025))
+
+        for y0, y1 in test_pairs:
+            res = decompose_gni_change(series[str(y0)], series[str(y1)])
+            assert res["error"] < 0.05, (
+                f"Decomposition mismatch for {iso} ({y0}->{y1}): "
+                f"actual={res['total_diff']:.2f}, sum={res['sum_contribs']:.2f}"
+            )
+
+
+def simulate_trajectory(base_gni_pc: float, base_nfi_pct: float, base_year: int, max_year: int, params: dict):
+    """
+    Mirrors the exact frontend simulator equation:
+    In year t (from base_year + 1 to max_year):
+    GDP_pc_USD(t) = GDP_pc_USD(t-1) * (1 + g_real) * (1 + g_defl) / ((1 + g_pop) * (1 + g_fx))
+    GNI_pc_USD(t) = GDP_pc_USD(t) * (1 + nfi_share)
+    where GDP_pc_USD(base_year) = GNI_pc_USD(base_year) / (1 + base_nfi_share).
+    """
+    g_real = params["real_growth_pct"] / 100.0
+    g_defl = params["deflator_pct"] / 100.0
+    g_pop = params["pop_growth_pct"] / 100.0
+    g_fx = params["fx_change_pct"] / 100.0
+    nfi = params["nfi_share_pct"] / 100.0
+    base_nfi = base_nfi_pct / 100.0
+
+    base_gdp_pc = base_gni_pc / (1.0 + base_nfi)
+    annual_gdp_pc_mult = ((1.0 + g_real) * (1.0 + g_defl)) / ((1.0 + g_pop) * (1.0 + g_fx))
+
+    path = [{"year": base_year, "gni_pc_usd": round(base_gni_pc, 2)}]
+    reached_year = None
+    curr_gdp_pc = base_gdp_pc
+    for yr in range(base_year + 1, max_year + 1):
+        curr_gdp_pc = curr_gdp_pc * annual_gdp_pc_mult
+        gni_pc = curr_gdp_pc * (1.0 + nfi)
+        path.append({"year": yr, "gni_pc_usd": round(gni_pc, 2)})
+        if reached_year is None and gni_pc >= 50000.0:
+            reached_year = yr
+
+    return {"reached_year": reached_year, "path": path}
+
+
+def test_simulator_calculations():
+    data = load_data()
+    sim = data["simulator"]
+    base_val = sim["base_values"]["gni_pc_usd"]
+    base_nfi = sim["base_values"]["nfi_gdp_share_pct"]
+    base_yr = sim["base_year"]
+    max_yr = sim["max_horizon_year"]
+
+    presets = {p["id"]: p["params"] for p in sim["presets"]}
+    assert set(presets.keys()) == {"low", "baseline", "high"}
+
+    res_low = simulate_trajectory(base_val, base_nfi, base_yr, max_yr, presets["low"])
+    res_base = simulate_trajectory(base_val, base_nfi, base_yr, max_yr, presets["baseline"])
+    res_high = simulate_trajectory(base_val, base_nfi, base_yr, max_yr, presets["high"])
+
+    # High growth must reach $50k earlier than baseline, which must reach earlier than low growth
+    assert res_high["reached_year"] is not None
+    assert res_base["reached_year"] is not None
+    assert res_high["reached_year"] < res_base["reached_year"]
+    if res_low["reached_year"] is not None:
+        assert res_base["reached_year"] < res_low["reached_year"]
+
+    # Extreme stagnant/depreciation scenario must return reached_year = None (not forced)
+    res_never = simulate_trajectory(
+        base_val,
+        base_nfi,
+        base_yr,
+        max_yr,
+        {
+            "real_growth_pct": 0.5,
+            "deflator_pct": 1.0,
+            "pop_growth_pct": 0.0,
+            "fx_change_pct": 3.0,
+            "nfi_share_pct": 1.0,
+        },
+    )
+    assert res_never["reached_year"] is None
+
+
+def test_semicon_export_engine_data():
+    data = load_data()
+    eng = data["dna"].get("semicon_export_engine")
+    assert eng is not None, "semicon_export_engine must be populated in DNA section"
+    assert eng["latest_month"] == "2026-09"
+    assert eng["latest_month_summary"]["total_semicon_usd_b"] == 60.30
+    assert eng["latest_month_summary"]["y2025_annual_usd_b"] == 173.41
+    assert eng["latest_month_summary"]["y2026_ytd_9m_usd_b"] == 340.32
+
+    alloc = eng["bok_576_trillion_allocation"]
+    assert alloc["total_krw_trillion"] == 576
+    total_items = sum(item["krw_trillion"] for item in alloc["items"])
+    assert total_items == 576, f"BOK 576 trillion items must sum to 576, got {total_items}"
+

@@ -1,0 +1,2 @@
+# Road to $50K pipeline uses Python standard library + pytest for verification
+pytest>=8.0.0
