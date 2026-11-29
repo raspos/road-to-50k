@@ -858,6 +858,12 @@ def main():
             },
         }
 
+    # 7.5 Load 7-Country Visual Exhibition Narratives for GROWTH DNA
+    dna_narratives_path = RAW_DIR / "dna_country_narratives.json"
+    dna_exhibition = None
+    if dna_narratives_path.exists():
+        dna_exhibition = json.loads(dna_narratives_path.read_text(encoding="utf-8"))
+
     hero_summary = {
         "country": "KOR",
         "name_ko": "대한민국",
@@ -923,6 +929,7 @@ def main():
             "indicators_meta": DNA_INDICATORS,
             "countries": dna_country_profiles,
             "semicon_export_engine": semicon_engine,
+            "exhibition": dna_exhibition,
         },
         "formula": {
             "countries": formula_countries,

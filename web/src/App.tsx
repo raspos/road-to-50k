@@ -50,56 +50,6 @@ const FLAG_SVGS: Record<string, string> = {
   CAN: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24"><rect width="9" height="24" fill="#FF0000"/><rect x="9" width="18" height="24" fill="#fff"/><rect x="27" width="9" height="24" fill="#FF0000"/><polygon points="18,5 15,12 12,11 14,16 11,16 17,18 17,21 19,21 19,18 25,16 22,16 24,11 21,12" fill="#FF0000"/></svg>`),
 };
 
-const ECHARTS_FLAG_RICH = Object.fromEntries(
-  Object.entries(FLAG_SVGS).map(([iso, uri]) => [
-    iso,
-    {
-      height: 15,
-      width: 22,
-      align: "center",
-      backgroundColor: { image: uri },
-    },
-  ])
-);
-
-const DNA_SHOWCASE_NATIONS: {
-  iso3: string;
-  name_ko: string;
-  theme_ko: string;
-  photo: string;
-}[] = [
-  {
-    iso3: "KOR",
-    name_ko: "대한민국",
-    theme_ko: "서울과 첨단 제조·반도체 산업화",
-    photo: "./images/cover-seoul.jpg",
-  },
-  {
-    iso3: "IRL",
-    name_ko: "아일랜드",
-    theme_ko: "바이오·첨단산업과 글로벌 기술 허브",
-    photo: "./images/dna-ireland.jpg",
-  },
-  {
-    iso3: "SGP",
-    name_ko: "싱가포르",
-    theme_ko: "마리나베이와 글로벌 금융·무역 도시",
-    photo: "./images/dna-singapore.jpg",
-  },
-  {
-    iso3: "CHE",
-    name_ko: "스위스",
-    theme_ko: "정밀제조·제약과 고부가가치 산업",
-    photo: "./images/dna-switzerland.jpg",
-  },
-  {
-    iso3: "JPN",
-    name_ko: "일본",
-    theme_ko: "도쿄와 5만 달러 도달 후 역성장의 교훈",
-    photo: "./images/dna-japan.jpg",
-  },
-];
-
 export default function App() {
   const [data, setData] = useState<RoadTo50kDataset | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -381,9 +331,8 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
           color: (iso: string) => (iso === "KOR" ? KOR_COLOR : "#111312"),
           formatter: (iso: string) => {
             const c = sorted.find((x) => x.iso3 === iso);
-            return `{${iso}|}  ${c?.name_ko ?? iso}`;
+            return `${COUNTRY_FLAGS[iso] ?? ""}  ${c?.name_ko ?? iso}`;
           },
-          rich: ECHARTS_FLAG_RICH,
         },
       },
       series: [
@@ -403,11 +352,12 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
           })),
           label: {
             show: true,
-            position: "right",
+            position: (p: any) => (p.value >= 50000 ? "right" : "insideRight"),
+            distance: 8,
             fontFamily: "IBM Plex Mono",
             fontSize: 12.5,
             fontWeight: 700,
-            color: "#111312",
+            color: (p: any) => (p.value >= 50000 ? "#111312" : "#FFFFFF"),
             formatter: (p: any) => fmtUsd(p.value, 0),
           },
           markLine: {
@@ -493,9 +443,8 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
           color: (iso: string) => (iso === "KOR" ? KOR_COLOR : "#111312"),
           formatter: (iso: string) => {
             const r = rows.find((x) => x.iso === iso);
-            return `{${iso}|}  ${r?.name ?? iso}`;
+            return `${COUNTRY_FLAGS[iso] ?? ""}  ${r?.name ?? iso}`;
           },
-          rich: ECHARTS_FLAG_RICH,
         },
       },
       series: [
@@ -625,8 +574,14 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
         axisLine: { lineStyle: { color: "#111312", width: 2 } },
         axisTick: { show: false },
         axisLabel: {
-          formatter: (iso: string) => `{${iso}|}`,
-          rich: ECHARTS_FLAG_RICH,
+          fontFamily: "IBM Plex Sans KR",
+          fontSize: 13,
+          fontWeight: (iso: string) => (iso === "KOR" ? 800 : 600),
+          color: (iso: string) => (iso === "KOR" ? KOR_COLOR : "#111312"),
+          formatter: (iso: string) => {
+            const c = isoToCountry[iso];
+            return `${COUNTRY_FLAGS[iso] ?? ""}  ${c?.name_ko ?? iso}`;
+          },
         },
         animationDuration: 300,
         animationDurationUpdate: isPlaying ? Math.round(stepIntervalMs * 0.85) : 350,
@@ -640,20 +595,19 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
           data: barData,
           label: {
             show: true,
-            position: "right",
+            position: (p: any) =>
+              p.value < 4000 ? "right" : p.value < 50000 ? "insideRight" : "right",
             distance: 8,
-            fontFamily: "IBM Plex Sans KR",
-            fontSize: 13.5,
+            fontFamily: "IBM Plex Mono",
+            fontSize: 12.5,
             fontWeight: 700,
-            color: "#111312",
+            color: (p: any) =>
+              p.value < 4000 ? "#111312" : p.value < 50000 ? "#FFFFFF" : "#111312",
             formatter: (p: any) => {
-              const iso = p.name;
-              const c = isoToCountry[iso];
               const valStr = fmtUsd(p.value, 0);
-              const badge = p.value >= 50000 ? " ★$50k+" : "";
-              return `{${iso}|}  ${c?.name_ko ?? iso}  ${valStr}${badge}`;
+              const badge = p.value >= 50000 ? " ★" : "";
+              return `${valStr}${badge}`;
             },
-            rich: ECHARTS_FLAG_RICH,
           },
           markLine: {
             silent: true,
@@ -661,7 +615,7 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
             animation: false,
             lineStyle: { color: CRIMSON, type: "dashed", width: 2.2 },
             label: {
-              formatter: "목표 기준선 $50,000",
+              formatter: "목표 $50,000",
               position: "start",
               fontFamily: "IBM Plex Mono",
               fontSize: 12,
@@ -765,6 +719,12 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
               </button>
             ))}
           </div>
+
+          <div className="race-status-badge">
+            <span style={{ fontSize: "1.05rem" }}>🇰🇷</span>
+            <span>대한민국 {fmtUsd(korRaceStats.gni, 0)}</span>
+            <span className="race-rank-pill">{korRaceStats.rank}위/{korRaceStats.total}개국</span>
+          </div>
         </div>
 
         <div className="bar-race-stage">
@@ -774,14 +734,6 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
             label="1980년부터 2025년까지 국가별 1인당 국민소득 Bar Chart Race"
             notMerge={false}
           />
-          <div className="bar-race-kor-rank-tag">
-            <img
-              src={FLAG_SVGS["KOR"]}
-              alt="대한민국 국기"
-              style={{ width: 24, height: 16, verticalAlign: "middle", marginRight: 8, border: "1px solid #ccc" }}
-            />
-            대한민국 {fmtUsd(korRaceStats.gni, 0)} ({korRaceStats.rank}위/{korRaceStats.total}개국)
-          </div>
           <div className="bar-race-year-watermark" aria-live="polite">
             {raceYear}
           </div>
@@ -793,54 +745,32 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
 
 /* ============================================================================
    03. GROWTH DNA — 부유한 나라들의 성장 DNA
-   - Large editorial photographs for the 5 key nations (대한민국, 아일랜드, 싱가포르, 스위스, 일본)
-   - Country name + Core indicators + 4 Horizontal Bar Charts (노동생산성, R&D 투자, 총투자, 생산가능인구 증감률)
-   - Zero tables, zero radar charts, zero arbitrary scores.
+   - 7-Nation Visual Exhibition Hall (대한민국, 아일랜드, 싱가포르, 스위스, 덴마크, 네덜란드, 일본)
+   - ① Large Photograph of Core Industry / Landmark
+   - ② Headline Strategy (One-line) + GDP vs GNI / Services Data Note
+   - ③ 3 Core Industries & Representative Global Companies
+   - ④ Horizontal Bar Chart of Sector Export / Value-Added Shares
+   - ⑤ Past vs Present Economic Structural Shift (1995 → 2025)
+   - ⑥ One-Sentence Lesson for Korea
    ============================================================================ */
+const DNA_EXHIBITION_ORDER = [
+  "KOR",
+  "IRL",
+  "SGP",
+  "CHE",
+  "DNK",
+  "NLD",
+  "JPN",
+] as const;
+
 function DnaSection({ data }: { data: RoadTo50kDataset }) {
   const [activeIso, setActiveIso] = useState<string>("KOR");
-  const activeMeta =
-    DNA_SHOWCASE_NATIONS.find((n) => n.iso3 === activeIso) || DNA_SHOWCASE_NATIONS[0];
-  const activeRace = data.race.countries[activeMeta.iso3];
-  const activeDna = data.dna.countries[activeMeta.iso3];
+  const exhibition = data.dna.exhibition;
+  const activeCountry =
+    (exhibition?.countries && exhibition.countries[activeIso]) ||
+    exhibition?.countries["KOR"];
 
-  const dnaBarPeers = useMemo(() => {
-    const order = ["KOR", "CHE", "USA", "SGP", "IRL", "DNK", "NLD", "DEU", "AUS", "CAN", "GBR", "JPN", "FRA", "ITA"];
-    return order
-      .map((iso) => data.dna.countries[iso])
-      .filter((c): c is DnaCountryProfile => Boolean(c));
-  }, [data]);
-
-  const core4Indicators = [
-    {
-      key: "labor_productivity",
-      title: "노동생산성 (취업자당 GDP)",
-      unit: "단위: 2021 PPP 달러($)",
-      decimals: 0,
-      fmt: (v: number) => `$${Math.round(v).toLocaleString("en-US")}`,
-    },
-    {
-      key: "rd_share",
-      title: "GDP 대비 연구개발(R&D) 투자",
-      unit: "단위: GDP 대비 %",
-      decimals: 2,
-      fmt: (v: number) => `${v.toFixed(2)}%`,
-    },
-    {
-      key: "investment_share",
-      title: "GDP 대비 총투자",
-      unit: "단위: GDP 대비 %",
-      decimals: 1,
-      fmt: (v: number) => `${v.toFixed(1)}%`,
-    },
-    {
-      key: "working_age_pop_growth",
-      title: "생산가능인구(15–64세) 증감률",
-      unit: "단위: 연 %",
-      decimals: 2,
-      fmt: (v: number) => `${v > 0 ? "+" : ""}${v.toFixed(2)}%`,
-    },
-  ];
+  if (!activeCountry) return null;
 
   return (
     <section className="ed-section" id="dna">
@@ -849,220 +779,159 @@ function DnaSection({ data }: { data: RoadTo50kDataset }) {
           <span className="ed-sec-kicker">03 · GROWTH DNA</span>
           <h2 className="ed-sec-title">부유한 나라들의 성장 DNA</h2>
         </div>
-        <span className="ed-sec-unit">$50,000 진입국 진입 직전 10년 평균 vs 한국 현재</span>
+        <span className="ed-sec-unit">UN Comtrade 97개 품목 수출 및 World Bank 부가가치 실적 검증</span>
       </div>
 
-      {/* 5-Nation Editorial Selector Tabs */}
+      {/* 7-Nation Tabs */}
       <div className="dna-country-tabs" role="tablist" aria-label="국가별 성장 DNA 선택">
-        {DNA_SHOWCASE_NATIONS.map((n) => {
-          const rc = data.race.countries[n.iso3];
-          const isAct = n.iso3 === activeIso;
+        {DNA_EXHIBITION_ORDER.map((iso) => {
+          const c = exhibition?.countries[iso];
+          if (!c) return null;
+          const isAct = iso === activeIso;
           return (
             <button
-              key={n.iso3}
+              key={iso}
               type="button"
               role="tab"
               aria-selected={isAct}
               className={`dna-tab-btn ${isAct ? "active" : ""}`}
-              onClick={() => setActiveIso(n.iso3)}
+              onClick={() => setActiveIso(iso)}
             >
-              <span className="dna-tab-name">{n.name_ko}</span>
-              <span className="dna-tab-gni">{fmtUsd(rc?.latest_gni_pc, 0)}</span>
+              <span className="dna-tab-flag">{COUNTRY_FLAGS[iso]}</span>
+              <span className="dna-tab-name">{c.name_ko}</span>
+              <span className="dna-tab-epithet">{c.epithet_ko}</span>
             </button>
           );
         })}
       </div>
 
-      {/* Large Editorial Photo + Core Metrics Only */}
-      <div className="dna-feature-spread">
-        <figure className="dna-photo-wrap">
-          <img src={activeMeta.photo} alt={`${activeMeta.name_ko} — ${activeMeta.theme_ko}`} />
-          <figcaption className="dna-photo-label">
-            {activeMeta.name_ko} · {activeMeta.theme_ko}
-          </figcaption>
-        </figure>
+      {/* Main Exhibition Hall Card */}
+      <div className="dna-exhibition-card">
+        {/* Top: Large Photo + Headline Banner */}
+        <div className="dna-banner">
+          <figure className="dna-banner-photo-wrap">
+            <img
+              src={activeCountry.photo}
+              alt={`${activeCountry.name_ko} — ${activeCountry.headline_ko}`}
+              className="dna-banner-photo"
+            />
+            <div className="dna-banner-scrim" />
+            <div className="dna-banner-caption">
+              <span className="dna-caption-pill">
+                {COUNTRY_FLAGS[activeCountry.iso3]} {activeCountry.name_ko} · {activeCountry.epithet_ko}
+              </span>
+            </div>
+          </figure>
 
-        <div className="dna-metrics-panel">
-          <div className="dna-nation-header">
-            <h3 className="dn-title">{activeMeta.name_ko}</h3>
-            <div className="dn-tag">
-              $30,000 도달: {activeRace.first_reached.k30 ?? "—"}년 · $50,000 도달:{" "}
-              {activeRace.first_reached.k50 ? `${activeRace.first_reached.k50}년` : "미도달"}
+          <div className="dna-banner-content">
+            <div className="dna-banner-kicker">
+              {COUNTRY_FLAGS[activeCountry.iso3]} {activeCountry.name_ko}의 성장 전략
+            </div>
+            <h3 className="dna-banner-headline">{activeCountry.headline_ko}</h3>
+            <p className="dna-banner-note">{activeCountry.gni_vs_gdp_note}</p>
+          </div>
+        </div>
+
+        {/* 2-Column Exhibition Body */}
+        <div className="dna-exhibition-body">
+          {/* Left Column: 3 Core Industries & Companies + Korea Lesson */}
+          <div className="dna-col">
+            <div className="dna-block-head">
+              <h4 className="dna-block-title">3대 핵심 산업 및 대표 글로벌 기업</h4>
+              <span className="dna-block-unit">실제 수출 및 부가가치 기여 기준</span>
+            </div>
+
+            <div className="dna-industries-list">
+              {activeCountry.core_industries.map((ind, idx) => (
+                <div key={idx} className="dna-industry-card">
+                  <div className="dna-ind-top">
+                    <span className="dna-ind-num">0{idx + 1}</span>
+                    <h5 className="dna-ind-name">{ind.name}</h5>
+                    <span className="dna-ind-metric">{ind.metric_label}</span>
+                  </div>
+                  <div className="dna-ind-companies">
+                    <span className="dna-corp-label">대표 기업</span>
+                    <span className="dna-corp-names">{ind.companies}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Korea Lesson Callout */}
+            <div className="dna-lesson-card">
+              <div className="dna-lesson-badge">💡 한국이 참고할 성장 전략</div>
+              <p className="dna-lesson-text">{activeCountry.korea_lesson}</p>
             </div>
           </div>
 
-          <div className="dna-big-kpis">
-            <div className="dna-kpi-item highlight">
-              <div className="dk-label">현재 1인당 GNI (2025)</div>
-              <div className="dk-val">{fmtUsd(activeRace.latest_gni_pc, 0)}</div>
+          {/* Right Column: Sector Bar Chart + Past vs Present Structural Shift */}
+          <div className="dna-col">
+            <div className="dna-block-head">
+              <h4 className="dna-block-title">{activeCountry.sector_chart.title}</h4>
+              <span className="dna-block-unit">{activeCountry.sector_chart.unit}</span>
             </div>
 
-            <div className="dna-kpi-item">
-              <div className="dk-label">노동생산성 (취업자당)</div>
-              <div className="dk-val">
-                {fmtUsd(activeDna.indicators["labor_productivity"]?.latest_val, 0)}
+            {/* Sector Bar Chart */}
+            <div className="dna-sector-bars">
+              {activeCountry.sector_chart.bars.map((b, idx) => (
+                <div key={idx} className="dna-bar-row">
+                  <div className="dna-bar-label-wrap">
+                    <span className={`dna-bar-name ${b.highlight ? "highlight" : ""}`}>
+                      {b.label}
+                    </span>
+                    <span className="dna-bar-pct">{b.value.toFixed(1)}%</span>
+                  </div>
+                  <div className="dna-bar-track">
+                    <div
+                      className={`dna-bar-fill ${
+                        b.highlight
+                          ? activeCountry.iso3 === "KOR"
+                            ? "kor"
+                            : "accent"
+                          : "muted"
+                      }`}
+                      style={{ width: `${Math.min(100, (b.value / 45) * 100)}%` }}
+                    />
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {/* Past vs Present Structural Shift */}
+            <div className="dna-shift-section">
+              <div className="dna-block-head" style={{ marginTop: 28 }}>
+                <h4 className="dna-block-title">{activeCountry.structure_shift.title}</h4>
+                <span className="dna-block-unit">{activeCountry.structure_shift.unit}</span>
               </div>
-            </div>
 
-            <div className="dna-kpi-item">
-              <div className="dk-label">GDP 대비 R&amp;D 투자</div>
-              <div className="dk-val">
-                {fmtPct(activeDna.indicators["rd_share"]?.latest_val, 2)}
-              </div>
-            </div>
-
-            <div className="dna-kpi-item">
-              <div className="dk-label">GDP 대비 수출 비중</div>
-              <div className="dk-val">
-                {fmtPct(activeDna.indicators["exports_share"]?.latest_val, 1)}
-              </div>
-            </div>
-
-            <div className="dna-kpi-item">
-              <div className="dk-label">제조업 부가가치 비중</div>
-              <div className="dk-val">
-                {fmtPct(activeDna.indicators["manufacturing_share"]?.latest_val, 1)}
-              </div>
-            </div>
-
-            <div className="dna-kpi-item">
-              <div className="dk-label">생산가능인구 증감률</div>
-              <div className="dk-val">
-                {fmtPct(activeDna.indicators["working_age_pop_growth"]?.latest_val, 2, true)}
+              <div className="dna-shift-table">
+                <div className="dna-shift-header">
+                  <span className="shift-col-item">구조 지표</span>
+                  <span className="shift-col-val">{activeCountry.structure_shift.past_year}년</span>
+                  <span className="shift-col-val">{activeCountry.structure_shift.curr_year}년</span>
+                  <span className="shift-col-diff">변화폭</span>
+                </div>
+                {activeCountry.structure_shift.items.map((item, idx) => {
+                  const diff = item.curr - item.past;
+                  const diffSign = diff > 0 ? "+" : "";
+                  return (
+                    <div key={idx} className="dna-shift-row">
+                      <span className="shift-col-item">{item.label}</span>
+                      <span className="shift-col-val">{item.past.toFixed(1)}%</span>
+                      <span className="shift-col-val strong">{item.curr.toFixed(1)}%</span>
+                      <span className={`shift-col-diff ${diff > 0 ? "pos" : "neg"}`}>
+                        {diffSign}{diff.toFixed(1)}%p
+                      </span>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>
         </div>
       </div>
-
-      {/* 4 Core Structural Horizontal Bar Charts */}
-      <div className="ed-grid-2">
-        {core4Indicators.map((ind) => (
-          <DnaHorizontalBarChart
-            key={ind.key}
-            indKey={ind.key}
-            title={ind.title}
-            unit={ind.unit}
-            decimals={ind.decimals}
-            fmt={ind.fmt}
-            peers={dnaBarPeers}
-            activeIso={activeIso}
-          />
-        ))}
-      </div>
     </section>
   );
-}
-
-function DnaHorizontalBarChart({
-  indKey,
-  title,
-  unit,
-  decimals,
-  fmt,
-  peers,
-  activeIso,
-}: {
-  indKey: string;
-  title: string;
-  unit: string;
-  decimals: number;
-  fmt: (v: number) => string;
-  peers: DnaCountryProfile[];
-  activeIso: string;
-}) {
-  const option = useMemo(() => {
-    const rows = peers
-      .map((p) => {
-        const s = p.indicators[indKey];
-        const usePre50 = p.first_50k_year !== null && s?.pre50k_10y_avg !== null;
-        const val = usePre50 ? s.pre50k_10y_avg : s?.recent_5y_avg ?? s?.latest_val;
-        return {
-          iso: p.iso3,
-          label: p.name_ko,
-          val,
-        };
-      })
-      .filter((r): r is typeof r & { val: number } => r.val !== null && r.val !== undefined)
-      .sort((a, b) => b.val - a.val);
-
-    return {
-      animation: false,
-      grid: { top: 14, right: 86, bottom: 16, left: 78 },
-      tooltip: {
-        trigger: "axis",
-        axisPointer: { type: "shadow" },
-        backgroundColor: "#FFFFFF",
-        borderColor: "#111312",
-        borderWidth: 1,
-        textStyle: { color: "#111312", fontSize: 13 },
-        formatter: (p: any) => {
-          const r = rows[p[0].dataIndex];
-          return `<b>${r.label}</b>: <b>${fmt(r.val)}</b>`;
-        },
-      },
-      xAxis: {
-        type: "value",
-        axisLine: { show: false },
-        axisTick: { show: false },
-        axisLabel: { show: false },
-        splitLine: { show: false },
-      },
-      yAxis: {
-        type: "category",
-        data: rows.map((r) => r.label),
-        inverse: true,
-        axisLine: { lineStyle: { color: "#111312", width: 1.5 } },
-        axisTick: { show: false },
-        axisLabel: {
-          fontFamily: "IBM Plex Sans KR",
-          fontSize: 12.5,
-          fontWeight: (v: string) => (v === "한국" ? 800 : 500),
-          color: (v: string) => (v === "한국" ? KOR_COLOR : "#111312"),
-        },
-      },
-      series: [
-        {
-          type: "bar",
-          barWidth: 17,
-          data: rows.map((r) => ({
-            value: Number(r.val.toFixed(decimals)),
-            itemStyle: {
-              color:
-                r.iso === "KOR"
-                  ? KOR_COLOR
-                  : r.iso === activeIso
-                  ? "#111312"
-                  : PEER_MUTED,
-            },
-          })),
-          label: {
-            show: true,
-            position: r_pos_helper(rows, decimals, fmt),
-            fontFamily: "IBM Plex Mono",
-            fontSize: 11.5,
-            fontWeight: 700,
-            color: "#111312",
-            formatter: (p: any) => fmt(p.value),
-          },
-        },
-      ],
-    };
-  }, [peers, indKey, decimals, fmt, activeIso]);
-
-  return (
-    <div className="ed-chart-block" style={{ marginBottom: 16 }}>
-      <div className="ed-chart-head">
-        <h3 className="ed-chart-title">{title}</h3>
-        <span className="ed-chart-unit">{unit}</span>
-      </div>
-      <Chart option={option} height={370} label={title} />
-    </div>
-  );
-}
-
-function r_pos_helper(_rows: any[], _decimals: number, _fmt: (v: number) => string) {
-  return "right" as const;
 }
 
 /* ============================================================================

@@ -254,3 +254,18 @@ def test_semicon_export_engine_data():
     total_items = sum(item["krw_trillion"] for item in alloc["items"])
     assert total_items == 576, f"BOK 576 trillion items must sum to 576, got {total_items}"
 
+
+def test_dna_exhibition_7_countries():
+    data = load_data()
+    exh = data["dna"].get("exhibition")
+    assert exh is not None, "dna.exhibition must be populated"
+    expected_isos = ["IRL", "SGP", "CHE", "DNK", "NLD", "JPN", "KOR"]
+    for iso in expected_isos:
+        assert iso in exh["countries"], f"{iso} must be present in dna.exhibition.countries"
+        c = exh["countries"][iso]
+        assert len(c["core_industries"]) == 3, f"{iso} must have exactly 3 core industries"
+        assert len(c["sector_chart"]["bars"]) >= 4, f"{iso} must have sector chart bars"
+        assert len(c["structure_shift"]["items"]) == 4, f"{iso} must have 4 past vs present structure shift items"
+        assert len(c["korea_lesson"]) > 15, f"{iso} must have a concise strategic lesson for Korea"
+
+

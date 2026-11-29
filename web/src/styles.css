@@ -471,31 +471,38 @@ input {
 
 .bar-race-year-watermark {
   position: absolute;
-  right: 20px;
-  bottom: 24px;
+  right: 28px;
+  bottom: 48px;
   font-family: var(--font-mono);
   font-size: clamp(4.2rem, 9.5vw, 8.4rem);
   font-weight: 700;
   line-height: 0.9;
   letter-spacing: -0.05em;
-  color: rgba(17, 19, 18, 0.14);
+  color: rgba(17, 19, 18, 0.05);
   pointer-events: none;
   user-select: none;
-  z-index: 1;
+  z-index: 0;
 }
 
-.bar-race-kor-rank-tag {
-  position: absolute;
-  right: 24px;
-  bottom: calc(24px + clamp(4.2rem, 9.5vw, 8.4rem));
+.race-status-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-alt);
+  border: 1.5px solid var(--green);
+  padding: 6px 14px;
   font-family: var(--font-mono);
-  font-size: clamp(1rem, 1.8vw, 1.35rem);
+  font-size: 0.92rem;
   font-weight: 700;
   color: var(--green);
-  pointer-events: none;
-  user-select: none;
-  z-index: 2;
-  text-align: right;
+}
+
+.race-rank-pill {
+  background: var(--green);
+  color: #FFFFFF;
+  padding: 2px 7px;
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 .ed-btn-group {
@@ -540,11 +547,11 @@ input {
 }
 
 /* ============================================================================
-   03. GROWTH DNA — 5 Country Photo Showcase + 4 Core Horizontal Bar Charts
+   03. GROWTH DNA — 7-Nation Visual Exhibition Hall
    ============================================================================ */
 .dna-country-tabs {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   border-top: 2px solid var(--ink);
   border-bottom: 2px solid var(--ink);
   margin-bottom: 32px;
@@ -554,10 +561,10 @@ input {
   background: transparent;
   border: none;
   border-right: 1px solid var(--rule);
-  padding: 16px 14px;
+  padding: 14px 10px;
   text-align: left;
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background 0.15s, color 0.15s;
 }
 
 .dna-tab-btn:last-child {
@@ -573,117 +580,338 @@ input {
   color: #FFFFFF;
 }
 
+.dna-tab-flag {
+  font-size: 1.25rem;
+  display: block;
+  margin-bottom: 4px;
+}
+
 .dna-tab-name {
   font-family: var(--font-serif);
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   font-weight: 900;
   display: block;
+  line-height: 1.2;
 }
 
-.dna-tab-gni {
-  font-family: var(--font-mono);
-  font-size: 0.86rem;
-  opacity: 0.88;
-  margin-top: 2px;
+.dna-tab-epithet {
+  font-family: var(--font-sans);
+  font-size: 0.74rem;
+  opacity: 0.82;
+  margin-top: 3px;
   display: block;
+  line-height: 1.25;
 }
 
-.dna-feature-spread {
+.dna-exhibition-card {
+  border-top: 2px solid var(--ink);
+  padding-top: 28px;
+}
+
+.dna-banner {
   display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  grid-template-columns: 1.25fr 1fr;
   gap: 36px;
   align-items: stretch;
-  margin-bottom: 48px;
-  padding-bottom: 36px;
   border-bottom: 2px solid var(--ink);
+  padding-bottom: 36px;
+  margin-bottom: 36px;
 }
 
-.dna-photo-wrap {
+.dna-banner-photo-wrap {
   position: relative;
-  min-height: 400px;
-  background: #0D1412;
+  min-height: 380px;
+  background: #08100E;
   border: 1.5px solid var(--ink);
   overflow: hidden;
 }
 
-.dna-photo-wrap img {
+.dna-banner-photo {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
 
-.dna-photo-label {
+.dna-banner-scrim {
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  padding: 16px 20px;
-  background: linear-gradient(180deg, rgba(10, 16, 14, 0) 0%, rgba(10, 16, 14, 0.9) 100%);
-  color: #FFFFFF;
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  font-weight: 700;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(8, 16, 14, 0.1) 0%, rgba(8, 16, 14, 0.75) 100%);
 }
 
-.dna-metrics-panel {
+.dna-banner-caption {
+  position: absolute;
+  left: 18px;
+  bottom: 16px;
+  z-index: 2;
+}
+
+.dna-caption-pill {
+  background: rgba(13, 20, 18, 0.88);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 700;
+  padding: 5px 12px;
+}
+
+.dna-banner-content {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  border-top: 3px solid var(--green);
-  padding-top: 20px;
+  justify-content: center;
+  border-left: 4px solid var(--green);
+  padding-left: 24px;
 }
 
-.dna-nation-header .dn-title {
-  font-family: var(--font-serif);
-  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
-  font-weight: 900;
-  line-height: 1.15;
-}
-
-.dna-nation-header .dn-tag {
+.dna-banner-kicker {
   font-family: var(--font-mono);
-  font-size: 0.9rem;
+  font-size: 0.88rem;
   font-weight: 700;
   color: var(--green);
-  margin-top: 4px;
+  letter-spacing: 0.08em;
+  margin-bottom: 8px;
 }
 
-.dna-big-kpis {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 22px 24px;
-  margin-top: 24px;
-  padding-top: 24px;
+.dna-banner-headline {
+  font-family: var(--font-serif);
+  font-size: clamp(1.4rem, 2.2vw, 1.95rem);
+  font-weight: 900;
+  line-height: 1.32;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.dna-banner-note {
+  font-size: 0.92rem;
+  color: var(--ink-secondary);
+  line-height: 1.6;
   border-top: 1px solid var(--rule);
+  padding-top: 14px;
 }
 
-.dna-kpi-item {
-  border-left: 3px solid var(--ink);
-  padding-left: 14px;
+.dna-exhibition-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 48px;
 }
 
-.dna-kpi-item.highlight {
-  border-left-color: var(--green);
+.dna-col {
+  min-width: 0;
 }
 
-.dna-kpi-item .dk-label {
-  font-size: 0.84rem;
+.dna-block-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding-bottom: 10px;
+  margin-bottom: 18px;
+  border-bottom: 1.5px solid var(--ink);
+  flex-wrap: wrap;
+}
+
+.dna-block-title {
+  font-family: var(--font-serif);
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.dna-block-unit {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.dna-industries-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.dna-industry-card {
+  border-left: 3.5px solid var(--ink);
+  background: var(--bg-alt);
+  padding: 14px 16px;
+}
+
+.dna-ind-top {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 6px;
+  flex-wrap: wrap;
+}
+
+.dna-ind-num {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
   font-weight: 700;
+  color: var(--green);
+}
+
+.dna-ind-name {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.dna-ind-metric {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--green);
+  margin-left: auto;
+}
+
+.dna-ind-companies {
+  font-size: 0.88rem;
+  color: var(--ink-secondary);
+}
+
+.dna-corp-label {
+  font-weight: 700;
+  color: var(--ink);
+  margin-right: 8px;
+}
+
+.dna-corp-names {
+  color: var(--ink-secondary);
+}
+
+.dna-lesson-card {
+  background: var(--green-tint);
+  border: 1.5px solid var(--green);
+  border-left-width: 5px;
+  padding: 18px 20px;
+}
+
+.dna-lesson-badge {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--green);
+  margin-bottom: 8px;
+}
+
+.dna-lesson-text {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.dna-sector-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.dna-bar-row {
+  width: 100%;
+}
+
+.dna-bar-label-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font-size: 0.92rem;
+  font-weight: 600;
+  margin-bottom: 5px;
+}
+
+.dna-bar-name.highlight {
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.dna-bar-pct {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.dna-bar-track {
+  height: 18px;
+  background: var(--bg-alt);
+  border: 1px solid var(--rule);
+  width: 100%;
+}
+
+.dna-bar-fill {
+  height: 100%;
+  transition: width 0.3s;
+}
+
+.dna-bar-fill.kor {
+  background: var(--green);
+}
+
+.dna-bar-fill.accent {
+  background: var(--ink);
+}
+
+.dna-bar-fill.muted {
+  background: var(--peer-bar);
+}
+
+.dna-shift-table {
+  width: 100%;
+  border-top: 1.5px solid var(--ink);
+  font-size: 0.88rem;
+}
+
+.dna-shift-header {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1fr 1fr;
+  padding: 8px 0;
+  border-bottom: 1.5px solid var(--ink);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 0.82rem;
   color: var(--muted);
 }
 
-.dna-kpi-item .dk-val {
-  font-family: var(--font-mono);
-  font-size: 1.85rem;
-  font-weight: 700;
-  color: var(--ink);
-  line-height: 1.15;
-  margin-top: 3px;
+.dna-shift-row {
+  display: grid;
+  grid-template-columns: 2.2fr 1fr 1fr 1fr;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--rule);
+  align-items: center;
 }
 
-.dna-kpi-item.highlight .dk-val {
+.shift-col-item {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.shift-col-val {
+  font-family: var(--font-mono);
+  color: var(--ink-secondary);
+}
+
+.shift-col-val.strong {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.shift-col-diff {
+  font-family: var(--font-mono);
+  font-weight: 700;
+}
+
+.shift-col-diff.pos {
   color: var(--green);
+}
+
+.shift-col-diff.neg {
+  color: var(--crimson);
 }
 
 /* ============================================================================
@@ -835,15 +1063,16 @@ input {
 @media (max-width: 1024px) {
   .cover-3numbers,
   .ed-grid-2,
-  .dna-feature-spread,
+  .dna-banner,
+  .dna-exhibition-body,
   .sim-grid,
   .sim-hero-outcomes {
     grid-template-columns: minmax(0, 1fr);
   }
   .dna-country-tabs {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
-  .dna-photo-wrap {
+  .dna-banner-photo-wrap {
     min-height: 300px;
   }
 }
@@ -873,5 +1102,19 @@ input {
   }
   .landmark-tick-label.hide-mobile {
     display: none;
+  }
+  .dna-country-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .dna-tab-btn {
+    padding: 10px 8px;
+  }
+  .dna-tab-epithet {
+    display: none;
+  }
+  .race-status-badge {
+    width: 100%;
+    justify-content: space-between;
+    margin-top: 6px;
   }
 }

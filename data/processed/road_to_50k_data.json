@@ -1,7 +1,7 @@
 {
   "metadata": {
     "project": "ROAD TO $50K | 대한민국 5만 달러의 조건",
-    "processed_at": "2026-11-29T07:34:06Z",
+    "processed_at": "2026-11-29T11:14:01Z",
     "primary_metric": "시장환율 기준 1인당 명목 GNI (Current US$, World Bank WDI NY.GNP.MKTP.CD / SP.POP.TOTL)",
     "methodology_note": "국가 간 비교의 일관성을 위해 모든 국가는 World Bank WDI의 시장환율 기준 명목 GNI(NY.GNP.MKTP.CD)를 총인구(SP.POP.TOTL)로 나눈 수치를 사용한다. 세계은행 Atlas 방식(3년 이동평균 환율), 명목 GDP, 구매력평가(PPP) 기준 소득을 혼용하지 않는다.",
     "sources": {
@@ -90722,6 +90722,607 @@
             "share_pct": 0.9
           }
         ]
+      }
+    },
+    "exhibition": {
+      "source": "UN Comtrade / WTO Merchandise Trade by Commodity (SITC Rev.4 / HS 2024) · World Bank WDI (NV.IND.MANF.ZS, NV.SRV.TOTL.ZS, NE.EXP.GNFS.ZS, NY.GNP.MKTP.CD, NY.GDP.MKTP.CD) · 각국 통계청 및 중앙은행(CSO Ireland, SingStat, Swiss Federal Customs BAZG, Statistics Denmark, CBS Netherlands,財務省/日本銀行, 관세청·한국은행 ECOS)",
+      "methodology_note": "각국의 산업별 비중은 상품 수출(Merchandise Exports, HS 품목 기준)과 총수출/GDP 부가가치(National Accounts 기준)를 엄격히 구분하여 표기한다. 또한 다국적기업 본원소득 유출입이 큰 아일랜드·싱가포르·일본 등은 1인당 명목 GNI와 1인당 명목 GDP의 차이를 명시하여 특정 산업의 외형 성장이 국민총소득(GNI)으로 귀속되는 비율을 검증한다.",
+      "countries": {
+        "IRL": {
+          "iso3": "IRL",
+          "name_ko": "아일랜드",
+          "epithet_ko": "세계의 약국",
+          "headline_ko": "외국인 직접투자(FDI) 유치와 글로벌 제약·빅테크 유럽 생산기지 전략",
+          "photo": "./images/dna-ireland.jpg",
+          "gni_vs_gdp_note": "2025년 1인당 명목 GDP $131,592 vs 1인당 명목 GNI $90,204 (다국적기업 본사 배당·특허사용료 해외 유출로 순본원소득이 GDP의 -31.5%이나, 고임금 일자리·법인세수 급증으로 실질 국민소득도 $9만 돌파)",
+          "core_industries": [
+            {
+              "name": "바이오·제약 (원료·완제의약품)",
+              "metric_label": "상품수출 비중 54.8%",
+              "companies": "Pfizer · Eli Lilly · MSD (아일랜드 거점)"
+            },
+            {
+              "name": "빅테크·IT 서비스 (클라우드·SW)",
+              "metric_label": "서비스수출 비중 58.2%",
+              "companies": "Apple · Google · Microsoft (유럽 본부)"
+            },
+            {
+              "name": "의료기기·정밀화학",
+              "metric_label": "상품수출 비중 16.4%",
+              "companies": "Medtronic · Abbott · ICON"
+            }
+          ],
+          "sector_chart": {
+            "title": "아일랜드 주요 품목별 상품수출 비중 (2024)",
+            "unit": "총 상품수출 대비 % (UN Comtrade · CSO Ireland)",
+            "bars": [
+              {
+                "label": "의약품·바이오 원료 (HS 30·29)",
+                "value": 54.8,
+                "highlight": true
+              },
+              {
+                "label": "유기화학·정밀의료기기 (HS 90·38)",
+                "value": 16.4,
+                "highlight": true
+              },
+              {
+                "label": "IT·전자·컴퓨터 하드웨어 (HS 84·85)",
+                "value": 11.2,
+                "highlight": false
+              },
+              {
+                "label": "농식품·낙농·음료 (HS 01–24)",
+                "value": 8.6,
+                "highlight": false
+              },
+              {
+                "label": "기타 공산품",
+                "value": 9.0,
+                "highlight": false
+              }
+            ]
+          },
+          "structure_shift": {
+            "title": "과거 vs 현재 산업·수출 구조 변화 (1995 → 2025, World Bank WDI)",
+            "unit": "GDP 대비 %",
+            "past_year": 1995,
+            "curr_year": 2025,
+            "items": [
+              {
+                "label": "GDP 대비 총수출 (상품+서비스)",
+                "past": 73.5,
+                "curr": 140.1
+              },
+              {
+                "label": "제조업 부가가치 비중 (바이오·제약 등)",
+                "past": 20.7,
+                "curr": 33.9
+              },
+              {
+                "label": "서비스업 부가가치 비중 (IT·금융 등)",
+                "past": 55.8,
+                "curr": 56.7
+              },
+              {
+                "label": "GDP 대비 총투자",
+                "past": 18.9,
+                "curr": 22.9
+              }
+            ]
+          },
+          "korea_lesson": "글로벌 빅파마·빅테크의 핵심 생산·R&D 거점을 국내에 유치하되, 외국인 투자 과실이 국내 고용과 국민총소득(GNI)에 실질 귀속되는 생태계를 설계해야 한다."
+        },
+        "SGP": {
+          "iso3": "SGP",
+          "name_ko": "싱가포르",
+          "epithet_ko": "세계의 비즈니스 허브",
+          "headline_ko": "금융·물류·첨단 제조 삼각축과 다국적기업 아시아 본부 육성 전략",
+          "photo": "./images/dna-singapore.jpg",
+          "gni_vs_gdp_note": "2025년 1인당 명목 GDP $98,814 vs 1인당 명목 GNI $82,118 (글로벌 기업 아시아 지역본부의 본국 송금으로 순본원소득이 GDP의 -16.9%이나 아시아 최고 금융·제조 허브 지위 유지)",
+          "core_industries": [
+            {
+              "name": "첨단 전자·반도체·웨이퍼 파운드리",
+              "metric_label": "제조업 산출 비중 45.2%",
+              "companies": "Micron · GlobalFoundries · ASE (싱가포르 팹)"
+            },
+            {
+              "name": "글로벌 금융·자산운용 허브",
+              "metric_label": "GDP 부가가치 비중 14.1%",
+              "companies": "DBS · Temasek · GIC"
+            },
+            {
+              "name": "해운·항만 물류·석유화학 트레이딩",
+              "metric_label": "GDP 대비 총교역 320%+",
+              "companies": "PSA International · Wilmar · Singapore Airlines"
+            }
+          ],
+          "sector_chart": {
+            "title": "싱가포르 주요 산업별 GDP 부가가치 비중 (2024)",
+            "unit": "명목 GDP 대비 % (Department of Statistics Singapore)",
+            "bars": [
+              {
+                "label": "도소매·글로벌 중계무역·트레이딩",
+                "value": 18.8,
+                "highlight": true
+              },
+              {
+                "label": "첨단 제조업 (반도체·바이오·정밀공학)",
+                "value": 17.4,
+                "highlight": true
+              },
+              {
+                "label": "금융·보험·자산운용",
+                "value": 14.1,
+                "highlight": true
+              },
+              {
+                "label": "운수·해운항만·항공 물류",
+                "value": 10.2,
+                "highlight": false
+              },
+              {
+                "label": "정보통신·전문 비즈니스 서비스",
+                "value": 13.5,
+                "highlight": false
+              }
+            ]
+          },
+          "structure_shift": {
+            "title": "과거 vs 현재 산업·수출 구조 변화 (1995 → 2025, World Bank WDI)",
+            "unit": "GDP 대비 %",
+            "past_year": 1995,
+            "curr_year": 2025,
+            "items": [
+              {
+                "label": "서비스업 부가가치 비중 (금융·물류·HQ)",
+                "past": 61.6,
+                "curr": 71.6
+              },
+              {
+                "label": "제조업 부가가치 비중 (고부가 칩·바이오 전환)",
+                "past": 24.0,
+                "curr": 17.4
+              },
+              {
+                "label": "GDP 대비 총수출 (상품+서비스)",
+                "past": 181.1,
+                "curr": 177.9
+              },
+              {
+                "label": "GDP 대비 총투자",
+                "past": 33.9,
+                "curr": 22.5
+              }
+            ]
+          },
+          "korea_lesson": "제조업 경쟁력 위에 금융·물류·글로벌 지역본부(HQ) 서비스 수출을 결합해야 제조업 단일 사이클의 변동성을 넘어 5만 달러 이상으로 도약할 수 있다."
+        },
+        "CHE": {
+          "iso3": "CHE",
+          "name_ko": "스위스",
+          "epithet_ko": "고부가가치 산업의 강국",
+          "headline_ko": "제약·정밀기기·금융의 독보적 기술력과 초프리미엄 가격 결정권 전략",
+          "photo": "./images/dna-switzerland.jpg",
+          "gni_vs_gdp_note": "2025년 1인당 명목 GNI $113,853 (세계 1위권 주권국) · 1995년 이미 5만 달러를 돌파한 이후 강세 통화(스위스프랑) 속에서도 제조업 비중(18.9%)과 경상수지 흑자를 동시 유지",
+          "core_industries": [
+            {
+              "name": "글로벌 오리지널 제약·바이오",
+              "metric_label": "상품수출 비중 38.6%",
+              "companies": "Roche · Novartis · Lonza"
+            },
+            {
+              "name": "정밀기기·하이엔드 시계·기계",
+              "metric_label": "상품수출 비중 23.8%",
+              "companies": "ABB · Rolex · Swatch Group"
+            },
+            {
+              "name": "글로벌 프라이빗뱅킹·재보험",
+              "metric_label": "GDP 부가가치 비중 9.4%",
+              "companies": "UBS · Swiss Re · Zurich Insurance"
+            }
+          ],
+          "sector_chart": {
+            "title": "스위스 주요 품목별 상품수출 비중 (2024, 비화폐성 금 제외)",
+            "unit": "총 상품수출 대비 % (Swiss Federal Office for Customs BAZG)",
+            "bars": [
+              {
+                "label": "제약·바이오·원료의약품 (Pharma)",
+                "value": 38.6,
+                "highlight": true
+              },
+              {
+                "label": "정밀기계·전자·산업장비 (MEM)",
+                "value": 13.9,
+                "highlight": true
+              },
+              {
+                "label": "하이엔드 시계·정밀계측기기",
+                "value": 9.9,
+                "highlight": true
+              },
+              {
+                "label": "특수화학·소재",
+                "value": 11.4,
+                "highlight": false
+              },
+              {
+                "label": "식품·커피가공·기타 (Nestlé 등)",
+                "value": 10.2,
+                "highlight": false
+              }
+            ]
+          },
+          "structure_shift": {
+            "title": "과거 vs 현재 산업·수출 구조 변화 (1995 → 2025, World Bank WDI)",
+            "unit": "GDP 대비 %",
+            "past_year": 1995,
+            "curr_year": 2025,
+            "items": [
+              {
+                "label": "GDP 대비 총수출 (상품+서비스)",
+                "past": 39.2,
+                "curr": 78.1
+              },
+              {
+                "label": "서비스업 부가가치 비중",
+                "past": 66.8,
+                "curr": 71.7
+              },
+              {
+                "label": "제조업 부가가치 비중 (30년간 19% 유지)",
+                "past": 19.0,
+                "curr": 18.9
+              },
+              {
+                "label": "GDP 대비 총투자",
+                "past": 29.5,
+                "curr": 29.5
+              }
+            ]
+          },
+          "korea_lesson": "환율이나 가격 경쟁에 휘둘리지 않는 오리지널 신약·초정밀 장비 등 대체 불가능한 프리미엄 제조업을 지켜내면 고임금·강세 통화에서도 제조업 비중 19%를 유지할 수 있다."
+        },
+        "DNK": {
+          "iso3": "DNK",
+          "name_ko": "덴마크",
+          "epithet_ko": "작지만 강한 산업 강국",
+          "headline_ko": "바이오·해운·풍력 3대 특화 산업의 글로벌 초격차 경쟁력 확보 전략",
+          "photo": "./images/dna-denmark.jpg",
+          "gni_vs_gdp_note": "2025년 1인당 명목 GNI $79,039 > 1인당 명목 GDP $76,970 (해외 투자·해운 배당 순수취 본원소득이 GDP의 +2.7%를 기록하며 국내 생산 이상으로 국민소득 확대)",
+          "core_industries": [
+            {
+              "name": "대사질환·비만치료제 바이오·제약",
+              "metric_label": "상품수출 비중 22.8%",
+              "companies": "Novo Nordisk · Genmab · Novonesis"
+            },
+            {
+              "name": "글로벌 컨테이너 해운·해상물류",
+              "metric_label": "서비스수출 비중 51.4%",
+              "companies": "A.P. Moller - Maersk · DSV · TORM"
+            },
+            {
+              "name": "해상풍력 터빈·친환경 에너지 기술",
+              "metric_label": "기계수출 비중 18.6%",
+              "companies": "Vestas · Ørsted · Danfoss"
+            }
+          ],
+          "sector_chart": {
+            "title": "덴마크 주요 품목별 상품수출 비중 (2024)",
+            "unit": "총 상품수출 대비 % (Statistics Denmark · UN Comtrade)",
+            "bars": [
+              {
+                "label": "의약품·바이오 (인슐린·GLP-1 등)",
+                "value": 22.8,
+                "highlight": true
+              },
+              {
+                "label": "풍력터빈·산업용 친환경 기계장비",
+                "value": 18.6,
+                "highlight": true
+              },
+              {
+                "label": "고부가 농축산·식품 가공",
+                "value": 16.2,
+                "highlight": false
+              },
+              {
+                "label": "전자·정밀의료기기 (보청기·계측 등)",
+                "value": 12.4,
+                "highlight": true
+              },
+              {
+                "label": "화학·소비재·기타 (LEGO 등)",
+                "value": 14.5,
+                "highlight": false
+              }
+            ]
+          },
+          "structure_shift": {
+            "title": "과거 vs 현재 산업·수출 구조 변화 (1995 → 2025, World Bank WDI)",
+            "unit": "GDP 대비 %",
+            "past_year": 1995,
+            "curr_year": 2025,
+            "items": [
+              {
+                "label": "GDP 대비 총수출 (상품+서비스)",
+                "past": 36.6,
+                "curr": 70.1
+              },
+              {
+                "label": "제조업 부가가치 비중 (바이오 도약으로 반등)",
+                "past": 14.7,
+                "curr": 18.7
+              },
+              {
+                "label": "서비스업 부가가치 비중 (글로벌 해운 등)",
+                "past": 61.7,
+                "curr": 62.7
+              },
+              {
+                "label": "GDP 대비 총투자",
+                "past": 20.6,
+                "curr": 22.1
+              }
+            ]
+          },
+          "korea_lesson": "모든 산업을 다 잘하려 하기보다 글로벌 시장을 지배하는 2~3개 초격차 챔피언(바이오·그린테크·해운)을 키우면 선진국 진입 후에도 제조업 비중과 성장률이 다시 반등한다."
+        },
+        "NLD": {
+          "iso3": "NLD",
+          "name_ko": "네덜란드",
+          "epithet_ko": "세계 산업의 핵심 길목",
+          "headline_ko": "반도체 노광장비·유럽 관문 물류·스마트 농업으로 글로벌 공급망의 길목을 선점한 전략",
+          "photo": "./images/dna-netherlands.jpg",
+          "gni_vs_gdp_note": "2025년 1인당 명목 GNI $72,127 (2003년 3만 달러 도달 후 불과 4년 만인 2007년 5만 달러 돌파)",
+          "core_industries": [
+            {
+              "name": "반도체 극자외선(EUV) 노광·전공정 장비",
+              "metric_label": "EUV 노광장비 세계 점유율 100%",
+              "companies": "ASML · NXP Semiconductors · ASM International"
+            },
+            {
+              "name": "유럽 최대 항만·관문 물류·에너지 허브",
+              "metric_label": "GDP 대비 총수출 80.7%",
+              "companies": "Port of Rotterdam · DHL Supply · Royal Vopak"
+            },
+            {
+              "name": "스마트 온실·종자·정밀 농식품 수출",
+              "metric_label": "농식품 수출 세계 2위",
+              "companies": "Unilever · Heineken · Rijk Zwaan"
+            }
+          ],
+          "sector_chart": {
+            "title": "네덜란드 주요 품목별 상품수출 비중 (2024, 자체 생산 수출 기준)",
+            "unit": "국내 생산 상품수출 대비 % (CBS Netherlands · UN Comtrade)",
+            "bars": [
+              {
+                "label": "반도체 노광장비·첨단 특수기계 (HS 8486 등)",
+                "value": 24.6,
+                "highlight": true
+              },
+              {
+                "label": "스마트 농식품·원예·종자 (Agri-Food)",
+                "value": 21.4,
+                "highlight": true
+              },
+              {
+                "label": "화학·의약·정밀소재",
+                "value": 18.2,
+                "highlight": false
+              },
+              {
+                "label": "에너지·정유·해양 플랜트",
+                "value": 13.8,
+                "highlight": false
+              },
+              {
+                "label": "전자·의료기기 (Philips 등)",
+                "value": 11.5,
+                "highlight": true
+              }
+            ]
+          },
+          "structure_shift": {
+            "title": "과거 vs 현재 산업·수출 구조 변화 (1995 → 2025, World Bank WDI)",
+            "unit": "GDP 대비 %",
+            "past_year": 1995,
+            "curr_year": 2025,
+            "items": [
+              {
+                "label": "GDP 대비 총수출 (상품+서비스)",
+                "past": 57.7,
+                "curr": 80.7
+              },
+              {
+                "label": "서비스업 부가가치 비중 (물류·기술서비스)",
+                "past": 64.4,
+                "curr": 70.4
+              },
+              {
+                "label": "제조업 부가가치 비중",
+                "past": 14.6,
+                "curr": 10.1
+              },
+              {
+                "label": "GDP 대비 총투자",
+                "past": 21.4,
+                "curr": 19.8
+              }
+            ]
+          },
+          "korea_lesson": "최종 조립품 경쟁을 넘어 글로벌 공급망 전체가 의존할 수밖에 없는 핵심 장비·소재(Chokepoint Technology)를 장악하는 것이 가장 강력한 소득 방어벽이다."
+        },
+        "JPN": {
+          "iso3": "JPN",
+          "name_ko": "일본",
+          "epithet_ko": "제조업과 해외 자산",
+          "headline_ko": "자동차·소재·해외 투자소득으로 버티나 디지털 전환 지연과 엔저로 5만 달러에서 후퇴한 사례",
+          "photo": "./images/dna-japan.jpg",
+          "gni_vs_gdp_note": "2012년 1인당 GNI $50,984 정점 후 2025년 $38,220으로 25% 하락 · 다만 막대한 해외 순자산 덕분에 해외 순수취 본원소득이 GDP의 +6.3%(1인당 GNI가 GDP $35,951보다 $2,269 높음)를 방어",
+          "core_industries": [
+            {
+              "name": "완성차·하이브리드·모빌리티 부품",
+              "metric_label": "상품수출 비중 21.8%",
+              "companies": "Toyota · Honda · Denso"
+            },
+            {
+              "name": "반도체 제조장비·로보틱스·공작기계",
+              "metric_label": "상품수출 비중 19.4%",
+              "companies": "Tokyo Electron · Fanuc · Keyence"
+            },
+            {
+              "name": "첨단 화학소재·해외 직접투자·상사",
+              "metric_label": "해외 순본원소득 GDP의 +6.3%",
+              "companies": "Shin-Etsu · Mitsubishi Corp · Sony"
+            }
+          ],
+          "sector_chart": {
+            "title": "일본 주요 품목별 상품수출 비중 (2024)",
+            "unit": "총 상품수출 대비 % (일본 재무성 무역통계 · UN Comtrade)",
+            "bars": [
+              {
+                "label": "자동차·운송장비 및 핵심 부품 (HS 87)",
+                "value": 21.8,
+                "highlight": true
+              },
+              {
+                "label": "반도체 장비·산업용 기계 (HS 84)",
+                "value": 19.4,
+                "highlight": true
+              },
+              {
+                "label": "전자부품·센서·전기기기 (HS 85)",
+                "value": 16.5,
+                "highlight": false
+              },
+              {
+                "label": "반도체용 정밀화학·특수소재 (HS 28–39)",
+                "value": 11.2,
+                "highlight": true
+              },
+              {
+                "label": "철강·비철금속·정밀광학기기",
+                "value": 13.8,
+                "highlight": false
+              }
+            ]
+          },
+          "structure_shift": {
+            "title": "과거 vs 현재 산업·소득 구조 변화 (1995 → 2025, World Bank WDI)",
+            "unit": "GDP 대비 %",
+            "past_year": 1995,
+            "curr_year": 2025,
+            "items": [
+              {
+                "label": "제조업 부가가치 비중 (2023 확정)",
+                "past": 23.5,
+                "curr": 19.5
+              },
+              {
+                "label": "GDP 대비 총수출 (수출 비중 확대)",
+                "past": 8.7,
+                "curr": 21.1
+              },
+              {
+                "label": "GDP 대비 총투자 (장기 투자율 둔화)",
+                "past": 32.3,
+                "curr": 27.8
+              },
+              {
+                "label": "GDP 대비 해외 순수취 본원소득",
+                "past": 0.8,
+                "curr": 6.3
+              }
+            ]
+          },
+          "korea_lesson": "해외 자산과 전통 제조업만으로는 고령화와 통화 약세(엔저)에 따른 달러 소득 추락을 막을 수 없으며, 신산업 전환과 생산성 혁신이 멈추면 5만 달러 도달 후에도 다시 밀려난다."
+        },
+        "KOR": {
+          "iso3": "KOR",
+          "name_ko": "대한민국",
+          "epithet_ko": "수출 제조업 강국",
+          "headline_ko": "반도체·자동차·조선 3대 주력 제조업 집중 성장과 3만 달러대 11년 정체를 돌파할 구조 전환 과제",
+          "photo": "./images/cover-seoul.jpg",
+          "gni_vs_gdp_note": "2025년 1인당 명목 GNI $36,849 (1인당 GDP $36,227 + 해외 순수취 본원소득 GDP 대비 +1.7%) · 2014년 3만 달러 진입 후 원화 약세(1,422원/$)와 비IT·서비스 생산성 정체로 11년째 3만 달러대 체류",
+          "core_industries": [
+            {
+              "name": "메모리 반도체 (HBM·D램·낸드)",
+              "metric_label": "상품수출 비중 20.8% ('24) → 25%+ ('25)",
+              "companies": "삼성전자 · SK하이닉스"
+            },
+            {
+              "name": "자동차·전기차·이차전지",
+              "metric_label": "상품수출 비중 14.2%",
+              "companies": "현대자동차 · 기아 · LG에너지솔루션"
+            },
+            {
+              "name": "고부가 조선(LNG선)·바이오·방산",
+              "metric_label": "선박·정밀기계 수출 비중 11.6%",
+              "companies": "HD현대중공업 · 한화에어로스페이스 · 삼성바이오로직스"
+            }
+          ],
+          "sector_chart": {
+            "title": "대한민국 주요 품목별 상품수출 비중 (2024 확정)",
+            "unit": "총 상품수출 $6,838억 대비 % (관세청·한국무역협회 K-stat)",
+            "bars": [
+              {
+                "label": "반도체 (D램·HBM·플래시 등)",
+                "value": 20.8,
+                "highlight": true
+              },
+              {
+                "label": "자동차 및 자동차 부품",
+                "value": 14.2,
+                "highlight": true
+              },
+              {
+                "label": "일반기계·선박(LNG선)·해양",
+                "value": 11.6,
+                "highlight": true
+              },
+              {
+                "label": "석유제품·석유화학",
+                "value": 13.8,
+                "highlight": false
+              },
+              {
+                "label": "이차전지·무선통신·디스플레이·바이오",
+                "value": 12.4,
+                "highlight": false
+              }
+            ]
+          },
+          "structure_shift": {
+            "title": "과거 vs 현재 산업·수출 구조 변화 (1995 → 2025, World Bank WDI)",
+            "unit": "GDP 대비 %",
+            "past_year": 1995,
+            "curr_year": 2025,
+            "items": [
+              {
+                "label": "GDP 대비 총수출 (상품+서비스)",
+                "past": 25.1,
+                "curr": 45.8
+              },
+              {
+                "label": "제조업 부가가치 비중 (주요국 최고 수준)",
+                "past": 26.3,
+                "curr": 27.4
+              },
+              {
+                "label": "서비스업 부가가치 비중",
+                "past": 49.7,
+                "curr": 57.2
+              },
+              {
+                "label": "GDP 대비 총투자",
+                "past": 39.3,
+                "curr": 29.1
+              }
+            ]
+          },
+          "korea_lesson": "반도체·자동차 등 주력 제조업의 초격차를 지키면서 고부가 서비스·바이오·AI 신성장동력으로 수출 저변을 넓히고, 자본시장·외환 건전성 강화로 원화 가치를 방어해야 5만 달러 벽을 넘는다."
+        }
       }
     }
   },

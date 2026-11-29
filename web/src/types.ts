@@ -120,6 +120,53 @@ export interface DnaIndicatorMeta {
   decimals: number;
 }
 
+export interface DnaExhibitionIndustry {
+  name: string;
+  metric_label: string;
+  companies: string;
+}
+
+export interface DnaExhibitionSectorBar {
+  label: string;
+  value: number;
+  highlight?: boolean;
+}
+
+export interface DnaExhibitionShiftItem {
+  label: string;
+  past: number;
+  curr: number;
+}
+
+export interface DnaExhibitionCountry {
+  iso3: string;
+  name_ko: string;
+  epithet_ko: string;
+  headline_ko: string;
+  photo: string;
+  gni_vs_gdp_note: string;
+  core_industries: DnaExhibitionIndustry[];
+  sector_chart: {
+    title: string;
+    unit: string;
+    bars: DnaExhibitionSectorBar[];
+  };
+  structure_shift: {
+    title: string;
+    unit: string;
+    past_year: number;
+    curr_year: number;
+    items: DnaExhibitionShiftItem[];
+  };
+  korea_lesson: string;
+}
+
+export interface DnaExhibition {
+  source: string;
+  methodology_note: string;
+  countries: Record<string, DnaExhibitionCountry>;
+}
+
 export interface DnaIndicatorSummary {
   latest_year: number | null;
   latest_val: number | null;
@@ -348,6 +395,7 @@ export interface RoadTo50kDataset {
     indicators_meta: DnaIndicatorMeta[];
     countries: Record<string, DnaCountryProfile>;
     semicon_export_engine?: SemiconExportEngine | null;
+    exhibition?: DnaExhibition;
   };
   formula: {
     countries: Record<string, FormulaCountry>;
