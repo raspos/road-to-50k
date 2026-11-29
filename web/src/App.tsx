@@ -357,7 +357,11 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
             fontFamily: "IBM Plex Mono",
             fontSize: 12.5,
             fontWeight: 700,
-            color: (p: any) => (p.value >= 50000 ? "#111312" : "#FFFFFF"),
+            color: (p: any) => {
+              if (p.value >= 50000) return "#111312";
+              const c = sorted[p.dataIndex];
+              return c?.iso3 === "KOR" ? "#FFFFFF" : "#111312";
+            },
             formatter: (p: any) => fmtUsd(p.value, 0),
           },
           markLine: {
@@ -536,7 +540,7 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
       animationDurationUpdate: isPlaying ? stepIntervalMs : 450,
       animationEasing: "linear" as const,
       animationEasingUpdate: "linear" as const,
-      grid: { top: 32, right: 195, bottom: 24, left: 48 },
+      grid: { top: 32, right: 195, bottom: 24, left: 108 },
       tooltip: {
         trigger: "axis",
         axisPointer: { type: "shadow" },
@@ -601,8 +605,10 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
             fontFamily: "IBM Plex Mono",
             fontSize: 12.5,
             fontWeight: 700,
-            color: (p: any) =>
-              p.value < 4000 ? "#111312" : p.value < 50000 ? "#FFFFFF" : "#111312",
+            color: (p: any) => {
+              if (p.value < 4000 || p.value >= 50000) return "#111312";
+              return p.name === "KOR" ? "#FFFFFF" : "#111312";
+            },
             formatter: (p: any) => {
               const valStr = fmtUsd(p.value, 0);
               const badge = p.value >= 50000 ? " ★" : "";
