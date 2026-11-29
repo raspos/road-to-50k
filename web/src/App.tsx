@@ -339,31 +339,31 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
         {
           type: "bar",
           barWidth: 22,
-          data: sorted.map((c) => ({
-            value: Math.round(c.latest_gni_pc),
-            itemStyle: {
-              color:
-                c.iso3 === "KOR"
-                  ? KOR_COLOR
-                  : c.latest_gni_pc >= 50000
-                  ? PEER_DARK
-                  : PEER_MUTED,
-            },
-          })),
-          label: {
-            show: true,
-            position: (p: any) => (p.value >= 50000 ? "right" : "insideRight"),
-            distance: 8,
-            fontFamily: "IBM Plex Mono",
-            fontSize: 12.5,
-            fontWeight: 700,
-            color: (p: any) => {
-              if (p.value >= 50000) return "#111312";
-              const c = sorted[p.dataIndex];
-              return c?.iso3 === "KOR" ? "#FFFFFF" : "#111312";
-            },
-            formatter: (p: any) => fmtUsd(p.value, 0),
-          },
+          data: sorted.map((c) => {
+            const val = Math.round(c.latest_gni_pc);
+            const isKor = c.iso3 === "KOR";
+            const above50k = val >= 50000;
+            const barColor = isKor ? KOR_COLOR : above50k ? PEER_DARK : PEER_MUTED;
+            const isDarkBar = isKor || above50k;
+            const canFitInside = val > 12000;
+
+            return {
+              value: val,
+              itemStyle: {
+                color: barColor,
+              },
+              label: {
+                show: true,
+                position: canFitInside ? "insideRight" : "right",
+                distance: 8,
+                color: canFitInside && isDarkBar ? "#FFFFFF" : "#111312",
+                fontFamily: "IBM Plex Mono",
+                fontSize: 12.5,
+                fontWeight: 700,
+                formatter: (p: any) => fmtUsd(p.value, 0),
+              },
+            };
+          }),
           markLine: {
             silent: true,
             symbol: "none",
@@ -518,12 +518,27 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
       const val = Math.round(rawVal);
       const isKor = c.iso3 === "KOR";
       const above50k = val >= 50000;
+      const barColor = isKor ? KOR_COLOR : above50k ? PEER_DARK : PEER_MUTED;
+      const isDarkBar = isKor || above50k;
+      const canFitInside = val > 12000;
+      const valStr = fmtUsd(val, 0);
+      const badge = above50k ? " ★" : "";
 
       return {
         name: c.iso3,
         value: val,
         itemStyle: {
-          color: isKor ? KOR_COLOR : above50k ? PEER_DARK : PEER_MUTED,
+          color: barColor,
+        },
+        label: {
+          show: true,
+          position: canFitInside ? "insideRight" : "right",
+          distance: 8,
+          color: canFitInside && isDarkBar ? "#FFFFFF" : "#111312",
+          fontFamily: "IBM Plex Mono",
+          fontSize: 12.5,
+          fontWeight: 700,
+          formatter: () => `${valStr}${badge}`,
         },
       };
     });
@@ -597,24 +612,6 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
           type: "bar",
           barWidth: 26,
           data: barData,
-          label: {
-            show: true,
-            position: (p: any) =>
-              p.value < 4000 ? "right" : p.value < 50000 ? "insideRight" : "right",
-            distance: 8,
-            fontFamily: "IBM Plex Mono",
-            fontSize: 12.5,
-            fontWeight: 700,
-            color: (p: any) => {
-              if (p.value < 4000 || p.value >= 50000) return "#111312";
-              return p.name === "KOR" ? "#FFFFFF" : "#111312";
-            },
-            formatter: (p: any) => {
-              const valStr = fmtUsd(p.value, 0);
-              const badge = p.value >= 50000 ? " ★" : "";
-              return `${valStr}${badge}`;
-            },
-          },
           markLine: {
             silent: true,
             symbol: "none",
