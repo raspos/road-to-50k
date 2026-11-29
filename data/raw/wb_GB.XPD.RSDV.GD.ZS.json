@@ -6,7 +6,7 @@
   "unit": "% of GDP",
   "url": "https://api.worldbank.org/v2/country/all/indicator/GB.XPD.RSDV.GD.ZS?date=1970:2025&per_page=20000&format=json",
   "last_updated": "2026-11-11",
-  "collected_at": "2026-11-29T13:51:45Z",
+  "collected_at": "2026-11-29T13:54:23Z",
   "total_raw_rows": 14896,
   "non_null_rows": 3140,
   "records": [
