@@ -156,7 +156,7 @@ function CoverSection({ hero, korRace }: { hero: HeroData; korRace: RaceCountry 
         <div className="cover-content">
           <div className="cover-kicker">2027 NEW YEAR SPECIAL</div>
           <h1 className="cover-title-en">ROAD TO $50K</h1>
-          <div className="cover-title-ko">대한민국 5만 달러의 조건</div>
+          <div className="cover-title-ko">대한민국 소득 5만 달러의 조건</div>
           <p className="cover-lead">한국은 무엇으로 다음 1만 달러를 벌 것인가.</p>
         </div>
       </div>
@@ -1477,7 +1477,7 @@ function FooterSection({ data }: { data: RoadTo50kDataset }) {
       <div className="container">
         <div className="footer-bar">
           <div>
-            <strong style={{ color: "var(--ink)" }}>ROAD TO $50K | 대한민국 5만 달러의 조건</strong> · DataBrew 2027 신년 기획
+            <strong style={{ color: "var(--ink)" }}>ROAD TO $50K | 대한민국 소득 5만 달러의 조건</strong> · DataBrew 2027 신년 기획
             <details className="ed-drawer" style={{ marginTop: 8, borderTop: "none", paddingTop: 0 }}>
               <summary>데이터 출처 · 기준 시점 · 주의사항</summary>
               <div className="ed-drawer-content">

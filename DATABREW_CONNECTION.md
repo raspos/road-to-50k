@@ -1,7 +1,7 @@
 # databrew 등록용 정보 — ROAD TO $50K
 
 - 서비스명: ROAD TO $50K
-- 한글명: 대한민국 5만 달러의 조건
+- 한글명: 대한민국 소득 5만 달러의 조건
 - 슬로건: 한국은 어떻게 5만 달러 국가가 될 수 있을까.
 - 분류: ECONOMY · DATA JOURNALISM
 - 프로젝트 경로: `road-to-50k`

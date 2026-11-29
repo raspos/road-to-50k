@@ -911,7 +911,7 @@ def main():
 
     full_dataset = {
         "metadata": {
-            "project": "ROAD TO $50K | 대한민국 5만 달러의 조건",
+            "project": "ROAD TO $50K | 대한민국 소득 5만 달러의 조건",
             "processed_at": processed_at,
             "primary_metric": "시장환율 기준 1인당 명목 GNI (Current US$, World Bank WDI NY.GNP.MKTP.CD / SP.POP.TOTL)",
             "methodology_note": "국가 간 비교의 일관성을 위해 모든 국가는 World Bank WDI의 시장환율 기준 명목 GNI(NY.GNP.MKTP.CD)를 총인구(SP.POP.TOTL)로 나눈 수치를 사용한다. 세계은행 Atlas 방식(3년 이동평균 환율), 명목 GDP, 구매력평가(PPP) 기준 소득을 혼용하지 않는다.",
