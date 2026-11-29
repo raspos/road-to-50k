@@ -32,6 +32,36 @@ const COUNTRY_FLAGS: Record<string, string> = {
   ESP: "🇪🇸",
 };
 
+// Embedded SVG Flag Data URIs so Windows browsers render crisp full-color flags inside ECharts
+const FLAG_SVGS: Record<string, string> = {
+  KOR: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24"><rect width="36" height="24" fill="#fff" stroke="#ccc" stroke-width="1"/><circle cx="18" cy="12" r="6" fill="#CD2E3A"/><path d="M18,12 a3,3 0 0,1 6,0 a3,3 0 0,1 -6,0 a3,3 0 0,0 -6,0 a3,3 0 0,0 6,0" fill="#0047A0"/><g stroke="#000" stroke-width="1.3"><line x1="7" y1="5" x2="10" y2="9"/><line x1="8.5" y1="3.8" x2="11.5" y2="7.8"/><line x1="26" y1="15" x2="29" y2="19"/><line x1="24.5" y1="16.2" x2="27.5" y2="20.2"/><line x1="26" y1="9" x2="29" y2="5"/><line x1="24.5" y1="7.8" x2="27.5" y2="3.8"/><line x1="7" y1="19" x2="10" y2="15"/><line x1="8.5" y1="20.2" x2="11.5" y2="16.2"/></g></svg>`),
+  USA: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24"><rect width="36" height="24" fill="#B22234"/><g fill="#fff"><rect y="3.4" width="36" height="1.8"/><rect y="7" width="36" height="1.8"/><rect y="10.6" width="36" height="1.8"/><rect y="14.2" width="36" height="1.8"/><rect y="17.8" width="36" height="1.8"/><rect y="21.4" width="36" height="1.8"/></g><rect width="15" height="12.5" fill="#3C3B6E"/></svg>`),
+  JPN: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24"><rect width="36" height="24" fill="#fff" stroke="#ccc" stroke-width="1"/><circle cx="18" cy="12" r="6.5" fill="#BC002D"/></svg>`),
+  DEU: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24"><rect width="36" height="8" fill="#000"/><rect y="8" width="36" height="8" fill="#D00"/><rect y="16" width="36" height="8" fill="#FFCE00"/></svg>`),
+  GBR: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24"><rect width="36" height="24" fill="#012169"/><path d="M0,0 L36,24 M36,0 L0,24" stroke="#fff" stroke-width="4"/><path d="M0,0 L36,24 M36,0 L0,24" stroke="#C8102E" stroke-width="2"/><path d="M18,0 V24 M0,12 H36" stroke="#fff" stroke-width="6"/><path d="M18,0 V24 M0,12 H36" stroke="#C8102E" stroke-width="3.6"/></svg>`),
+  FRA: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24"><rect width="12" height="24" fill="#002395"/><rect x="12" width="12" height="24" fill="#fff"/><rect x="24" width="12" height="24" fill="#ED2939"/><rect width="36" height="24" fill="none" stroke="#ccc" stroke-width="0.8"/></svg>`),
+  ITA: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24"><rect width="12" height="24" fill="#009246"/><rect x="12" width="12" height="24" fill="#fff"/><rect x="24" width="12" height="24" fill="#CE2B37"/><rect width="36" height="24" fill="none" stroke="#ccc" stroke-width="0.8"/></svg>`),
+  CHE: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24"><rect width="36" height="24" fill="#D52B1E"/><rect x="15.5" y="5" width="5" height="14" fill="#fff"/><rect x="11" y="9.5" width="14" height="5" fill="#fff"/></svg>`),
+  SGP: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24"><rect width="36" height="12" fill="#EF3340"/><rect y="12" width="36" height="12" fill="#fff"/><circle cx="10" cy="6" r="4" fill="#fff"/><circle cx="11.5" cy="6" r="3.6" fill="#EF3340"/><rect width="36" height="24" fill="none" stroke="#ccc" stroke-width="0.8"/></svg>`),
+  IRL: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24"><rect width="12" height="24" fill="#169B62"/><rect x="12" width="12" height="24" fill="#fff"/><rect x="24" width="12" height="24" fill="#FF883E"/><rect width="36" height="24" fill="none" stroke="#ccc" stroke-width="0.8"/></svg>`),
+  DNK: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24"><rect width="36" height="24" fill="#C60C30"/><rect x="10" width="4" height="24" fill="#fff"/><rect y="10" width="36" height="4" fill="#fff"/></svg>`),
+  NLD: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24"><rect width="36" height="8" fill="#AE1C28"/><rect y="8" width="36" height="8" fill="#fff"/><rect y="16" width="36" height="8" fill="#21468B"/></svg>`),
+  AUS: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24"><rect width="36" height="24" fill="#00008B"/><path d="M0,0 L18,12 M18,0 L0,12" stroke="#fff" stroke-width="2.2"/><path d="M9,0 V12 M0,6 H18" stroke="#fff" stroke-width="3.2"/><path d="M9,0 V12 M0,6 H18" stroke="#C8102E" stroke-width="1.8"/><circle cx="9" cy="18" r="2.2" fill="#fff"/><circle cx="27" cy="6" r="1.5" fill="#fff"/><circle cx="27" cy="18" r="1.5" fill="#fff"/><circle cx="23" cy="12" r="1.5" fill="#fff"/><circle cx="31" cy="11" r="1.5" fill="#fff"/></svg>`),
+  CAN: "data:image/svg+xml;utf8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 24"><rect width="9" height="24" fill="#FF0000"/><rect x="9" width="18" height="24" fill="#fff"/><rect x="27" width="9" height="24" fill="#FF0000"/><polygon points="18,5 15,12 12,11 14,16 11,16 17,18 17,21 19,21 19,18 25,16 22,16 24,11 21,12" fill="#FF0000"/></svg>`),
+};
+
+const ECHARTS_FLAG_RICH = Object.fromEntries(
+  Object.entries(FLAG_SVGS).map(([iso, uri]) => [
+    iso,
+    {
+      height: 15,
+      width: 22,
+      align: "center",
+      backgroundColor: { image: uri },
+    },
+  ])
+);
+
 const DNA_SHOWCASE_NATIONS: {
   iso3: string;
   name_ko: string;
@@ -317,7 +347,7 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
 
     return {
       animation: false,
-      grid: { top: 28, right: 110, bottom: 20, left: 102 },
+      grid: { top: 28, right: 110, bottom: 20, left: 108 },
       tooltip: {
         trigger: "axis",
         axisPointer: { type: "shadow" },
@@ -327,7 +357,7 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
         textStyle: { color: "#111312", fontSize: 13 },
         formatter: (p: any) => {
           const c = sorted[p[0].dataIndex];
-          return `<b>${COUNTRY_FLAGS[c.iso3] ?? ""} ${c.name_ko}</b> (${c.latest_year})<br/>1인당 GNI: <b>${fmtUsd(c.latest_gni_pc, 0)}</b>`;
+          return `<b>${c.name_ko}</b> (${c.latest_year})<br/>1인당 GNI: <b>${fmtUsd(c.latest_gni_pc, 0)}</b>`;
         },
       },
       xAxis: {
@@ -340,15 +370,20 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
       },
       yAxis: {
         type: "category",
-        data: sorted.map((c) => `${COUNTRY_FLAGS[c.iso3] ?? ""} ${c.name_ko}`),
+        data: sorted.map((c) => c.iso3),
         inverse: true,
         axisLine: { lineStyle: { color: "#111312", width: 1.5 } },
         axisTick: { show: false },
         axisLabel: {
           fontFamily: "IBM Plex Sans KR",
           fontSize: 13,
-          fontWeight: (v: string) => (v.includes("한국") ? 800 : 600),
-          color: (v: string) => (v.includes("한국") ? KOR_COLOR : "#111312"),
+          fontWeight: (iso: string) => (iso === "KOR" ? 800 : 600),
+          color: (iso: string) => (iso === "KOR" ? KOR_COLOR : "#111312"),
+          formatter: (iso: string) => {
+            const c = sorted.find((x) => x.iso3 === iso);
+            return `{${iso}|}  ${c?.name_ko ?? iso}`;
+          },
+          rich: ECHARTS_FLAG_RICH,
         },
       },
       series: [
@@ -406,7 +441,7 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
           s.years_to_50k !== undefined ? s.years_to_50k : s.years_elapsed_since_30k ?? 0;
         return {
           iso: c.iso3,
-          name: `${COUNTRY_FLAGS[c.iso3] ?? ""} ${c.name_ko}`,
+          name: c.name_ko,
           years: yrs,
           first30: s.first_30k_year,
           first50: s.first_50k_year,
@@ -418,7 +453,7 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
 
     return {
       animation: false,
-      grid: { top: 28, right: 155, bottom: 20, left: 102 },
+      grid: { top: 28, right: 155, bottom: 20, left: 108 },
       tooltip: {
         trigger: "axis",
         axisPointer: { type: "shadow" },
@@ -447,15 +482,20 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
       },
       yAxis: {
         type: "category",
-        data: rows.map((r) => r.name),
+        data: rows.map((r) => r.iso),
         inverse: true,
         axisLine: { lineStyle: { color: "#111312", width: 1.5 } },
         axisTick: { show: false },
         axisLabel: {
           fontFamily: "IBM Plex Sans KR",
           fontSize: 13,
-          fontWeight: (v: string) => (v.includes("한국") ? 800 : 600),
-          color: (v: string) => (v.includes("한국") ? KOR_COLOR : "#111312"),
+          fontWeight: (iso: string) => (iso === "KOR" ? 800 : 600),
+          color: (iso: string) => (iso === "KOR" ? KOR_COLOR : "#111312"),
+          formatter: (iso: string) => {
+            const r = rows.find((x) => x.iso === iso);
+            return `{${iso}|}  ${r?.name ?? iso}`;
+          },
+          rich: ECHARTS_FLAG_RICH,
         },
       },
       series: [
@@ -585,11 +625,8 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
         axisLine: { lineStyle: { color: "#111312", width: 2 } },
         axisTick: { show: false },
         axisLabel: {
-          fontFamily: "IBM Plex Mono",
-          fontSize: 13,
-          fontWeight: 700,
-          color: (iso: string) => (iso === "KOR" ? KOR_COLOR : "#111312"),
-          formatter: (iso: string) => COUNTRY_FLAGS[iso] ?? iso,
+          formatter: (iso: string) => `{${iso}|}`,
+          rich: ECHARTS_FLAG_RICH,
         },
         animationDuration: 300,
         animationDurationUpdate: isPlaying ? Math.round(stepIntervalMs * 0.85) : 350,
@@ -612,11 +649,11 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
             formatter: (p: any) => {
               const iso = p.name;
               const c = isoToCountry[iso];
-              const flag = COUNTRY_FLAGS[iso] ?? "";
               const valStr = fmtUsd(p.value, 0);
               const badge = p.value >= 50000 ? " ★$50k+" : "";
-              return `${flag} ${c?.name_ko ?? iso}  ${valStr}${badge}`;
+              return `{${iso}|}  ${c?.name_ko ?? iso}  ${valStr}${badge}`;
             },
+            rich: ECHARTS_FLAG_RICH,
           },
           markLine: {
             silent: true,
@@ -738,7 +775,12 @@ function RaceSection({ data }: { data: RoadTo50kDataset }) {
             notMerge={false}
           />
           <div className="bar-race-kor-rank-tag">
-            🇰🇷 대한민국 { fmtUsd(korRaceStats.gni, 0) } ({korRaceStats.rank}위/{korRaceStats.total}개국)
+            <img
+              src={FLAG_SVGS["KOR"]}
+              alt="대한민국 국기"
+              style={{ width: 24, height: 16, verticalAlign: "middle", marginRight: 8, border: "1px solid #ccc" }}
+            />
+            대한민국 {fmtUsd(korRaceStats.gni, 0)} ({korRaceStats.rank}위/{korRaceStats.total}개국)
           </div>
           <div className="bar-race-year-watermark" aria-live="polite">
             {raceYear}
