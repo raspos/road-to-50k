@@ -6,7 +6,7 @@
   "unit": "persons",
   "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=1970:2025&per_page=20000&format=json",
   "last_updated": "2026-11-11",
-  "collected_at": "2026-11-30T00:20:56Z",
+  "collected_at": "2026-12-02T07:51:12Z",
   "total_raw_rows": 14896,
   "non_null_rows": 14596,
   "records": [

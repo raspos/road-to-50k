@@ -1,6 +1,6 @@
 {
   "source": "IMF World Economic Outlook (WEO) DataMapper API v1",
-  "collected_at": "2026-11-30T00:20:56Z",
+  "collected_at": "2026-12-02T07:51:12Z",
   "indicators": {
     "NGDP_RPCH": {
       "name": "Real GDP growth (Annual percent change)",
