@@ -107,7 +107,7 @@ function TopBar() {
             ROAD TO $50K
           </a>
           <a
-            href="https://raspos.github.io/databrew/"
+            href="https://databrew.co.kr/"
             target="_blank"
             rel="noopener noreferrer"
             className="brand-databrew"
@@ -1487,7 +1487,7 @@ function FooterSection({ data }: { data: RoadTo50kDataset }) {
             </details>
           </div>
           <a
-            href="https://raspos.github.io/databrew/"
+            href="https://databrew.co.kr/"
             target="_blank"
             rel="noopener noreferrer"
             style={{ color: "var(--green)", fontWeight: 700 }}
