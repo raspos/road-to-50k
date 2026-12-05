@@ -1,7 +1,7 @@
 {
   "source": "한국은행 경제통계시스템(ECOS) 국민계정 (2020년 기준년 개편 확정·잠정 공표치)",
   "reference_note": "국제 비교는 전 국가 동일 기준인 World Bank WDI 시장환율 명목 GNI(NY.GNP.MKTP.CD / SP.POP.TOTL)를 사용하고, 한국은행 ECOS 공표 1인당 GNI(추계인구 및 한국은행 기준환율 적용)와의 산출 방식 차이를 명시함.",
-  "collected_at": "2026-12-02T07:51:12Z",
+  "collected_at": "2026-12-05T01:59:03Z",
   "series": {
     "2022": {
       "gni_per_capita_usd_bok": 35220,

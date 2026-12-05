@@ -1,7 +1,7 @@
 {
   "source": "World Bank Open Data API v2",
   "url": "https://api.worldbank.org/v2/country?per_page=400&format=json",
-  "collected_at": "2026-12-02T07:51:12Z",
+  "collected_at": "2026-12-05T01:59:03Z",
   "meta": {
     "page": 1,
     "pages": 1,
