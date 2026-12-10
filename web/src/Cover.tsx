@@ -1,0 +1,129 @@
+import { useEffect, useRef, useState } from "react";
+import type { HeroData, RaceCountry } from "./types";
+import { fmtPct, fmtUsd } from "./math";
+
+const chapters = [
+  ["cover", "표지"], ["race", "성장 레이스"], ["dna", "성장 DNA"],
+  ["formula", "성장 공식"], ["simulator", "시뮬레이터"],
+] as const;
+
+export function Masthead({ ready }: { ready: boolean }) {
+  const [active, setActive] = useState("cover");
+  const [open, setOpen] = useState(false);
+  const header = useRef<HTMLElement>(null);
+  const menu = useRef<HTMLButtonElement>(null);
+  const progress = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    let frame = 0;
+    const update = () => {
+      const top = (header.current?.offsetHeight ?? 60) + 48;
+      let current = "cover";
+      for (const [id] of chapters) {
+        const section = document.getElementById(id);
+        if (section && section.getBoundingClientRect().top <= top) current = id;
+      }
+      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      const ratio = distance > 0 ? Math.min(1, Math.max(0, window.scrollY / distance)) : 0;
+      if (progress.current) progress.current.style.transform = `scaleX(${ratio})`;
+      setActive(current);
+      frame = 0;
+    };
+    const schedule = () => { if (!frame) frame = requestAnimationFrame(update); };
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    update();
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, [ready]);
+  useEffect(() => {
+    if (!open) return;
+    const closeOutside = (e: PointerEvent) => {
+      if (!header.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") { setOpen(false); menu.current?.focus(); }
+    };
+    document.addEventListener("pointerdown", closeOutside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", closeOutside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+  const index = chapters.findIndex(([id]) => id === active);
+  return <header ref={header} className="masthead">
+    <a href="#story" className="skip-link">본문으로 이동</a>
+    <div className="container masthead-row">
+      <div className="masthead-brand"><a className="wordmark" href="https://databrew.co.kr/">databrew</a><a className="series-name" href="#cover">경제특집</a></div>
+      <button type="button" ref={menu} className="menu-toggle" aria-expanded={open} aria-controls="chapters" onClick={() => setOpen(!open)}>
+        <span>0{index + 1} / 05</span> {chapters[index][1]} <span aria-hidden="true">{open ? "▴" : "▾"}</span>
+      </button>
+      <nav id="chapters" aria-label="특집 목차" className={open ? "chapter-nav is-open" : "chapter-nav"}>
+        {chapters.map(([id, label], i) => <a href={`#${id}`} key={id} aria-current={active === id ? "location" : undefined} onClick={() => setOpen(false)}><small>0{i + 1}</small>{label}</a>)}
+      </nav>
+    </div>
+    <div ref={progress} className="reading-progress" aria-hidden="true" />
+  </header>;
+}
+
+type Series = RaceCountry["series_1980_2025"];
+
+function IncomeTrace({ hero, series }: { hero: HeroData; series: Series }) {
+  const first = series[0], last = series[series.length - 1];
+  const left = 45, right = 399, top = 38, bottom = 216;
+  const ceiling = Math.max(hero.target_usd, ...series.map(p => p.gni_pc));
+  const x = (year: number) => left + (right - left) * (year - first.year) / Math.max(1, last.year - first.year);
+  const y = (value: number) => bottom - (bottom - top) * value / ceiling;
+  const line = series.map((p, i) => `${i && series[i - 1].year === p.year - 1 ? "L" : "M"}${x(p.year).toFixed(2)},${y(p.gni_pc).toFixed(2)}`).join(" ");
+  const crossing = series.find(p => p.year === hero.first_30k_year);
+  const ticks = [first.year, ...[1990, 2000, 2010, 2020].filter(year => year > first.year && year < last.year - 7), last.year];
+  return <figure className="cover-figure">
+    <div className="figure-rubric"><span>FIG. 01</span><span>{first.year} — {last.year}</span></div>
+    <h2>한국의 1인당 국민소득</h2><p className="figure-unit">시장환율 기준 명목 GNI · 미국 달러</p>
+    <svg viewBox="0 0 448 247" className="income-trace" role="img" aria-labelledby="trace-title trace-desc">
+      <title id="trace-title">한국의 연도별 1인당 국민소득과 5만 달러 목표선</title>
+      <desc id="trace-desc">{first.year}년 {fmtUsd(first.gni_pc, 0)}에서 {last.year}년 {fmtUsd(last.gni_pc, 0)}. {hero.first_30k_year}년에 처음 3만 달러를 넘었다.</desc>
+      {[0, 10000, 20000, 30000, 40000].map(v => <g key={v}><line className="trace-rule" x1={left} x2={right} y1={y(v)} y2={y(v)} /><text x={left - 8} y={y(v) + 4} textAnchor="end">{v === 0 ? "0" : v / 1000 + "k"}</text></g>)}
+      <line className="trace-target" x1={left} x2={right} y1={y(hero.target_usd)} y2={y(hero.target_usd)} />
+      <text className="trace-goal-label" x={right} y={y(hero.target_usd) - 10} textAnchor="end">목표 {fmtUsd(hero.target_usd, 0)}</text>
+      <path className="trace-series" d={line} />
+      {crossing && <g><line className="trace-guide" x1={x(crossing.year)} y1={y(crossing.gni_pc)} x2={x(crossing.year) - 23} y2={y(crossing.gni_pc) - 31} />
+        <circle cx={x(crossing.year)} cy={y(crossing.gni_pc)} r="3.6" className="trace-point" /><text className="trace-note" x={x(crossing.year) - 24} y={y(crossing.gni_pc) - 36} textAnchor="end">{crossing.year} · 첫 3만 달러</text></g>}
+      <circle cx={x(last.year)} cy={y(last.gni_pc)} r="4.5" className="trace-point" />
+      <text className="trace-latest" x={right + 1} y={y(last.gni_pc) - 12} textAnchor="end">{fmtUsd(last.gni_pc, 0)}</text>
+      {ticks.map(year => <text key={year} x={x(year)} y={bottom + 20} textAnchor="middle">{year}</text>)}
+    </svg>
+    <figcaption>자료 · World Bank, World Development Indicators</figcaption>
+  </figure>;
+}
+
+export function Cover({ hero, series, milestones }: { hero: HeroData; series: Series; milestones: RaceCountry["first_reached"] }) {
+  return <section id="cover" className="cover container" aria-labelledby="cover-heading">
+    <div className="issue-line"><span><i /> ECONOMY <b>/</b> DATA JOURNALISM</span><span>{hero.latest_year}년 실적 기준</span></div>
+    <div className="cover-spread">
+      <div className="cover-copy">
+        <div className="cover-slug">ROAD TO $50K</div>
+        <div className="cover-target" aria-hidden="true"><span>$</span>{fmtUsd(hero.target_usd, 0).slice(1)}</div>
+        <h1 id="cover-heading">대한민국 5만 달러의 조건</h1>
+        <p className="cover-deck">한국은 무엇으로 다음 1만 달러를 벌 것인가.</p>
+        <a className="read-story" href="#race">특집 읽기 <span aria-hidden="true">↓</span></a>
+      </div>
+      <IncomeTrace hero={hero} series={series} />
+      <div className="cover-ledger">
+        <dl><dt>한국의 1인당 국민소득</dt><dd>{fmtUsd(hero.gni_per_capita_usd, 0)}</dd><dd className="ledger-note">{hero.latest_year}년 · World Bank WDI</dd></dl>
+        <dl><dt>목표까지 남은 금액</dt><dd>{fmtUsd(hero.remaining_usd, 0)}</dd><dd className="ledger-note">1인당 명목 GNI 기준</dd></dl>
+        <dl><dt>5만 달러 달성률</dt><dd>{fmtPct(hero.achievement_rate_pct, 1)}</dd><dd className="target-meter" aria-hidden="true"><i style={{ width: `${Math.min(100, hero.achievement_rate_pct)}%` }} /></dd></dl>
+      </div>
+    </div>
+    <details className="cover-milestones"><summary>소득 이정표와 연도별 실적</summary>
+      <dl>{([["k10", 10000], ["k20", 20000], ["k30", 30000], ["k40", 40000], ["k50", hero.target_usd]] as const).map(([k, value]) => <div key={k}><dt>{fmtUsd(value, 0)}</dt><dd>{milestones[k] ? `${milestones[k]}년 첫 도달` : "미도달"}</dd></div>)}</dl>
+      <table><caption>한국의 연도별 1인당 명목 GNI · World Bank WDI</caption><thead><tr><th>연도</th><th>미국 달러</th></tr></thead><tbody>{series.map(p => <tr key={p.year}><th scope="row">{p.year}</th><td>{fmtUsd(p.gni_pc, 0)}</td></tr>)}</tbody></table>
+    </details>
+  </section>;
+}

@@ -1,0 +1,271 @@
+{
+  "viewport": [
+    768,
+    1024
+  ],
+  "pageWidth": 768,
+  "pageHeight": 7367,
+  "sections": [
+    {
+      "id": "cover",
+      "x": 0,
+      "y": 55,
+      "w": 768,
+      "h": 624,
+      "heading": "대한민국 5만 달러의 조건"
+    },
+    {
+      "id": "race",
+      "x": 35,
+      "y": 679,
+      "w": 697,
+      "h": 2960,
+      "heading": "5만 달러를 향한 경주"
+    },
+    {
+      "id": "dna",
+      "x": 35,
+      "y": 3639,
+      "w": 697,
+      "h": 1468,
+      "heading": "부유한 나라들의 성장 DNA"
+    },
+    {
+      "id": "formula",
+      "x": 35,
+      "y": 5107,
+      "w": 697,
+      "h": 976,
+      "heading": "부유해지는 공식"
+    },
+    {
+      "id": "simulator",
+      "x": 35,
+      "y": 6083,
+      "w": 697,
+      "h": 1052,
+      "heading": "대한민국, 언제 5만 달러에 도달할까?"
+    }
+  ],
+  "charts": [
+    {
+      "name": "한국의 연도별 1인당 국민소득과 5만 달러 목표선",
+      "size": [
+        306,
+        169
+      ],
+      "dataRows": 0
+    },
+    {
+      "name": "국가별 최근 1인당 국민소득",
+      "size": [
+        697,
+        662
+      ],
+      "dataRows": 14
+    },
+    {
+      "name": "3만 달러에서 5만 달러까지의 기간과 도달 여부",
+      "size": [
+        697,
+        664
+      ],
+      "dataRows": 14
+    },
+    {
+      "name": "1980년 국가별 1인당 국민소득 순위",
+      "size": [
+        455,
+        662
+      ],
+      "dataRows": 14
+    },
+    {
+      "name": "한국 2014–2025년 1인당 GNI 변화의 요인별 기여액",
+      "size": [
+        455,
+        339
+      ],
+      "dataRows": 6
+    },
+    {
+      "name": "한국의 1인당 국민소득 경로",
+      "size": [
+        414,
+        615
+      ],
+      "dataRows": 8
+    }
+  ],
+  "smallTargets": [],
+  "controlCount": 77,
+  "hero": [
+    [
+      "H1",
+      "대한민국 5만 달러의 조건",
+      {
+        "x": 35,
+        "y": 310,
+        "w": 338,
+        "h": 38
+      }
+    ]
+  ],
+  "brokenImages": [],
+  "scripts": [
+    "application/ld+json",
+    "http://127.0.0.1:4187/road-to-50k/assets/index-CBeN38K4.js"
+  ],
+  "resources": [
+    {
+      "url": "http://127.0.0.1:4187/road-to-50k/assets/index-CBeN38K4.js",
+      "bytes": 76011
+    },
+    {
+      "url": "http://127.0.0.1:4187/road-to-50k/assets/index-CXiCvLXi.css",
+      "bytes": 4476
+    },
+    {
+      "url": "http://127.0.0.1:4187/road-to-50k/assets/outfit-latin-wght-normal-Bc-8i84L.woff2",
+      "bytes": 32592
+    },
+    {
+      "url": "http://127.0.0.1:4187/road-to-50k/assets/App-CYbfKY7u.js",
+      "bytes": 8634
+    },
+    {
+      "url": "http://127.0.0.1:4187/road-to-50k/assets/App-BLsx3pXg.css",
+      "bytes": 3422
+    },
+    {
+      "url": "http://127.0.0.1:4187/road-to-50k/assets/_virtual_road-to-50k-article-DuMbCAwA.js",
+      "bytes": 67725
+    },
+    {
+      "url": "http://127.0.0.1:4187/road-to-50k/favicon.svg",
+      "bytes": 496
+    },
+    {
+      "url": "http://127.0.0.1:4187/road-to-50k/images/cover-seoul.jpg",
+      "bytes": 1007118
+    }
+  ],
+  "navigation": {
+    "name": "http://127.0.0.1:4187/road-to-50k/#cover",
+    "entryType": "navigation",
+    "startTime": 0,
+    "duration": 1374,
+    "navigationId": 7266,
+    "initiatorType": "navigation",
+    "deliveryType": "",
+    "nextHopProtocol": "http/1.1",
+    "renderBlockingStatus": "non-blocking",
+    "contentType": "text/html",
+    "contentEncoding": "gzip",
+    "workerStart": 0,
+    "workerRouterEvaluationStart": 0,
+    "workerCacheLookupStart": 0,
+    "workerMatchedRouterSource": "",
+    "workerFinalRouterSource": "",
+    "workerMatchedSourceType": "",
+    "workerFinalSourceType": "",
+    "redirectStart": 0,
+    "redirectEnd": 0,
+    "fetchStart": 0.8999999999068677,
+    "domainLookupStart": 839.5999999998603,
+    "domainLookupEnd": 839.5999999998603,
+    "connectStart": 839.5999999998603,
+    "secureConnectionStart": 0,
+    "connectEnd": 839.6999999999534,
+    "requestStart": 839.8000000000466,
+    "responseStart": 843.5,
+    "firstInterimResponseStart": 0,
+    "finalResponseHeadersStart": 843.5,
+    "responseEnd": 844.0999999998603,
+    "transferSize": 3949,
+    "encodedBodySize": 3649,
+    "decodedBodySize": 11205,
+    "responseStatus": 200,
+    "serverTiming": [],
+    "unloadEventStart": 0,
+    "unloadEventEnd": 0,
+    "domInteractive": 991.1999999999534,
+    "domContentLoadedEventStart": 1326.5999999998603,
+    "domContentLoadedEventEnd": 1326.8000000000466,
+    "domComplete": 1372.3999999999069,
+    "loadEventStart": 1373.8999999999069,
+    "loadEventEnd": 1374,
+    "type": "navigate",
+    "redirectCount": 0,
+    "activationStart": 0,
+    "criticalCHRestart": 0,
+    "notRestoredReasons": null,
+    "confidence": {
+      "randomizedTriggerRate": 0.4994798,
+      "value": "high"
+    }
+  },
+  "fullCaptureHeight": 7367,
+  "coverDetails": {
+    "metrics": [
+      {
+        "label": "한국의 1인당 국민소득",
+        "value": "$36,849",
+        "top": 526,
+        "bottom": 609,
+        "left": 35,
+        "right": 268
+      },
+      {
+        "label": "목표까지 남은 금액",
+        "value": "$13,151",
+        "top": 526,
+        "bottom": 609,
+        "left": 268,
+        "right": 500
+      },
+      {
+        "label": "5만 달러 달성률",
+        "value": "73.7%",
+        "top": 526,
+        "bottom": 609,
+        "left": 500,
+        "right": 733
+      }
+    ],
+    "source": "자료 · World Bank, World Development Indicators",
+    "visibleGoal": "목표 $50,000",
+    "clippedChartText": [],
+    "labelSizePx": 11.6
+  },
+  "chapterViewports": {
+    "race": {
+      "current": "02성장 레이스",
+      "menuX": 575,
+      "menuRight": 733,
+      "clippedHeaderControls": []
+    },
+    "dna": {
+      "current": "03성장 DNA",
+      "menuX": 586,
+      "menuRight": 733,
+      "clippedHeaderControls": []
+    },
+    "formula": {
+      "current": "04성장 공식",
+      "menuX": 589,
+      "menuRight": 733,
+      "clippedHeaderControls": []
+    },
+    "simulator": {
+      "current": "05시뮬레이터",
+      "menuX": 580,
+      "menuRight": 733,
+      "clippedHeaderControls": []
+    }
+  },
+  "source": "http://127.0.0.1:4187/road-to-50k/",
+  "errors": [],
+  "badResponses": [],
+  "failedRequests": []
+}

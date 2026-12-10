@@ -1,0 +1,271 @@
+{
+  "viewport": [
+    430,
+    932
+  ],
+  "pageWidth": 430,
+  "pageHeight": 9689,
+  "sections": [
+    {
+      "id": "cover",
+      "x": 0,
+      "y": 55,
+      "w": 430,
+      "h": 913,
+      "heading": "대한민국 5만 달러의 조건"
+    },
+    {
+      "id": "race",
+      "x": 20,
+      "y": 968,
+      "w": 390,
+      "h": 3360,
+      "heading": "5만 달러를 향한 경주"
+    },
+    {
+      "id": "dna",
+      "x": 20,
+      "y": 4328,
+      "w": 390,
+      "h": 2291,
+      "heading": "부유한 나라들의 성장 DNA"
+    },
+    {
+      "id": "formula",
+      "x": 20,
+      "y": 6618,
+      "w": 390,
+      "h": 1146,
+      "heading": "부유해지는 공식"
+    },
+    {
+      "id": "simulator",
+      "x": 20,
+      "y": 7764,
+      "w": 390,
+      "h": 1729,
+      "heading": "대한민국, 언제 5만 달러에 도달할까?"
+    }
+  ],
+  "charts": [
+    {
+      "name": "한국의 연도별 1인당 국민소득과 5만 달러 목표선",
+      "size": [
+        350,
+        193
+      ],
+      "dataRows": 0
+    },
+    {
+      "name": "국가별 최근 1인당 국민소득",
+      "size": [
+        390,
+        662
+      ],
+      "dataRows": 14
+    },
+    {
+      "name": "3만 달러에서 5만 달러까지의 기간과 도달 여부",
+      "size": [
+        390,
+        658
+      ],
+      "dataRows": 14
+    },
+    {
+      "name": "1980년 국가별 1인당 국민소득 순위",
+      "size": [
+        390,
+        662
+      ],
+      "dataRows": 14
+    },
+    {
+      "name": "한국 2014–2025년 1인당 GNI 변화의 요인별 기여액",
+      "size": [
+        390,
+        339
+      ],
+      "dataRows": 6
+    },
+    {
+      "name": "한국의 1인당 국민소득 경로",
+      "size": [
+        390,
+        615
+      ],
+      "dataRows": 8
+    }
+  ],
+  "smallTargets": [],
+  "controlCount": 73,
+  "hero": [
+    [
+      "H1",
+      "대한민국 5만 달러의 조건",
+      {
+        "x": 20,
+        "y": 278,
+        "w": 390,
+        "h": 39
+      }
+    ]
+  ],
+  "brokenImages": [],
+  "scripts": [
+    "application/ld+json",
+    "http://127.0.0.1:4187/road-to-50k/assets/index-CBeN38K4.js"
+  ],
+  "resources": [
+    {
+      "url": "http://127.0.0.1:4187/road-to-50k/assets/index-CBeN38K4.js",
+      "bytes": 76011
+    },
+    {
+      "url": "http://127.0.0.1:4187/road-to-50k/assets/index-CXiCvLXi.css",
+      "bytes": 4476
+    },
+    {
+      "url": "http://127.0.0.1:4187/road-to-50k/assets/outfit-latin-wght-normal-Bc-8i84L.woff2",
+      "bytes": 32592
+    },
+    {
+      "url": "http://127.0.0.1:4187/road-to-50k/assets/App-CYbfKY7u.js",
+      "bytes": 8634
+    },
+    {
+      "url": "http://127.0.0.1:4187/road-to-50k/assets/App-BLsx3pXg.css",
+      "bytes": 3422
+    },
+    {
+      "url": "http://127.0.0.1:4187/road-to-50k/assets/_virtual_road-to-50k-article-DuMbCAwA.js",
+      "bytes": 67725
+    },
+    {
+      "url": "http://127.0.0.1:4187/road-to-50k/favicon.svg",
+      "bytes": 496
+    },
+    {
+      "url": "http://127.0.0.1:4187/road-to-50k/images/cover-seoul.jpg",
+      "bytes": 1007118
+    }
+  ],
+  "navigation": {
+    "name": "http://127.0.0.1:4187/road-to-50k/#cover",
+    "entryType": "navigation",
+    "startTime": 0,
+    "duration": 1573.3000000000466,
+    "navigationId": 7403,
+    "initiatorType": "navigation",
+    "deliveryType": "",
+    "nextHopProtocol": "http/1.1",
+    "renderBlockingStatus": "non-blocking",
+    "contentType": "text/html",
+    "contentEncoding": "gzip",
+    "workerStart": 0,
+    "workerRouterEvaluationStart": 0,
+    "workerCacheLookupStart": 0,
+    "workerMatchedRouterSource": "",
+    "workerFinalRouterSource": "",
+    "workerMatchedSourceType": "",
+    "workerFinalSourceType": "",
+    "redirectStart": 0,
+    "redirectEnd": 0,
+    "fetchStart": 2,
+    "domainLookupStart": 579.1000000000931,
+    "domainLookupEnd": 580.1000000000931,
+    "connectStart": 580.1000000000931,
+    "secureConnectionStart": 0,
+    "connectEnd": 581.5,
+    "requestStart": 596.6000000000931,
+    "responseStart": 631,
+    "firstInterimResponseStart": 0,
+    "finalResponseHeadersStart": 631,
+    "responseEnd": 632.4000000001397,
+    "transferSize": 3949,
+    "encodedBodySize": 3649,
+    "decodedBodySize": 11205,
+    "responseStatus": 200,
+    "serverTiming": [],
+    "unloadEventStart": 0,
+    "unloadEventEnd": 0,
+    "domInteractive": 705.6000000000931,
+    "domContentLoadedEventStart": 1136.5,
+    "domContentLoadedEventEnd": 1136.8000000000466,
+    "domComplete": 1572.1000000000931,
+    "loadEventStart": 1573.3000000000466,
+    "loadEventEnd": 1573.3000000000466,
+    "type": "navigate",
+    "redirectCount": 0,
+    "activationStart": 0,
+    "criticalCHRestart": 0,
+    "notRestoredReasons": null,
+    "confidence": {
+      "randomizedTriggerRate": 0.4994798,
+      "value": "low"
+    }
+  },
+  "fullCaptureHeight": 9689,
+  "coverDetails": {
+    "metrics": [
+      {
+        "label": "한국의 1인당 국민소득",
+        "value": "$36,849",
+        "top": 443,
+        "bottom": 534,
+        "left": 20,
+        "right": 170
+      },
+      {
+        "label": "목표까지 남은 금액",
+        "value": "$13,151",
+        "top": 443,
+        "bottom": 534,
+        "left": 170,
+        "right": 303
+      },
+      {
+        "label": "5만 달러 달성률",
+        "value": "73.7%",
+        "top": 443,
+        "bottom": 534,
+        "left": 303,
+        "right": 410
+      }
+    ],
+    "source": "자료 · World Bank, World Development Indicators",
+    "visibleGoal": "목표 $50,000",
+    "clippedChartText": [],
+    "labelSizePx": 13.3
+  },
+  "chapterViewports": {
+    "race": {
+      "current": "02성장 레이스",
+      "menuX": 253,
+      "menuRight": 410,
+      "clippedHeaderControls": []
+    },
+    "dna": {
+      "current": "03성장 DNA",
+      "menuX": 263,
+      "menuRight": 410,
+      "clippedHeaderControls": []
+    },
+    "formula": {
+      "current": "04성장 공식",
+      "menuX": 267,
+      "menuRight": 410,
+      "clippedHeaderControls": []
+    },
+    "simulator": {
+      "current": "05시뮬레이터",
+      "menuX": 258,
+      "menuRight": 410,
+      "clippedHeaderControls": []
+    }
+  },
+  "source": "http://127.0.0.1:4187/road-to-50k/",
+  "errors": [],
+  "badResponses": [],
+  "failedRequests": []
+}

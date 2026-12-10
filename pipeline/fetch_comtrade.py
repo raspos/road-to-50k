@@ -28,7 +28,7 @@ def fetch(reporter: int, year: int):
         )
         for attempt in range(4):
             try:
-                req = urllib.request.Request(url, headers={"User-Agent": "DataBrew-RoadTo50K/1.0"})
+                req = urllib.request.Request(url, headers={"User-Agent": "databrew-RoadTo50K/1.0"})
                 payload = json.loads(urllib.request.urlopen(req, timeout=60).read())
                 out.extend(payload.get("data") or [])
                 break

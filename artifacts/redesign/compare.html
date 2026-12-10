@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROAD TO $50K 화면 비교 | databrew</title>
+<style>
+  :root { background: #f6f3eb; color: #192824; font-family: system-ui, sans-serif; }
+  body { margin: 0 auto; max-width: 1600px; padding: clamp(16px, 4vw, 56px); }
+  h1 { margin: .25em 0 .6em; font-family: Georgia, serif; font-weight: 600; font-size: clamp(1.75rem, 4vw, 3rem); }
+  header { border-top: 4px solid #123c31; }
+  fieldset { border: 0; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 16px; }
+  label { display: grid; gap: 5px; font-size: .9rem; }
+  select { min-height: 44px; font: inherit; color: inherit; background: white; padding: 6px 12px; border: 1px solid #676e66; }
+  section { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 16px; margin-top: 24px; }
+  figure { margin: 0; min-width: 0; }
+  figcaption { border-top: 1px solid #66736c; padding: .65em 0; font-weight: 700; }
+  img { display: block; max-width: 100%; height: auto; margin: 0 auto; }
+  a:focus-visible, select:focus-visible { outline: 3px solid #0c6949; outline-offset: 3px; }
+  @media (max-width: 650px) { section { grid-template-columns: 1fr; } }
+</style>
+<header><h1>ROAD TO $50K 화면 비교</h1></header>
+<main>
+  <fieldset aria-label="비교할 화면">
+    <label>화면 크기
+      <select id="size">
+        <option>1920x1080</option><option selected>1440x900</option><option>1280x800</option>
+        <option>768x1024</option><option>430x932</option><option>390x844</option><option>360x800</option>
+      </select>
+    </label>
+    <label>위치
+      <select id="section">
+        <option value="cover">표지</option><option value="race">성장 레이스</option>
+        <option value="dna">성장 DNA</option><option value="formula">성장 공식</option>
+        <option value="simulator">시뮬레이터</option><option value="full">전체 페이지</option>
+      </select>
+    </label>
+  </fieldset>
+  <p>이미지를 선택하면 원본 크기로 열립니다.</p>
+  <section aria-label="개선 전후 스크린샷">
+    <figure><figcaption>운영판</figcaption><a data-phase="before" href="before/1440x900-cover.jpg"><img src="before/1440x900-cover.jpg" alt="운영판 1440×900 표지"></a></figure>
+    <figure><figcaption>개선판</figcaption><a data-phase="after" href="after/1440x900-cover.jpg"><img src="after/1440x900-cover.jpg" alt="개선판 1440×900 표지"></a></figure>
+  </section>
+</main>
+<script>
+  const size = document.querySelector('#size');
+  const section = document.querySelector('#section');
+  function update() {
+    for (const link of document.querySelectorAll('[data-phase]')) {
+      const url = link.dataset.phase + '/' + size.value + '-' + section.value + '.jpg';
+      const image = link.querySelector('img');
+      link.href = image.src = url;
+      image.alt = [link.parentElement.querySelector('figcaption').textContent, size.value, section.selectedOptions[0].textContent].join(' ');
+    }
+  }
+  size.addEventListener('change', update);
+  section.addEventListener('change', update);
+</script>
+</html>

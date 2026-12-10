@@ -122,7 +122,7 @@ IMF_INDICATORS = {
 def fetch_json(url: str, retries: int = 3):
     req = urllib.request.Request(
         url,
-        headers={"User-Agent": "DataBrew-RoadTo50K/1.0 (https://databrew.co.kr/)"},
+        headers={"User-Agent": "databrew-RoadTo50K/1.0 (https://databrew.co.kr/)"},
     )
     for attempt in range(retries):
         try:

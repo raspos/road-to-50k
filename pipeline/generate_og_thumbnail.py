@@ -1,93 +1,68 @@
-import os
+"""Render the feature's social preview from its published WDI observations."""
+import json
+from pathlib import Path
+
 from PIL import Image, ImageDraw, ImageFont
 
-W, H = 1200, 630
-base_dir = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-base_img_path = os.path.join(base_dir, "web", "public", "images", "cover-seoul.jpg")
+ROOT = Path(__file__).resolve().parents[1]
+PUBLIC = ROOT / "web" / "public"
+PAPER = "#F6F3EC"
+INK = "#17242B"
+GREEN = "#084C33"
+PANEL = "#10352E"
+PEACH = "#F2C4A0"
 
-img = Image.open(base_img_path).convert("RGB")
 
-# Crop and scale to 1200 x 630
-aspect = W / H
-img_aspect = img.width / img.height
+def font(size, candidates):
+    for path in candidates:
+        if Path(path).exists():
+            return ImageFont.truetype(path, size)
+    raise RuntimeError(f"Install a font from this list to render the preview: {candidates}")
 
-if img_aspect > aspect:
-    new_h = H
-    new_w = int(H * img_aspect)
-else:
-    new_w = W
-    new_h = int(W / img_aspect)
 
-img = img.resize((new_w, new_h), Image.Resampling.LANCZOS)
-left = (img.width - W) // 2
-top = (img.height - H) // 2
-img = img.crop((left, top, left + W, top + H))
+def main():
+    dataset = json.loads((PUBLIC / "data/road_to_50k_data.json").read_text(encoding="utf-8"))
+    hero = dataset["hero"]
+    observations = dataset["race"]["countries"]["KOR"]["series_1980_2025"]
+    latin = ["C:/Windows/Fonts/georgia.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSerif.ttf"]
+    korean = ["C:/Windows/Fonts/malgunbd.ttf", "/usr/share/fonts/opentype/noto/NotoSansCJK-Bold.ttc"]
+    image = Image.new("RGB", (1200, 630), PAPER)
+    draw = ImageDraw.Draw(image)
+    draw.text((54, 27), "databrew", font=font(34, latin), fill=INK)
+    draw.text((1146, 49), "ECONOMY  /  DATA JOURNALISM", anchor="rm", font=font(18, latin), fill=INK)
+    draw.line((54, 90, 1146, 90), fill=INK, width=3)
+    draw.text((54, 138), "ROAD TO $50K", font=font(28, latin), fill=INK)
+    draw.text((48, 178), f"${hero['target_usd']:,.0f}", font=font(130, latin), fill=GREEN)
+    draw.text((54, 355), "대한민국 5만 달러의 조건", font=font(43, korean), fill=INK)
 
-# Add dark editorial gradient scrim overlay
-overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-draw_ol = ImageDraw.Draw(overlay)
+    draw.rectangle((690, 125, 1146, 473), fill=PANEL)
+    draw.text((715, 144), "한국의 1인당 국민소득", font=font(25, korean), fill=PAPER)
+    left, right, top, bottom = 720, 1117, 225, 422
+    first, last = observations[0]["year"], observations[-1]["year"]
+    ceiling = max(hero["target_usd"], max(p["gni_pc"] for p in observations))
+    for value in range(0, int(ceiling), 10000):
+        ordinate = bottom - (bottom - top) * value / ceiling
+        draw.line((left, ordinate, right, ordinate), fill="#4F7165")
+    target_y = bottom - (bottom - top) * hero["target_usd"] / ceiling
+    for x in range(left, right, 12):
+        draw.line((x, target_y, min(x + 6, right), target_y), fill=PEACH, width=2)
+    draw.text((right, target_y - 9), f"목표 ${hero['target_usd']:,.0f}", anchor="rs", font=font(17, korean), fill=PEACH)
+    previous = None
+    for point in observations:
+        x = left + (right - left) * (point["year"] - first) / (last - first)
+        y = bottom - (bottom - top) * point["gni_pc"] / ceiling
+        if previous and point["year"] == previous[0] + 1:
+            draw.line((previous[1], previous[2], x, y), fill=PAPER, width=3)
+        previous = (point["year"], x, y)
+    draw.ellipse((x-5, y-5, x+5, y+5), fill=PEACH)
+    draw.text((left, bottom + 7), str(first), font=font(15, latin), fill=PAPER)
+    draw.text((right, bottom + 7), str(last), anchor="ra", font=font(15, latin), fill=PAPER)
+    draw.line((54, 501, 1146, 501), fill=INK)
+    draw.text((54, 526), f"{hero['latest_year']}년 1인당 GNI   ${hero['gni_per_capita_usd']:,.0f}", font=font(28, korean), fill=GREEN)
+    draw.text((1146, 548), "World Bank · World Development Indicators", anchor="rm", font=font(18, latin), fill=INK)
+    for path in [PUBLIC / "images/og-thumbnail.jpg", PUBLIC / "og-thumbnail.jpg"]:
+        image.save(path, quality=91, optimize=True)
 
-for y in range(H):
-    alpha = int(120 + (y / H) * 115)
-    draw_ol.line([(0, y), (W, y)], fill=(8, 14, 12, alpha))
 
-img = Image.alpha_composite(img.convert("RGBA"), overlay).convert("RGB")
-draw = ImageDraw.Draw(img)
-
-# Fonts
-font_serif_path = r"C:\Windows\Fonts\georgiab.ttf"
-font_sans_path = r"C:\Windows\Fonts\malgunbd.ttf"
-
-font_kicker = ImageFont.truetype(font_sans_path, 21)
-font_title_en = ImageFont.truetype(font_serif_path, 86)
-font_title_ko = ImageFont.truetype(font_sans_path, 42)
-font_lead = ImageFont.truetype(font_sans_path, 23)
-font_badge = ImageFont.truetype(font_sans_path, 19)
-font_stat_num = ImageFont.truetype(font_serif_path, 44)
-font_stat_ko = ImageFont.truetype(font_sans_path, 32)
-
-# Top green accent bar
-draw.rectangle([(0, 0), (W, 7)], fill=(25, 194, 134))
-
-# 1. Kicker
-draw.text((70, 68), "2027 NEW YEAR SPECIAL  |  DataBrew", fill=(25, 194, 134), font=font_kicker)
-
-# 2. Main Title: ROAD TO $50K
-draw.text((72, 114), "ROAD TO $50K", fill=(0, 0, 0), font=font_title_en)
-draw.text((70, 112), "ROAD TO $50K", fill=(255, 255, 255), font=font_title_en)
-
-# 3. Subtitle: 대한민국 소득 5만 달러의 조건
-draw.text((72, 232), "대한민국 소득 5만 달러의 조건", fill=(10, 15, 12), font=font_title_ko)
-draw.text((70, 230), "대한민국 소득 5만 달러의 조건", fill=(246, 243, 236), font=font_title_ko)
-
-# 4. Lead: 한국은 무엇으로 다음 1만 달러를 벌 것인가.
-draw.text((70, 302), "한국은 무엇으로 다음 1만 달러를 벌 것인가.", fill=(200, 214, 208), font=font_lead)
-
-# 5. Clean divider rule
-draw.line([(70, 362), (1130, 362)], fill=(255, 255, 255, 50), width=2)
-
-# 6. Bottom Key Milestone Band
-# Box 1: 대한민국 1인당 국민소득 $36,849
-draw.rectangle([(70, 395), (395, 545)], fill=(13, 22, 19), outline=(35, 55, 45), width=2)
-draw.text((95, 415), "대한민국 1인당 국민소득", fill=(160, 175, 168), font=font_badge)
-draw.text((95, 455), "$36,849", fill=(25, 194, 134), font=font_stat_num)
-
-# Box 2: 5만 달러까지 남은 금액 +$13,151
-draw.rectangle([(425, 395), (750, 545)], fill=(13, 22, 19), outline=(35, 55, 45), width=2)
-draw.text((450, 415), "5만 달러까지 남은 금액", fill=(160, 175, 168), font=font_badge)
-draw.text((450, 455), "+$13,151", fill=(246, 243, 236), font=font_stat_num)
-
-# Box 3: 1980–2025 글로벌 소득 레이스
-draw.rectangle([(780, 395), (1130, 545)], fill=(13, 22, 19), outline=(35, 55, 45), width=2)
-draw.text((805, 415), "1980–2025 글로벌 소득 레이스", fill=(160, 175, 168), font=font_badge)
-draw.text((805, 460), "7개국 성장 DNA 분석", fill=(246, 243, 236), font=font_stat_ko)
-
-# Output paths
-out1 = os.path.join(base_dir, "web", "public", "images", "og-thumbnail.jpg")
-out2 = os.path.join(base_dir, "web", "public", "og-thumbnail.jpg")
-out_brain = r"C:\Users\kimwo\.gemini\antigravity\brain\6cdea96b-223d-49bf-85f1-950c0ea00eab\og-thumbnail.jpg"
-
-img.save(out1, quality=92, optimize=True)
-img.save(out2, quality=92, optimize=True)
-img.save(out_brain, quality=92, optimize=True)
-print("Successfully generated OG thumbnail:", out1)
+if __name__ == "__main__":
+    main()

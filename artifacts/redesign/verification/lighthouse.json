@@ -1,0 +1,432 @@
+{
+  "productionMobile": {
+    "url": "https://raspos.github.io/road-to-50k/",
+    "time": "2026-12-10T07:19:49.791Z",
+    "version": "12.8.2",
+    "device": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "benchmarkIndex": 979.5,
+    "performance": 36,
+    "accessibility": 96,
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 3413.983,
+        "display": "3.4 s"
+      },
+      "largest-contentful-paint": {
+        "value": 17456.644500000002,
+        "display": "17.5 s"
+      },
+      "speed-index": {
+        "value": 5252.3421392804885,
+        "display": "5.3 s"
+      },
+      "total-blocking-time": {
+        "value": 2945.7980000000007,
+        "display": "2,950 ms"
+      },
+      "cumulative-layout-shift": {
+        "value": 0.002295366722230912,
+        "display": "0.002"
+      },
+      "total-byte-weight": {
+        "value": 3160438,
+        "display": "Total size was 3,086 KiB"
+      }
+    },
+    "mainThread": [
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 6470.940000000001
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 2150.7359999999485
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 1862.8719999999748
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 678.8719999999996
+      },
+      {
+        "group": "garbageCollection",
+        "groupLabel": "Garbage Collection",
+        "duration": 110.54400000000001
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 72.308
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 12.204
+      }
+    ],
+    "performanceWeights": [
+      {
+        "id": "first-contentful-paint",
+        "weight": 10,
+        "score": 0.37
+      },
+      {
+        "id": "largest-contentful-paint",
+        "weight": 25,
+        "score": 0
+      },
+      {
+        "id": "total-blocking-time",
+        "weight": 30,
+        "score": 0.03
+      },
+      {
+        "id": "cumulative-layout-shift",
+        "weight": 25,
+        "score": 1
+      },
+      {
+        "id": "speed-index",
+        "weight": 10,
+        "score": 0.59
+      }
+    ],
+    "failedAccessibility": [
+      "color-contrast"
+    ]
+  },
+  "branchMobile": {
+    "url": "http://127.0.0.1:4187/road-to-50k/",
+    "time": "2026-12-10T08:30:42.344Z",
+    "version": "12.8.2",
+    "device": "mobile",
+    "throttling": {
+      "rttMs": 150,
+      "throughputKbps": 1638.4,
+      "requestLatencyMs": 562.5,
+      "downloadThroughputKbps": 1474.5600000000002,
+      "uploadThroughputKbps": 675,
+      "cpuSlowdownMultiplier": 4
+    },
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "benchmarkIndex": 1094,
+    "performance": 72,
+    "accessibility": 100,
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 1706.7534999999998,
+        "display": "1.7 s"
+      },
+      "largest-contentful-paint": {
+        "value": 1801.5041999999999,
+        "display": "1.8 s"
+      },
+      "speed-index": {
+        "value": 2162.724706635169,
+        "display": "2.2 s"
+      },
+      "total-blocking-time": {
+        "value": 1703.2478999999998,
+        "display": "1,700 ms"
+      },
+      "cumulative-layout-shift": {
+        "value": 0,
+        "display": "0"
+      },
+      "total-byte-weight": {
+        "value": 196749,
+        "display": "Total size was 192 KiB"
+      }
+    },
+    "mainThread": [
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 5011.592
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 743.223999999998
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 441.1599999999995
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 46.01999999999999
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 22.135999999999992
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 10.655999999999997
+      }
+    ],
+    "performanceWeights": [
+      {
+        "id": "first-contentful-paint",
+        "weight": 10,
+        "score": 0.92
+      },
+      {
+        "id": "largest-contentful-paint",
+        "weight": 25,
+        "score": 0.98
+      },
+      {
+        "id": "total-blocking-time",
+        "weight": 30,
+        "score": 0.11
+      },
+      {
+        "id": "cumulative-layout-shift",
+        "weight": 25,
+        "score": 1
+      },
+      {
+        "id": "speed-index",
+        "weight": 10,
+        "score": 0.99
+      }
+    ],
+    "failedAccessibility": []
+  },
+  "productionDesktop": {
+    "url": "https://raspos.github.io/road-to-50k/",
+    "time": "2026-12-10T07:36:24.422Z",
+    "version": "12.8.2",
+    "device": "desktop",
+    "throttling": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "requestLatencyMs": 0,
+      "downloadThroughputKbps": 0,
+      "uploadThroughputKbps": 0,
+      "cpuSlowdownMultiplier": 1
+    },
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "benchmarkIndex": 965.5,
+    "performance": 66,
+    "accessibility": 96,
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 1870.8545,
+        "display": "1.9 s"
+      },
+      "largest-contentful-paint": {
+        "value": 3680.763499999999,
+        "display": "3.7 s"
+      },
+      "speed-index": {
+        "value": 2959.425977466211,
+        "display": "3.0 s"
+      },
+      "total-blocking-time": {
+        "value": 56.00000000000023,
+        "display": "60 ms"
+      },
+      "cumulative-layout-shift": {
+        "value": 0.04487640627578842,
+        "display": "0.045"
+      },
+      "total-byte-weight": {
+        "value": 3160203,
+        "display": "Total size was 3,086 KiB"
+      }
+    },
+    "mainThread": [
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 1991.0909999999994
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 494.1659999999923
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 494.07899999998716
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 209.358
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 14.803
+      },
+      {
+        "group": "garbageCollection",
+        "groupLabel": "Garbage Collection",
+        "duration": 13.761
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 2.8299999999999996
+      }
+    ],
+    "performanceWeights": [
+      {
+        "id": "first-contentful-paint",
+        "weight": 10,
+        "score": 0.35
+      },
+      {
+        "id": "largest-contentful-paint",
+        "weight": 25,
+        "score": 0.21
+      },
+      {
+        "id": "total-blocking-time",
+        "weight": 30,
+        "score": 1
+      },
+      {
+        "id": "cumulative-layout-shift",
+        "weight": 25,
+        "score": 0.99
+      },
+      {
+        "id": "speed-index",
+        "weight": 10,
+        "score": 0.28
+      }
+    ],
+    "failedAccessibility": [
+      "color-contrast"
+    ]
+  },
+  "branchDesktop": {
+    "url": "http://127.0.0.1:4187/road-to-50k/",
+    "time": "2026-12-10T08:31:26.838Z",
+    "version": "12.8.2",
+    "device": "desktop",
+    "throttling": {
+      "rttMs": 40,
+      "throughputKbps": 10240,
+      "requestLatencyMs": 0,
+      "downloadThroughputKbps": 0,
+      "uploadThroughputKbps": 0,
+      "cpuSlowdownMultiplier": 1
+    },
+    "browser": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "benchmarkIndex": 991.5,
+    "performance": 88,
+    "accessibility": 100,
+    "metrics": {
+      "first-contentful-paint": {
+        "value": 436.97687500000006,
+        "display": "0.4 s"
+      },
+      "largest-contentful-paint": {
+        "value": 483.7722500000001,
+        "display": "0.5 s"
+      },
+      "speed-index": {
+        "value": 652.1403124972373,
+        "display": "0.7 s"
+      },
+      "total-blocking-time": {
+        "value": 295.90925,
+        "display": "300 ms"
+      },
+      "cumulative-layout-shift": {
+        "value": 0.000009196944233287163,
+        "display": "0"
+      },
+      "total-byte-weight": {
+        "value": 196749,
+        "display": "Total size was 192 KiB"
+      }
+    },
+    "mainThread": [
+      {
+        "group": "styleLayout",
+        "groupLabel": "Style & Layout",
+        "duration": 1238.7439999999997
+      },
+      {
+        "group": "other",
+        "groupLabel": "Other",
+        "duration": 164.07199999999986
+      },
+      {
+        "group": "scriptEvaluation",
+        "groupLabel": "Script Evaluation",
+        "duration": 110.59699999999987
+      },
+      {
+        "group": "paintCompositeRender",
+        "groupLabel": "Rendering",
+        "duration": 11.038999999999994
+      },
+      {
+        "group": "parseHTML",
+        "groupLabel": "Parse HTML & CSS",
+        "duration": 3.976
+      },
+      {
+        "group": "scriptParseCompile",
+        "groupLabel": "Script Parsing & Compilation",
+        "duration": 2.5720000000000005
+      }
+    ],
+    "performanceWeights": [
+      {
+        "id": "first-contentful-paint",
+        "weight": 10,
+        "score": 1
+      },
+      {
+        "id": "largest-contentful-paint",
+        "weight": 25,
+        "score": 1
+      },
+      {
+        "id": "total-blocking-time",
+        "weight": 30,
+        "score": 0.6
+      },
+      {
+        "id": "cumulative-layout-shift",
+        "weight": 25,
+        "score": 1
+      },
+      {
+        "id": "speed-index",
+        "weight": 10,
+        "score": 1
+      }
+    ],
+    "failedAccessibility": []
+  }
+}

@@ -1,10 +1,16 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import App from "./App";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import Story from "./Story";
 import "./styles.css";
 
-createRoot(document.getElementById("root")!).render(
+const mount = document.getElementById("root")!;
+const story = (
   <StrictMode>
-    <App />
+    <Story />
   </StrictMode>
 );
+if (mount.hasChildNodes()) {
+  hydrateRoot(mount, story);
+} else {
+  createRoot(mount).render(story);
+}

@@ -19,7 +19,7 @@ if (!token) {
 const headers = {
   Authorization: `Bearer ${token}`,
   Accept: "application/vnd.github+json",
-  "User-Agent": "DataBrew-RoadTo50K-Deployer",
+  "User-Agent": "databrew-RoadTo50K-Deployer",
 };
 
 const userRes = await fetch("https://api.github.com/user", { headers });
@@ -40,7 +40,7 @@ if (repoRes.status === 404) {
     headers: { ...headers, "Content-Type": "application/json" },
     body: JSON.stringify({
       name: repoName,
-      description: "ROAD TO $50K | 대한민국 5만 달러의 조건 — 한국은 어떻게 5만 달러 국가가 될 수 있을까. (DataBrew)",
+      description: "ROAD TO $50K | 대한민국 5만 달러의 조건 — 한국은 어떻게 5만 달러 국가가 될 수 있을까. (databrew)",
       homepage: `https://${username}.github.io/${repoName}/`,
       private: false,
       has_issues: true,

@@ -1,0 +1,78 @@
+{
+  "checks": [
+    {
+      "width": 390,
+      "directAnchors": [
+        "cover",
+        "race",
+        "dna",
+        "formula",
+        "simulator"
+      ],
+      "backForward": true,
+      "reload": true,
+      "escape": "pass",
+      "dnaProfiles": 7,
+      "brokenAnchors": [],
+      "keyboardRaceYear": true,
+      "simulatorPresetsAndReset": true,
+      "simulatorCurrencyLimit": true,
+      "historicalReadout": true,
+      "issueLabel": "2025년 실적 기준",
+      "seasonalCopyFound": false,
+      "checkedText": [
+        "title",
+        "#story",
+        "#cover",
+        "footer"
+      ]
+    },
+    {
+      "width": 1440,
+      "directAnchors": [
+        "cover",
+        "race",
+        "dna",
+        "formula",
+        "simulator"
+      ],
+      "backForward": true,
+      "reload": true,
+      "escape": "n/a",
+      "dnaProfiles": 7,
+      "brokenAnchors": [],
+      "keyboardRaceYear": true,
+      "simulatorPresetsAndReset": true,
+      "simulatorCurrencyLimit": true,
+      "historicalReadout": true,
+      "issueLabel": "2025년 실적 기준",
+      "seasonalCopyFound": false,
+      "checkedText": [
+        "title",
+        "#story",
+        "#cover",
+        "footer"
+      ]
+    }
+  ],
+  "axe": [
+    {
+      "width": 390,
+      "passes": 52,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    },
+    {
+      "width": 1440,
+      "passes": 52,
+      "incomplete": [
+        "color-contrast"
+      ],
+      "violations": []
+    }
+  ],
+  "errors": [],
+  "failedHttp": []
+}

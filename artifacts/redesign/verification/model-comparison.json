@@ -1,0 +1,85 @@
+{
+  "baselineCommit": "6d39302cbb0826d6397636eea6b5e8623c4ea76d",
+  "node": "v24.20.0",
+  "dataFiles": 24,
+  "publicDataBytes": 4072806,
+  "publicDataSHA256": "b795061e5a4683902ed35d8028dacf9d3371ef1fc0c30286e3d637c64acb6a82",
+  "articlePeers": 14,
+  "articleJSONBytes": 256469,
+  "articleJSONGzipBytes": 67369,
+  "observedPeerYears": 644,
+  "missingPeerYears": 0,
+  "durationStatuses": {
+    "unreached": 3,
+    "reached": 10,
+    "fellBelow": 1
+  },
+  "builtOutput": {
+    "articleModuleBytes": 256514,
+    "fullDownloadMatches": true,
+    "coverAnnualRows": 46,
+    "coverMilestones": 5
+  },
+  "comparedCountries": 202,
+  "decompositions": 182206,
+  "yearsPerSimulation": 36,
+  "scenarios": {
+    "low": {
+      "reachedYear": 2039,
+      "gni2035": 45822.86
+    },
+    "baseline": {
+      "reachedYear": 2033,
+      "gni2035": 55295.95
+    },
+    "high": {
+      "reachedYear": 2030,
+      "gni2035": 70912.79
+    },
+    "real_growth_pct=-1": {
+      "reachedYear": 2054,
+      "gni2035": 41024.53
+    },
+    "real_growth_pct=5": {
+      "reachedYear": 2030,
+      "gni2035": 73889.82
+    },
+    "fx_change_pct=-4": {
+      "reachedYear": 2029,
+      "gni2035": 83172.74
+    },
+    "fx_change_pct=4": {
+      "reachedYear": null,
+      "gni2035": 37355.96
+    },
+    "deflator_pct=-1": {
+      "reachedYear": 2054,
+      "gni2035": 41024.53
+    },
+    "deflator_pct=5": {
+      "reachedYear": 2030,
+      "gni2035": 73889.82
+    },
+    "pop_growth_pct=-1": {
+      "reachedYear": 2032,
+      "gni2035": 60533.57
+    },
+    "pop_growth_pct=0.5": {
+      "reachedYear": 2034,
+      "gni2035": 52081.99
+    },
+    "nfi_share_pct=-1": {
+      "reachedYear": 2034,
+      "gni2035": 53827.92
+    },
+    "nfi_share_pct=5": {
+      "reachedYear": 2032,
+      "gni2035": 57090.22
+    },
+    "no-crossing": {
+      "reachedYear": null,
+      "gni2035": 20561.77
+    }
+  },
+  "result": "PASS"
+}

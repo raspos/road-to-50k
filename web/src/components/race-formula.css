@@ -1,0 +1,150 @@
+.econ-sr {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.econ-chapter-intro {
+  max-width: 52ch;
+  margin: 16px 0 0;
+  color: var(--ink-secondary);
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.75;
+  word-break: keep-all;
+}
+.race-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(32px, 5vw, 84px);
+}
+.econ-figure { min-width: 0; margin: 0; }
+.econ-figure figcaption { padding: 16px 0 20px; border-top: 2px solid var(--ink); }
+.econ-figure-time, .econ-source {
+  font-size: 12px; color: var(--ink-secondary); line-height: 1.6;
+}
+.econ-figure-time { font-weight: 650; }
+.econ-figure h3 {
+  margin: 8px 0 10px;
+  font-size: clamp(23px, 2.1vw, 34px);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -.045em;
+  word-break: keep-all;
+}
+.econ-figure figcaption p { margin: 0; color: var(--ink-secondary); line-height: 1.65; word-break: keep-all; }
+.econ-source { margin: 12px 0 0; }
+.income-bars, .factor-bars {
+  width: 100%; border-collapse: collapse; table-layout: fixed; color: var(--ink);
+  font-variant-numeric: tabular-nums; font-size: 14px;
+}
+.income-bars th, .factor-bars th { text-align: left; font-weight: 550; }
+.income-bars thead th, .factor-bars thead th {
+  font-size: 12px; color: var(--ink-secondary); font-weight: 500;
+  border-bottom: 1px solid var(--rule); padding: 4px 0 8px;
+}
+.income-bars th:first-child { width: clamp(54px, 7vw, 78px); }
+.income-bars th:last-child, .income-bars td:last-child,
+.factor-bars th:last-child, .factor-bars td:last-child { text-align: right; }
+.income-bars-money th:last-child { width: 78px; }
+.income-bars-years th:last-child { width: clamp(106px, 13vw, 143px); }
+.income-bars td, .income-bars th { padding: 0; border: 0; }
+.income-bars tbody tr { height: 40px; border-bottom: 1px solid var(--rule); }
+.income-bars-years tbody tr { height: 44px; }
+.income-bars td:last-child, .factor-amount { font-family: var(--font-mono); font-weight: 580; }
+.income-bars td small { display: block; font: 11px/1.35 var(--font-sans, sans-serif); color: var(--ink-secondary); }
+.income-bars .income-bar-cell, .income-bars .income-bar-heading { position: relative; }
+.income-bar-fill {
+  display: block; height: 11px; background: #92988f;
+  transition: width 230ms ease-out;
+}
+.income-above { background: #515c54; }
+.income-korea .income-bar-fill { background: var(--green); }
+.income-korea { color: var(--green); }
+.income-korea th, .income-korea td:last-child { font-weight: 800; }
+.income-country {
+  display: block; min-height: 44px; min-width: 44px; padding: 0;
+  border: 0; background: transparent; color: inherit; font: inherit; text-align: left;
+  text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; cursor: pointer;
+}
+.income-country:hover, .income-country:focus-visible, .income-country[aria-expanded=true] { text-decoration-color: currentColor; }
+.income-bars .income-note td { padding: 5px 8px; font: 13px/1.6 var(--font-sans); text-align: left; background: var(--bg-alt); }
+.income-target-line {
+  position: absolute; inset-block: 0; border-left: 1px dashed #8a4b1c; pointer-events: none;
+}
+.income-bar-heading i {
+  position: absolute; bottom: 5px; transform: translateX(-50%);
+  font-style: normal; color: #8a4b1c; font-size: 11px;
+}
+.race-history { margin-top: clamp(52px, 7vw, 100px); }
+.race-interactive, .formula-layout {
+  display: grid; grid-template-columns: minmax(200px, 1fr) minmax(0, 2fr);
+  gap: clamp(32px, 6vw, 100px); align-items: start;
+}
+.race-controller { position: sticky; top: 90px; }
+.race-controller label, .formula-controls label, .formula-periods legend { font-size: 14px; font-weight: 650; }
+.race-year-number, .race-standing strong, .formula-figure h3 strong {
+  display: block; font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+  font-weight: 600; color: var(--green); letter-spacing: -.06em;
+}
+.race-year-number { font-size: clamp(48px, 5vw, 78px); line-height: 1.1; }
+.race-controller input { width: 100%; margin: 0; min-height: 44px; }
+.race-year-bounds { display: flex; justify-content: space-between; color: var(--ink-secondary); font: 12px var(--font-mono); }
+.race-playback, .race-speed { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+.race-speed span { margin-right: 8px; color: var(--ink-secondary); font-size: 13px; }
+.race-standing { border-top: 1px solid var(--rule); margin: 22px 0 0; padding-top: 16px; font-size: 14px; }
+.race-standing strong { font-size: 32px; }
+.race-standing span { color: var(--ink-secondary); }
+.formula-controls { display: grid; gap: 7px; }
+.formula-controls .ed-select { min-height: 44px; max-width: 100%; width: 100%; }
+.formula-country select, .formula-mobile-period select { display: block; margin-top: 6px; }
+.formula-controls .formula-mobile-period { display: none; }
+.formula-custom summary { min-height: 44px; padding-block: 10px; color: var(--ink-secondary); font-size: 14px; cursor: pointer; }
+.formula-periods { margin: 12px 0 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.formula-periods legend { margin-bottom: 8px; }
+.formula-custom-years { display: flex; gap: 10px; margin-top: 10px; }
+.formula-custom-years label { flex: 1; min-width: 0; }
+.formula-custom-years select { display: block; margin-top: 5px; }
+.race-speed .ed-btn, .race-playback .ed-btn, .formula-periods .ed-btn { min-height: 44px; min-width: 44px; }
+.race-speed [aria-pressed=true], .formula-periods [aria-pressed=true] { background: var(--green); color: white; border-color: var(--green); }
+.formula-figure h3 strong { font-size: clamp(38px, 5vw, 69px); }
+.factor-bars th:first-child { width: 29%; }
+.factor-bars th:last-child { width: 82px; }
+.factor-bars tbody tr { height: 51px; border-bottom: 1px solid var(--rule); }
+.factor-bars th, .factor-bars td { padding: 0; }
+.factor-axis { display: flex; justify-content: space-around; }
+.factor-plot { position: relative; }
+.factor-plot::before { content: ""; position: absolute; inset: 0 auto 0 50%; border-left: 1px solid var(--ink-secondary); }
+.factor-plot i { position: absolute; top: 50%; transform: translateY(-50%); height: 14px; }
+.factor-negative { right: 50%; background: var(--crimson, #B82222); }
+.factor-positive { left: 50%; background: var(--green); }
+.factor-total { border-top: 2px solid var(--ink); }
+.factor-total .factor-plot i { background: var(--ink); }
+.factor-total th, .factor-total td { font-weight: 800; }
+.formula-method { margin-top: 24px; }
+.formula-method .ed-drawer-content { max-width: 82ch; }
+@media (max-width: 860px) {
+  .race-comparison { grid-template-columns: 1fr; gap: 48px; }
+  .race-interactive, .formula-layout { grid-template-columns: minmax(190px, .85fr) minmax(0, 1.8fr); gap: 28px; }
+}
+@media (max-width: 650px) {
+  .race-interactive, .formula-layout { grid-template-columns: 1fr; gap: 24px; }
+  .race-controller { position: static; }
+  .race-standing { display: flex; gap: 8px; align-items: baseline; flex-wrap: wrap; padding-top: 10px; margin-top: 12px; }
+  .race-standing strong { font-size: 23px; }
+  .race-speed, .race-playback { display: inline-flex; gap: 4px; margin: 10px 8px 0 0; }
+  .income-bars th:first-child { width: 68px; }
+  .income-bars-money th:last-child { width: 75px; }
+  .income-bars-years th:last-child { width: 116px; }
+  .factor-bars th:first-child { width: 27%; }
+  .factor-bars th:last-child { width: 72px; }
+  .factor-bars tbody th { word-break: keep-all; font-size: 13px; line-height: 1.4; }
+  .formula-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 12px; }
+  .formula-controls .formula-mobile-period { display: block; }
+  .formula-controls .formula-periods { display: none; }
+  .formula-custom { grid-column: 1 / -1; }
+  .econ-source { font-size: 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .income-bar-fill { transition: none; } }

@@ -1,0 +1,412 @@
+{
+  "viewport": [
+    1280,
+    800
+  ],
+  "pageWidth": 1280,
+  "pageHeight": 6605,
+  "sections": [
+    {
+      "id": "cover",
+      "x": 0,
+      "y": 60,
+      "w": 1280,
+      "h": 1043,
+      "heading": "ROAD TO $50K"
+    },
+    {
+      "id": "race",
+      "x": 48,
+      "y": 1103,
+      "w": 1184,
+      "h": 1768,
+      "heading": "5만 달러를 향한 경주"
+    },
+    {
+      "id": "dna",
+      "x": 48,
+      "y": 2871,
+      "w": 1184,
+      "h": 1716,
+      "heading": "부유한 나라들의 성장 DNA"
+    },
+    {
+      "id": "formula",
+      "x": 48,
+      "y": 4587,
+      "w": 1184,
+      "h": 934,
+      "heading": "부유해지는 공식"
+    },
+    {
+      "id": "simulator",
+      "x": 48,
+      "y": 5522,
+      "w": 1184,
+      "h": 900,
+      "heading": "대한민국, 언제 5만 달러에 도달할까?"
+    }
+  ],
+  "charts": [
+    {
+      "name": "국가별 현재 1인당 국민소득 가로 막대그래프",
+      "size": [
+        568,
+        510
+      ],
+      "labels": 29,
+      "outside": []
+    },
+    {
+      "name": "3만 달러에서 5만 달러 소요 기간 가로 막대그래프",
+      "size": [
+        568,
+        510
+      ],
+      "labels": 28,
+      "outside": []
+    },
+    {
+      "name": "1980년부터 2025년까지 국가별 1인당 국민소득 Bar Chart Race",
+      "size": [
+        1184,
+        610
+      ],
+      "labels": 37,
+      "outside": []
+    },
+    {
+      "name": "성장 공식 5대 요인 기여도 가로 막대그래프",
+      "size": [
+        1184,
+        360
+      ],
+      "labels": 13,
+      "outside": []
+    },
+    {
+      "name": "연도별 예상 국민소득 가로 막대그래프",
+      "size": [
+        756,
+        360
+      ],
+      "labels": 17,
+      "outside": []
+    }
+  ],
+  "smallTargets": [
+    [
+      "ROAD TO $50K",
+      164,
+      31
+    ],
+    [
+      "DataBrew ↗",
+      95,
+      20
+    ],
+    [
+      "성장 레이스",
+      73,
+      35
+    ],
+    [
+      "성장 DNA",
+      64,
+      35
+    ],
+    [
+      "성장 공식",
+      60,
+      35
+    ],
+    [
+      "시뮬레이터",
+      70,
+      35
+    ],
+    [
+      "재생",
+      59,
+      38
+    ],
+    [
+      "다시 재생 (1980~)",
+      147,
+      38
+    ],
+    [
+      "레이스 연도 슬라이더",
+      399,
+      8
+    ],
+    [
+      "0.5x",
+      63,
+      38
+    ],
+    [
+      "1x",
+      49,
+      38
+    ],
+    [
+      "2x",
+      49,
+      38
+    ],
+    [
+      "한국",
+      59,
+      40
+    ],
+    [
+      "미국",
+      59,
+      40
+    ],
+    [
+      "일본",
+      59,
+      40
+    ],
+    [
+      "독일",
+      59,
+      40
+    ],
+    [
+      "영국",
+      59,
+      40
+    ],
+    [
+      "프랑스",
+      72,
+      40
+    ],
+    [
+      "이탈리아",
+      85,
+      40
+    ],
+    [
+      "한국 (KOR)미국 (USA)일본 (JPN)독일 (DEU)영국 (GBR)프랑스 (FRA)이탈리아 (ITA)스위스 (CHE)싱가포르 (SGP)아일",
+      147,
+      40
+    ],
+    [
+      "2014 → 2025 ($30k 이후)",
+      204,
+      38
+    ],
+    [
+      "2005 → 2014 ($20k→$30k)",
+      223,
+      38
+    ],
+    [
+      "1994 → 2005 ($10k→$20k)",
+      223,
+      38
+    ],
+    [
+      "1980 → 2025 (전체)",
+      165,
+      38
+    ],
+    [
+      "산식 및 방법론 보기",
+      1184,
+      35
+    ],
+    [
+      "저성장",
+      72,
+      38
+    ],
+    [
+      "기준",
+      59,
+      38
+    ],
+    [
+      "고성장",
+      72,
+      38
+    ],
+    [
+      "sim-real-growth",
+      380,
+      8
+    ],
+    [
+      "sim-fx-rate",
+      380,
+      8
+    ],
+    [
+      "상세 설정 (물가 · 인구 · 해외 본원소득)",
+      380,
+      35
+    ],
+    [
+      "데이터 출처 · 기준 시점 · 주의사항",
+      457,
+      35
+    ],
+    [
+      "← DataBrew 허브",
+      112,
+      23
+    ]
+  ],
+  "controlCount": 40,
+  "hero": [
+    [
+      "IMG",
+      "",
+      {
+        "x": 0,
+        "y": 60,
+        "w": 1280,
+        "h": 605
+      }
+    ],
+    [
+      "H1",
+      "ROAD TO $50K",
+      {
+        "x": 48,
+        "y": 393,
+        "w": 1184,
+        "h": 100
+      }
+    ],
+    [
+      "DIV",
+      "대한민국 소득 5만 달러의 조건",
+      {
+        "x": 48,
+        "y": 510,
+        "w": 1184,
+        "h": 48
+      }
+    ],
+    [
+      "DIV",
+      "$36,849",
+      {
+        "x": 72,
+        "y": 743,
+        "w": 347,
+        "h": 67
+      }
+    ],
+    [
+      "DIV",
+      "$13,151",
+      {
+        "x": 479,
+        "y": 743,
+        "w": 347,
+        "h": 67
+      }
+    ],
+    [
+      "DIV",
+      "73.7%",
+      {
+        "x": 885,
+        "y": 743,
+        "w": 347,
+        "h": 67
+      }
+    ]
+  ],
+  "brokenImages": [],
+  "scripts": [
+    "https://raspos.github.io/road-to-50k/assets/index-BOj5a0D3.js"
+  ],
+  "resources": [
+    {
+      "url": "https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700;900&display=swap",
+      "bytes": 123298
+    },
+    {
+      "url": "https://raspos.github.io/road-to-50k/assets/index-BOj5a0D3.js",
+      "bytes": 273516
+    },
+    {
+      "url": "https://raspos.github.io/road-to-50k/assets/index-DWbSKxTP.css",
+      "bytes": 3948
+    },
+    {
+      "url": "https://raspos.github.io/road-to-50k/data/road_to_50k_data.json",
+      "bytes": 955568
+    },
+    {
+      "url": "https://raspos.github.io/road-to-50k/images/cover-seoul.jpg",
+      "bytes": 1007118
+    }
+  ],
+  "navigation": {
+    "name": "https://raspos.github.io/road-to-50k/#cover",
+    "entryType": "navigation",
+    "startTime": 0,
+    "duration": 2111.89999999851,
+    "navigationId": 5441,
+    "initiatorType": "navigation",
+    "deliveryType": "",
+    "nextHopProtocol": "h2",
+    "renderBlockingStatus": "non-blocking",
+    "contentType": "text/html",
+    "contentEncoding": "gzip",
+    "workerStart": 0,
+    "workerRouterEvaluationStart": 0,
+    "workerCacheLookupStart": 0,
+    "workerMatchedRouterSource": "",
+    "workerFinalRouterSource": "",
+    "workerMatchedSourceType": "",
+    "workerFinalSourceType": "",
+    "redirectStart": 0,
+    "redirectEnd": 0,
+    "fetchStart": 1.3999999985098839,
+    "domainLookupStart": 707.8999999985099,
+    "domainLookupEnd": 711.0999999996275,
+    "connectStart": 711.0999999996275,
+    "secureConnectionStart": 717.2999999988824,
+    "connectEnd": 736,
+    "requestStart": 736.1999999992549,
+    "responseStart": 743.1999999992549,
+    "firstInterimResponseStart": 0,
+    "finalResponseHeadersStart": 743.1999999992549,
+    "responseEnd": 744,
+    "transferSize": 1187,
+    "encodedBodySize": 887,
+    "decodedBodySize": 2667,
+    "responseStatus": 200,
+    "serverTiming": [],
+    "unloadEventStart": 0,
+    "unloadEventEnd": 0,
+    "domInteractive": 758.8999999985099,
+    "domContentLoadedEventStart": 2111.5,
+    "domContentLoadedEventEnd": 2111.5999999996275,
+    "domComplete": 2111.89999999851,
+    "loadEventStart": 2111.89999999851,
+    "loadEventEnd": 2111.89999999851,
+    "type": "navigate",
+    "redirectCount": 0,
+    "activationStart": 0,
+    "criticalCHRestart": 0,
+    "notRestoredReasons": null,
+    "confidence": {
+      "randomizedTriggerRate": 0.4994798,
+      "value": "low"
+    }
+  },
+  "source": "https://raspos.github.io/road-to-50k/",
+  "errors": [],
+  "badResponses": [],
+  "failedRequests": []
+}
