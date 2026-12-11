@@ -634,7 +634,7 @@
     "unit_ko": "전년 대비 %",
     "frequency": "annual",
     "definition_ko": "가계와 가계봉사 비영리단체의 순처분가능소득을 해당 부문의 최종소비지출 물가로 실질화한 연간 증가율이다. 고정자본소모를 차감한 부문 전체 소득을 기준으로 한다.",
-    "fetched_at": "2026-12-11T07:58:00.230850+00:00",
+    "fetched_at": "2026-12-11T11:27:09.786242+00:00",
     "observations": [
       {
         "period": "1976",
@@ -890,7 +890,7 @@
   },
   "metadata": {
     "project": "ROAD TO $50K | 대한민국 소득 5만 달러의 조건",
-    "processed_at": "2026-12-11T07:59:32Z",
+    "processed_at": "2026-12-11T11:27:09Z",
     "primary_metric": "시장환율 기준 1인당 명목 GNI (Current US$, World Bank WDI NY.GNP.MKTP.CD / SP.POP.TOTL)",
     "methodology_note": "국가 간 비교의 일관성을 위해 모든 국가는 World Bank WDI의 시장환율 기준 명목 GNI(NY.GNP.MKTP.CD)를 총인구(SP.POP.TOTL)로 나눈 수치를 사용한다. 세계은행 Atlas 방식(3년 이동평균 환율), 명목 GDP, 구매력평가(PPP) 기준 소득을 혼용하지 않는다.",
     "sources": {
@@ -901,7 +901,7 @@
         "indicator_name_ko": "GDP 대비 연구개발(R&D) 투자 비중",
         "unit": "% of GDP",
         "last_updated": "2026-11-11",
-        "collected_at": "2026-12-05T01:59:03Z"
+        "collected_at": "2026-12-11T11:22:08Z"
       },
       "NE.EXP.GNFS.ZS": {
         "source": "World Bank World Development Indicators (WDI)",
@@ -910,7 +910,7 @@
         "indicator_name_ko": "GDP 대비 수출 비중",
         "unit": "% of GDP",
         "last_updated": "2026-11-11",
-        "collected_at": "2026-12-05T01:59:03Z"
+        "collected_at": "2026-12-11T11:22:08Z"
       },
       "NE.GDI.TOTL.ZS": {
         "source": "World Bank World Development Indicators (WDI)",
@@ -919,7 +919,7 @@
         "indicator_name_ko": "GDP 대비 총자본형성(투자) 비중",
         "unit": "% of GDP",
         "last_updated": "2026-11-11",
-        "collected_at": "2026-12-05T01:59:03Z"
+        "collected_at": "2026-12-11T11:22:08Z"
       },
       "NV.IND.MANF.ZS": {
         "source": "World Bank World Development Indicators (WDI)",
@@ -928,7 +928,7 @@
         "indicator_name_ko": "제조업 부가가치 비중(GDP 대비)",
         "unit": "% of GDP",
         "last_updated": "2026-11-11",
-        "collected_at": "2026-12-05T01:59:03Z"
+        "collected_at": "2026-12-11T11:22:08Z"
       },
       "NV.SRV.TOTL.ZS": {
         "source": "World Bank World Development Indicators (WDI)",
@@ -937,7 +937,7 @@
         "indicator_name_ko": "서비스업 부가가치 비중(GDP 대비)",
         "unit": "% of GDP",
         "last_updated": "2026-11-11",
-        "collected_at": "2026-12-05T01:59:03Z"
+        "collected_at": "2026-12-11T11:22:08Z"
       },
       "NY.GDP.DEFL.ZS": {
         "source": "World Bank World Development Indicators (WDI)",
@@ -946,7 +946,7 @@
         "indicator_name_ko": "GDP 디플레이터 지수",
         "unit": "index",
         "last_updated": "2026-11-11",
-        "collected_at": "2026-12-05T01:59:03Z"
+        "collected_at": "2026-12-11T11:22:08Z"
       },
       "NY.GDP.MKTP.CD": {
         "source": "World Bank World Development Indicators (WDI)",
@@ -955,7 +955,7 @@
         "indicator_name_ko": "명목 국내총생산(GDP, 시장환율 미 달러)",
         "unit": "current US$",
         "last_updated": "2026-11-11",
-        "collected_at": "2026-12-05T01:59:03Z"
+        "collected_at": "2026-12-11T11:22:08Z"
       },
       "NY.GDP.MKTP.CN": {
         "source": "World Bank World Development Indicators (WDI)",
@@ -964,7 +964,7 @@
         "indicator_name_ko": "명목 국내총생산(GDP, 자국통화)",
         "unit": "current LCU",
         "last_updated": "2026-11-11",
-        "collected_at": "2026-12-05T01:59:03Z"
+        "collected_at": "2026-12-11T11:22:08Z"
       },
       "NY.GDP.MKTP.KD.ZG": {
         "source": "World Bank World Development Indicators (WDI)",
@@ -973,7 +973,7 @@
         "indicator_name_ko": "실질 경제성장률",
         "unit": "%",
         "last_updated": "2026-11-11",
-        "collected_at": "2026-12-05T01:59:03Z"
+        "collected_at": "2026-12-11T11:22:08Z"
       },
       "NY.GDP.MKTP.KN": {
         "source": "World Bank World Development Indicators (WDI)",
@@ -982,7 +982,7 @@
         "indicator_name_ko": "실질 국내총생산(GDP, 자국통화 불변가격)",
         "unit": "constant LCU",
         "last_updated": "2026-11-11",
-        "collected_at": "2026-12-05T01:59:03Z"
+        "collected_at": "2026-12-11T11:22:08Z"
       },
       "NY.GNP.MKTP.CD": {
         "source": "World Bank World Development Indicators (WDI)",
@@ -991,7 +991,7 @@
         "indicator_name_ko": "명목 국민총소득(GNI, 시장환율 미 달러)",
         "unit": "current US$",
         "last_updated": "2026-11-11",
-        "collected_at": "2026-12-05T01:59:03Z"
+        "collected_at": "2026-12-11T11:22:08Z"
       },
       "NY.GNP.MKTP.CN": {
         "source": "World Bank World Development Indicators (WDI)",
@@ -1000,7 +1000,7 @@
         "indicator_name_ko": "명목 국민총소득(GNI, 자국통화)",
         "unit": "current LCU",
         "last_updated": "2026-11-11",
-        "collected_at": "2026-12-05T01:59:03Z"
+        "collected_at": "2026-12-11T11:22:08Z"
       },
       "PA.NUS.FCRF": {
         "source": "World Bank World Development Indicators (WDI)",
@@ -1009,7 +1009,7 @@
         "indicator_name_ko": "연평균 시장환율(미 달러당 자국통화)",
         "unit": "LCU per US$",
         "last_updated": "2026-11-11",
-        "collected_at": "2026-12-05T01:59:03Z"
+        "collected_at": "2026-12-11T11:22:08Z"
       },
       "SL.GDP.PCAP.EM.KD": {
         "source": "World Bank World Development Indicators (WDI)",
@@ -1018,7 +1018,7 @@
         "indicator_name_ko": "취업자 1인당 노동생산성(2021 PPP 달러)",
         "unit": "constant 2021 PPP $",
         "last_updated": "2026-11-11",
-        "collected_at": "2026-12-05T01:59:03Z"
+        "collected_at": "2026-12-11T11:22:08Z"
       },
       "SP.POP.1564.TO": {
         "source": "World Bank World Development Indicators (WDI)",
@@ -1027,7 +1027,7 @@
         "indicator_name_ko": "생산가능인구(15~64세)",
         "unit": "persons",
         "last_updated": "2026-11-11",
-        "collected_at": "2026-12-05T01:59:03Z"
+        "collected_at": "2026-12-11T11:22:08Z"
       },
       "SP.POP.TOTL": {
         "source": "World Bank World Development Indicators (WDI)",
@@ -1036,7 +1036,7 @@
         "indicator_name_ko": "총인구",
         "unit": "persons",
         "last_updated": "2026-11-11",
-        "collected_at": "2026-12-05T01:59:03Z"
+        "collected_at": "2026-12-11T11:22:08Z"
       }
     }
   },

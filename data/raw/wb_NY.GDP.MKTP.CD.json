@@ -4,9 +4,9 @@
   "indicator_name": "GDP (current US$)",
   "indicator_name_ko": "명목 국내총생산(GDP, 시장환율 미 달러)",
   "unit": "current US$",
-  "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?date=1970:2025&per_page=20000&format=json",
+  "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GDP.MKTP.CD?date=1970:2026&per_page=20000&format=json",
   "last_updated": "2026-11-11",
-  "collected_at": "2026-12-05T01:59:03Z",
+  "collected_at": "2026-12-11T11:22:08Z",
   "total_raw_rows": 14896,
   "non_null_rows": 12979,
   "records": [
