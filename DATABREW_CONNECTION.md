@@ -5,7 +5,7 @@
 - 슬로건: 한국은 어떻게 5만 달러 국가가 될 수 있을까.
 - 분류: ECONOMY · DATA JOURNALISM
 - 프로젝트 경로: `road-to-50k`
-- 배포 예상 URL: `https://raspos.github.io/road-to-50k/`
+- 서비스 URL: `https://50k.databrew.co.kr/`
 - 허브 소개 페이지: `databrew/projects/road-to-50k/index.html`
 
 ## 핵심 데이터 요약 (2025년 기준, World Bank WDI 시장환율 명목 GNI)
