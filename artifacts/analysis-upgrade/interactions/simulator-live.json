@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-12-11T11:29:54.732Z",
+  "canonical": "https://50k.databrew.co.kr/",
+  "status": 200,
+  "chapterCount": 7,
+  "dataProcessedAt": "2026-12-11T11:27:09Z",
+  "viewport": [
+    390,
+    844
+  ],
+  "inverse": {
+    "goal": 2030,
+    "solvedFor": "real_growth_pct",
+    "independentCalculation": 4.109499830903829,
+    "shown": "+4.11%"
+  },
+  "matrix": {
+    "selected": "성장률 5.0%, 환율 -4.0%, 2028년 도달",
+    "crossing": "2028"
+  },
+  "share": {
+    "url": "https://50k.databrew.co.kr/?mode=matrix&g=5&fx=-4&d=2&p=-0.1&n=1.7#simulator",
+    "replayedAllFiveInputs": true,
+    "cardPixels": [
+      1080,
+      1350
+    ],
+    "download": {
+      "sizeBytes": 142296,
+      "filename": "simulator-live.png",
+      "host": "50k.databrew.co.kr"
+    }
+  },
+  "errors": []
+}

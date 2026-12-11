@@ -1,0 +1,182 @@
+{
+  "url": "http://127.0.0.1:4198/",
+  "browsers": [
+    {
+      "width": 1440,
+      "height": 900,
+      "hasTouch": false,
+      "baseline": "2033년",
+      "presets": {
+        "기준": {
+          "result": "2033년",
+          "provenance": "databrew 분석 가정"
+        },
+        "저성장 장기화": {
+          "result": "2039년",
+          "provenance": "databrew 분석 가정"
+        },
+        "생산성 혁신": {
+          "result": "2030년",
+          "provenance": "databrew 분석 가정"
+        },
+        "원화 강세": {
+          "result": "2031년",
+          "provenance": "databrew 분석 가정"
+        },
+        "원화 약세": {
+          "result": "2035년",
+          "provenance": "databrew 분석 가정"
+        },
+        "해외 투자소득 확대": {
+          "result": "2033년",
+          "provenance": "databrew 분석 가정"
+        },
+        "복합 충격": {
+          "result": "미도달",
+          "provenance": "databrew 분석 가정"
+        },
+        "IMF 전망 반영": {
+          "result": "2032년",
+          "provenance": "공식 전망 일부 반영"
+        }
+      },
+      "inverse": {
+        "real": {
+          "shown": "+4.11%"
+        },
+        "fx": {
+          "shown": "-2.03%"
+        },
+        "level": {
+          "shown": "1,284.05원/달러"
+        },
+        "nfi": {
+          "shown": "+12.66%"
+        },
+        "cagr": {
+          "shown": "+6.29%"
+        },
+        "customYearReplay": {
+          "year": 2037,
+          "result": "+0.47%"
+        }
+      },
+      "matrix": {
+        "selected": "성장률 5.0%, 환율 -4.0%, 2028년 도달",
+        "cellYear": "2028",
+        "unreachedTest": true,
+        "keyboardActivation": true,
+        "box": {
+          "x": 746.546875,
+          "y": 321.421875,
+          "width": 111.75,
+          "height": 50
+        }
+      },
+      "share": {
+        "replayedParams": true,
+        "clipboard": true,
+        "download": "road-to-50k-scenario.png",
+        "pixels": [
+          1080,
+          1350
+        ],
+        "byteLength": 141065,
+        "nativeApiPayload": {
+          "title": "ROAD TO $50K",
+          "filename": "road-to-50k-scenario.png"
+        }
+      },
+      "pathYears": 36
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "hasTouch": true,
+      "baseline": "2033년",
+      "presets": {
+        "기준": {
+          "result": "2033년",
+          "provenance": "databrew 분석 가정"
+        },
+        "저성장 장기화": {
+          "result": "2039년",
+          "provenance": "databrew 분석 가정"
+        },
+        "생산성 혁신": {
+          "result": "2030년",
+          "provenance": "databrew 분석 가정"
+        },
+        "원화 강세": {
+          "result": "2031년",
+          "provenance": "databrew 분석 가정"
+        },
+        "원화 약세": {
+          "result": "2035년",
+          "provenance": "databrew 분석 가정"
+        },
+        "해외 투자소득 확대": {
+          "result": "2033년",
+          "provenance": "databrew 분석 가정"
+        },
+        "복합 충격": {
+          "result": "미도달",
+          "provenance": "databrew 분석 가정"
+        },
+        "IMF 전망 반영": {
+          "result": "2032년",
+          "provenance": "공식 전망 일부 반영"
+        }
+      },
+      "inverse": {
+        "real": {
+          "shown": "+4.11%"
+        },
+        "fx": {
+          "shown": "-2.03%"
+        },
+        "level": {
+          "shown": "1,284.05원/달러"
+        },
+        "nfi": {
+          "shown": "+12.66%"
+        },
+        "cagr": {
+          "shown": "+6.29%"
+        },
+        "customYearReplay": {
+          "year": 2037,
+          "result": "+0.47%"
+        }
+      },
+      "matrix": {
+        "selected": "성장률 5.0%, 환율 -4.0%, 2028년 도달",
+        "cellYear": "2028",
+        "unreachedTest": true,
+        "keyboardActivation": true,
+        "box": {
+          "x": 84.34375,
+          "y": 293.0625,
+          "width": 50.90625,
+          "height": 50
+        }
+      },
+      "share": {
+        "replayedParams": true,
+        "clipboard": true,
+        "download": "road-to-50k-scenario.png",
+        "pixels": [
+          1080,
+          1350
+        ],
+        "byteLength": 141065,
+        "nativeApiPayload": {
+          "title": "ROAD TO $50K",
+          "filename": "road-to-50k-scenario.png"
+        }
+      },
+      "pathYears": 36
+    }
+  ],
+  "errors": []
+}

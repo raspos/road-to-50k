@@ -1,0 +1,15 @@
+{
+  "url": "https://50k.databrew.co.kr/",
+  "html_bytes": 83524,
+  "json_sha256": "888430c98eb40488900116e9bc540d5bb96113b23ba4c628f1645d44339c20fa",
+  "processed": "2026-12-11T11:27:09Z",
+  "gni": 36849.38,
+  "gap": 13150.62,
+  "household": {
+    "period": "2025",
+    "value": 2.1467820578799,
+    "status": "E"
+  },
+  "factors": 202,
+  "analytics_in_html": false
+}

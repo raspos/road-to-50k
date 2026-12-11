@@ -1,0 +1,30 @@
+{
+  "before": {
+    "version": "12.8.2",
+    "time": "2026-12-11T07:51:22.483Z",
+    "url": "https://50k.databrew.co.kr/",
+    "formFactor": "mobile",
+    "throttling": "simulate",
+    "performance": 69,
+    "accessibility": 100,
+    "first-contentful-paint": 1726.476,
+    "largest-contentful-paint": 1966.476,
+    "total-blocking-time": 2623.5000000000005,
+    "cumulative-layout-shift": 0,
+    "speed-index": 2831.009754482797
+  },
+  "after": {
+    "version": "12.8.2",
+    "time": "2026-12-11T11:40:13.309Z",
+    "url": "https://50k.databrew.co.kr/",
+    "formFactor": "mobile",
+    "throttling": "simulate",
+    "performance": 67,
+    "accessibility": 100,
+    "first-contentful-paint": 3072.2681903509365,
+    "largest-contentful-paint": 3126.2681903509365,
+    "total-blocking-time": 780,
+    "cumulative-layout-shift": 0,
+    "speed-index": 3985.0333144225833
+  }
+}

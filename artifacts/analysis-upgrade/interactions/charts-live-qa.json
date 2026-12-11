@@ -1,0 +1,144 @@
+{
+  "url": "https://50k.databrew.co.kr/",
+  "verifiedAt": "2026-12-11T11:28:10.102Z",
+  "results": [
+    {
+      "width": 1440,
+      "height": 900,
+      "sections": [
+        {
+          "section": "race",
+          "basis": "latest and 2020",
+          "aligned": "T+0 / T+1, Singapore, relative axis",
+          "japanese": "일본\t1991\t2011\t20년\t미관측\t2013"
+        },
+        {
+          "section": "dna",
+          "profiles": [
+            {
+              "name": "대한민국",
+              "indicators": 8
+            },
+            {
+              "name": "아일랜드",
+              "indicators": 8
+            },
+            {
+              "name": "싱가포르",
+              "indicators": 8
+            },
+            {
+              "name": "스위스",
+              "indicators": 8
+            },
+            {
+              "name": "덴마크",
+              "indicators": 8
+            },
+            {
+              "name": "네덜란드",
+              "indicators": 8
+            },
+            {
+              "name": "일본",
+              "indicators": 8,
+              "japanRow": "제조업 부가가치 비중\nGDP 대비 %\n\t자료 없음\t19.7\t18.8\n2024년"
+            }
+          ],
+          "sources": 9
+        },
+        {
+          "section": "formula",
+          "query": "JPN 2000–2010",
+          "preset": "KOR 1996–1998",
+          "custom": "KOR 2007–2009",
+          "auditRows": 5
+        }
+      ],
+      "anchors": [
+        {
+          "address": "#race-paths",
+          "elementTop": 78
+        },
+        {
+          "address": "#dna-milestones",
+          "elementTop": 74
+        },
+        {
+          "address": "?country=JPN&from=2000&to=2010#formula",
+          "elementTop": 74
+        }
+      ],
+      "errors": []
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "sections": [
+        {
+          "section": "race",
+          "basis": "latest and 2020",
+          "aligned": "T+0 / T+1, Singapore, relative axis",
+          "japanese": "일본\t1991\t2011\t20년\t미관측\t2013"
+        },
+        {
+          "section": "dna",
+          "profiles": [
+            {
+              "name": "대한민국",
+              "indicators": 8
+            },
+            {
+              "name": "아일랜드",
+              "indicators": 8
+            },
+            {
+              "name": "싱가포르",
+              "indicators": 8
+            },
+            {
+              "name": "스위스",
+              "indicators": 8
+            },
+            {
+              "name": "덴마크",
+              "indicators": 8
+            },
+            {
+              "name": "네덜란드",
+              "indicators": 8
+            },
+            {
+              "name": "일본",
+              "indicators": 8,
+              "japanRow": "제조업 부가가치 비중\nGDP 대비 %\n\t자료 없음\t19.7\t18.8\n2024년"
+            }
+          ],
+          "sources": 9
+        },
+        {
+          "section": "formula",
+          "query": "JPN 2000–2010",
+          "preset": "KOR 1996–1998",
+          "custom": "KOR 2007–2009",
+          "auditRows": 5
+        }
+      ],
+      "anchors": [
+        {
+          "address": "#race-paths",
+          "elementTop": 78
+        },
+        {
+          "address": "#dna-milestones",
+          "elementTop": 62
+        },
+        {
+          "address": "?country=JPN&from=2000&to=2010#formula",
+          "elementTop": 62
+        }
+      ],
+      "errors": []
+    }
+  ]
+}
