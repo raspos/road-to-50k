@@ -14,12 +14,12 @@ export interface HeroData {
   latest_year: number;
   gni_per_capita_usd: number;
   prev_year: number;
-  prev_gni_per_capita_usd: number;
+  prev_gni_per_capita_usd: number | null;
   target_usd: number;
   remaining_usd: number;
   achievement_rate_pct: number;
-  yoy_growth_pct: number;
-  yoy_diff_usd: number;
+  yoy_growth_pct: number | null;
+  yoy_diff_usd: number | null;
   peak_year: number;
   peak_gni_per_capita_usd: number;
   first_30k_year: number;
@@ -172,6 +172,7 @@ export interface DnaIndicatorSummary {
   latest_val: number | null;
   recent_5y_avg: number | null;
   pre50k_10y_avg: number | null;
+  at_30k_val: number | null;
   at_50k_val: number | null;
   pre50k_start_val: number | null;
   pre50k_change: number | null;
@@ -240,39 +241,29 @@ export interface SimulatorConfig {
   max_horizon_year: number;
   base_values: {
     gni_pc_usd: number;
-    gdp_pc_usd: number;
+    gdp_pc_usd: number | null;
     gni_usd: number;
     gni_krw: number;
     gdp_krw: number;
     gdp_real_krw: number;
     pop: number;
-    fx_krw_per_usd: number;
+    fx_krw_per_usd: number | null;
     nfi_gdp_share_pct: number;
   };
-  historical_benchmarks: {
-    recent_10y_2015_2025: {
+  historical_benchmarks: Record<string, {
       period: string;
       real_gdp_growth_pct: number;
       deflator_growth_pct: number;
       pop_growth_pct: number;
       fx_change_pct: number;
       nfi_gdp_share_pct: number;
-    };
-    recent_5y_2020_2025: {
-      period: string;
-      real_gdp_growth_pct: number;
-      deflator_growth_pct: number;
-      pop_growth_pct: number;
-      fx_change_pct: number;
-      nfi_gdp_share_pct: number;
-    };
-  };
+  }>;
   imf_weo_forecast: {
     source: string;
-    horizon: string;
-    avg_real_gdp_growth_pct: number;
-    avg_cpi_inflation_pct: number;
-    avg_pop_growth_pct: number;
+    horizon: string | null;
+    avg_real_gdp_growth_pct: number | null;
+    avg_cpi_inflation_pct: number | null;
+    avg_pop_growth_pct: number | null;
     gdp_per_capita_usd_series: Record<string, number>;
     real_gdp_growth_series: Record<string, number>;
   };
@@ -368,6 +359,15 @@ export interface SemiconExportEngine {
 }
 
 export interface RoadTo50kDataset {
+  living_standards: Record<"ppp" | "real" | "productivity" | "gini", {
+    code: string; definition: string; source: string; updated: string;
+    series: { year: number; value: number }[];
+  }>;
+  household_income?: {
+    source: string; source_url: string; series_id: string; indicator_ko: string;
+    unit_ko: string; frequency: "annual" | "quarterly"; fetched_at: string;
+    definition_ko: string; observations: { period: string; value: number; status: string }[];
+  } | null;
   metadata: {
     project: string;
     processed_at: string;

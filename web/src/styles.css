@@ -192,7 +192,7 @@ section[id], main[id] { scroll-margin-top: 74px; }
   .cover-ledger { margin-top: 4px; }
   .profile-intro, .profile-grid { gap: 26px; }
 }
-@media (max-width: 850px) {
+@media (max-width: 1050px) {
   .masthead-row { min-height: 54px; }
   .wordmark { font-size: 28px; }
   .menu-toggle { display: flex; gap: 9px; padding: 4px 0 4px 10px; font-weight: 600; font-size: 14px; border: 0; background: transparent; }

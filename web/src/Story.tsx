@@ -12,7 +12,7 @@ declare const __COVER_DATA__: {
 
 type Article = { Chapters: ComponentType<{ data: ArticleDataset }>; data: ArticleDataset };
 let articleRequest: Promise<Article> | undefined;
-function loadArticle() {
+export function loadArticle() {
   articleRequest ??= Promise.all([
     import("./App"),
     import("virtual:road-to-50k-article").then(module => module.default),
@@ -23,21 +23,22 @@ function loadArticle() {
   return articleRequest;
 }
 
-export default function Story() {
-  const [article, setArticle] = useState<Article>();
+export default function Story({ initialArticle }: { initialArticle?: Article }) {
+  const [article, setArticle] = useState<Article | undefined>(initialArticle);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
+    if (initialArticle) return;
     let alive = true;
     loadArticle().then(result => {
       if (alive) setArticle(result);
     }).catch(() => { if (alive) setError(true); });
     return () => { alive = false; };
-  }, [attempt]);
+  }, [attempt, initialArticle]);
   useEffect(() => {
     if (!article) return;
     const id = window.location.hash.slice(1);
-    if (!["race", "dna", "formula", "simulator"].includes(id)) return;
+    if (!id) return;
     document.getElementById(id)?.scrollIntoView({ behavior: "instant" });
   }, [article]);
 

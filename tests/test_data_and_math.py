@@ -25,24 +25,22 @@ def load_data():
 def test_raw_vs_processed_consistency():
     data = load_data()
     web_data = json.loads(WEB_FILE.read_text(encoding="utf-8"))
-    assert data["hero"] == web_data["hero"], "Processed JSON and Web JSON must match identically"
+    assert data == web_data, "Processed JSON and Web JSON must match identically"
 
     raw_gni = json.loads((RAW_DIR / "wb_NY.GNP.MKTP.CD.json").read_text(encoding="utf-8"))
     raw_pop = json.loads((RAW_DIR / "wb_SP.POP.TOTL.json").read_text(encoding="utf-8"))
 
-    kor_gni_2025 = next(
-        r["value"] for r in raw_gni["records"] if r["countryiso3code"] == "KOR" and r["date"] == "2025"
-    )
-    kor_pop_2025 = next(
-        r["value"] for r in raw_pop["records"] if r["countryiso3code"] == "KOR" and r["date"] == "2025"
-    )
-    expected_2025 = round(kor_gni_2025 / kor_pop_2025, 2)
-
+    def observed(blob):
+        return {int(r["date"]): r["value"] for r in blob["records"]
+                if r["countryiso3code"] == "KOR" and r["value"] is not None and r["value"] > 0}
+    gni, pop = observed(raw_gni), observed(raw_pop)
+    latest = max(gni.keys() & pop.keys())
+    expected = round(gni[latest] / pop[latest], 2)
     hero = data["hero"]
-    assert hero["latest_year"] == 2025
-    assert hero["gni_per_capita_usd"] == expected_2025
-    assert hero["remaining_usd"] == round(50000.0 - expected_2025, 2)
-    assert hero["achievement_rate_pct"] == round((expected_2025 / 50000.0) * 100.0, 2)
+    assert hero["latest_year"] == latest
+    assert hero["gni_per_capita_usd"] == expected
+    assert hero["remaining_usd"] == max(0, round(hero["target_usd"] - expected, 2))
+    assert hero["achievement_rate_pct"] == round((expected / hero["target_usd"]) * 100.0, 2)
 
 
 def test_milestone_years_and_durations():
@@ -94,18 +92,39 @@ def test_post_50k_drop_and_stay_durations():
     data = load_data()
     countries = data["race"]["countries"]
 
-    # Japan reached 50k in 2011 and fell below 50k from 2013 onward
     jpn = countries["JPN"]
-    assert jpn["first_reached"]["k50"] == 2011
-    assert jpn["post_50k_drop"] is not None
-    assert jpn["post_50k_drop"]["first_drop_year"] == 2013
-    assert jpn["post_50k_drop"]["currently_above_50k"] is False
-
-    # Korea reached 30k in 2014 and is still in 30k-50k band in 2025 (11 years elapsed)
+    series = jpn["series_1980_2025"]
+    first = next((p["year"] for p in series if p["gni_pc"] >= 50000), None)
+    assert jpn["first_reached"]["k50"] == first
+    drop = next((p["year"] for p in series if first and p["year"] > first and p["gni_pc"] < 50000), None)
+    if drop:
+        assert jpn["post_50k_drop"]["first_drop_year"] == drop
+        assert jpn["post_50k_drop"]["currently_above_50k"] == (series[-1]["gni_pc"] >= 50000)
+    else:
+        assert jpn["post_50k_drop"] is None
     kor = countries["KOR"]
-    assert kor["first_reached"]["k30"] == 2014
-    assert kor["first_reached"]["k50"] is None
-    assert kor["stay_30k_to_50k"]["years_elapsed_since_30k"] == 2025 - 2014
+    if kor["first_reached"]["k50"] is None:
+        assert kor["stay_30k_to_50k"]["years_elapsed_since_30k"] == kor["latest_year"] - kor["first_reached"]["k30"]
+
+
+def test_decomposition_levels_against_all_raw_inputs():
+    """Check every observed level independently against WDI before comparing changes."""
+    formula = load_data()["formula"]["countries"]
+    records = {}
+    for code in ("NY.GNP.MKTP.CD", "NY.GNP.MKTP.CN", "NY.GDP.MKTP.CN", "NY.GDP.MKTP.KN", "SP.POP.TOTL"):
+        raw = json.loads((RAW_DIR / f"wb_{code}.json").read_text(encoding="utf-8"))
+        records[code] = {(r["countryiso3code"], r["date"]): r["value"] for r in raw["records"]}
+    for iso, country in formula.items():
+        for year, row in country["series"].items():
+            key = (iso, year)
+            usd, gni, gdp, real, pop = (source[key] for source in records.values())
+            expected = {
+                "gni_pc_usd": usd / pop, "gdp_real_lcu": real,
+                "deflator_idx": (gdp / real) * 100, "nfi_to_gdp_ratio": gni / gdp,
+                "pop": pop, "fx_lcu_per_usd": gni / usd,
+            }
+            for field, value in expected.items():
+                assert math.isclose(row[field], value, rel_tol=1e-14), (iso, year, field)
 
 
 def decompose_gni_change(row0: dict, row1: dict) -> dict:

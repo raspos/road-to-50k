@@ -194,7 +194,7 @@ def main():
         c_gni = gni_usd.get(iso, {})
         c_pop = pop_tot.get(iso, {})
         series: dict[int, float] = {}
-        for yr in range(1970, 2026):
+        for yr in sorted(y for y in c_gni if y >= 1970):
             if yr in c_gni and yr in c_pop and c_pop[yr] > 0:
                 series[yr] = round(c_gni[yr] / c_pop[yr], 2)
         if series:
@@ -246,9 +246,9 @@ def main():
     kor_latest_year = max(kor_series.keys())
     kor_prev_year = kor_latest_year - 1
     kor_latest_val = kor_series[kor_latest_year]
-    kor_prev_val = kor_series[kor_prev_year]
-    kor_yoy_pct = round(((kor_latest_val / kor_prev_val) - 1.0) * 100.0, 2)
-    kor_yoy_diff = round(kor_latest_val - kor_prev_val, 2)
+    kor_prev_val = kor_series.get(kor_prev_year)
+    kor_yoy_pct = round(((kor_latest_val / kor_prev_val) - 1.0) * 100.0, 2) if kor_prev_val else None
+    kor_yoy_diff = round(kor_latest_val - kor_prev_val, 2) if kor_prev_val is not None else None
 
     # Choose ranking year where global coverage is comprehensive (2024 vs 2025)
     # Report both 2025 (latest) and 2024 (comprehensive full-country coverage) if sample size differs
@@ -390,6 +390,13 @@ def main():
     # Compare economies that crossed $50k vs stagnant economies ($30k-$49k for 10+ years or fell back) vs Korea
     DNA_INDICATORS = [
         {
+            "key": "net_primary_income",
+            "wb_code": "NY.GNP.MKTP.CN / NY.GDP.MKTP.CN",
+            "name_ko": "해외 순수취 본원소득",
+            "unit": "GDP 대비 %",
+            "decimals": 2,
+        },
+        {
             "key": "real_gdp_growth",
             "wb_code": "NY.GDP.MKTP.KD.ZG",
             "name_ko": "실질 경제성장률",
@@ -448,6 +455,13 @@ def main():
     ]
 
     def get_dna_series(iso: str, ind_key: str) -> dict[int, float]:
+        if ind_key == "net_primary_income":
+            gdp = gdp_lcu.get(iso, {})
+            return {
+                year: (gni / gdp[year] - 1) * 100
+                for year, gni in gni_lcu.get(iso, {}).items()
+                if year in gdp and gdp[year] > 0
+            }
         if ind_key == "working_age_pop_growth":
             return wap_growth_by_country.get(iso, {})
         wb_code = next(d["wb_code"] for d in DNA_INDICATORS if d["key"] == ind_key)
@@ -461,6 +475,7 @@ def main():
         if m["first_reached"]["k30"] is None and not m["is_default_peer"]:
             continue
         y50 = m["first_reached"]["k50"]
+        y30 = m["first_reached"]["k30"]
         latest_y = m["latest_year"]
 
         indicators_summary = {}
@@ -473,6 +488,7 @@ def main():
                     "latest_val": None,
                     "recent_5y_avg": None,
                     "pre50k_10y_avg": None,
+                    "at_30k_val": None,
                     "at_50k_val": None,
                     "pre50k_start_val": None,
                     "pre50k_change": None,
@@ -527,6 +543,7 @@ def main():
                 "latest_val": lval,
                 "recent_5y_avg": rec_5_avg,
                 "pre50k_10y_avg": pre50_avg,
+                "at_30k_val": round(s[y30], 4) if y30 in s else None,
                 "at_50k_val": at50_val,
                 "pre50k_start_val": pre50_start_val,
                 "pre50k_change": pre50_change,
@@ -564,7 +581,8 @@ def main():
     # Identity:
     # gni_pc_usd(t) = [ GNI_USD(t) / POP(t) ]
     #               = [ GDP_real_LCU(t) ] * [ GDP_nom_LCU(t) / GDP_real_LCU(t) ] * [ GNI_nom_LCU(t) / GDP_nom_LCU(t) ] / [ POP(t) * FX_implied(t) ]
-    # where FX_implied(t) = GNI_nom_LCU(t) / GNI_USD(t) (which equals PA.NUS.FCRF / WB conversion factor).
+    # FX_implied(t) is the conversion used in WDI's current-dollar GNI. It
+    # can differ from the official exchange rate (PA.NUS.FCRF), kept for reference.
     # Taking natural logs between year t0 and t1:
     # ln(gni_pc_usd(t1) / gni_pc_usd(t0)) =
     #     ln(GDP_real_LCU(t1) / GDP_real_LCU(t0))                    [1. 실질 GDP 성장]
@@ -587,17 +605,11 @@ def main():
         # Find years >= 1980 where all 5 required series exist and are > 0
         common_years = sorted(
             y
-            for y in range(1980, 2026)
-            if y in c_gni_usd
-            and y in c_gni_lcu
-            and y in c_gdp_lcu
-            and y in c_gdp_real
-            and y in c_pop
-            and c_gni_usd[y] > 0
-            and c_gni_lcu[y] > 0
-            and c_gdp_lcu[y] > 0
-            and c_gdp_real[y] > 0
-            and c_pop[y] > 0
+            for y in c_gni_usd if y >= 1980
+            if all(
+                y in series and math.isfinite(series[y]) and series[y] > 0
+                for series in (c_gni_usd, c_gni_lcu, c_gdp_lcu, c_gdp_real, c_pop)
+            )
         )
         # Keep countries with at least 15 years of complete decomposition data
         if len(common_years) < 15:
@@ -640,92 +652,87 @@ def main():
     bok_raw = json.loads((RAW_DIR / "bok_ecos_reference.json").read_text(encoding="utf-8"))
 
     kor_f = formula_countries["KOR"]["series"]
-    kor_2025 = kor_f["2025"]
-    kor_2020 = kor_f["2020"]
-    kor_2015 = kor_f["2015"]
+    base_year = max(int(year) for year in kor_f)
+    base = kor_f[str(base_year)]
 
-    # Calculate Korea historical 5-year (2020-2025) and 10-year (2015-2025) CAGRs from official data
     def cagr_pct(v1: float, v0: float, n: int) -> float:
         return round(((v1 / v0) ** (1.0 / n) - 1.0) * 100.0, 2)
 
-    hist_10y = {
-        "period": "2015–2025 (최근 10년 실적)",
-        "real_gdp_growth_pct": cagr_pct(kor_2025["gdp_real_lcu"], kor_2015["gdp_real_lcu"], 10),
-        "deflator_growth_pct": cagr_pct(kor_2025["deflator_idx"], kor_2015["deflator_idx"], 10),
-        "pop_growth_pct": cagr_pct(kor_2025["pop"], kor_2015["pop"], 10),
-        "fx_change_pct": cagr_pct(kor_2025["fx_lcu_per_usd"], kor_2015["fx_lcu_per_usd"], 10),
-        "nfi_gdp_share_pct": round(kor_2025["nfi_pct_of_gdp"], 2),
-    }
-    hist_5y = {
-        "period": "2020–2025 (최근 5년 실적)",
-        "real_gdp_growth_pct": cagr_pct(kor_2025["gdp_real_lcu"], kor_2020["gdp_real_lcu"], 5),
-        "deflator_growth_pct": cagr_pct(kor_2025["deflator_idx"], kor_2020["deflator_idx"], 5),
-        "pop_growth_pct": cagr_pct(kor_2025["pop"], kor_2020["pop"], 5),
-        "fx_change_pct": cagr_pct(kor_2025["fx_lcu_per_usd"], kor_2020["fx_lcu_per_usd"], 5),
-        "nfi_gdp_share_pct": round(kor_2025["nfi_pct_of_gdp"], 2),
-    }
+    benchmarks = {}
+    for years in (10, 5):
+        start_year = base_year - years
+        start = kor_f.get(str(start_year))
+        if start is None:
+            continue
+        benchmarks[f"recent_{years}y_{start_year}_{base_year}"] = {
+            "period": f"{start_year}–{base_year} (최근 {years}년 실적)",
+            "real_gdp_growth_pct": cagr_pct(base["gdp_real_lcu"], start["gdp_real_lcu"], years),
+            "deflator_growth_pct": cagr_pct(base["deflator_idx"], start["deflator_idx"], years),
+            "pop_growth_pct": cagr_pct(base["pop"], start["pop"], years),
+            "fx_change_pct": cagr_pct(base["fx_lcu_per_usd"], start["fx_lcu_per_usd"], years),
+            "nfi_gdp_share_pct": round(base["nfi_pct_of_gdp"], 2),
+        }
 
-    # IMF WEO 2026-2031 official projections for Korea
-    imf_ngdp_rpch = imf_raw["indicators"]["NGDP_RPCH"]["values"]["KOR"]
-    imf_pcpipch = imf_raw["indicators"]["PCPIPCH"]["values"]["KOR"]
-    imf_lp = imf_raw["indicators"]["LP"]["values"]["KOR"]
-    imf_ngdpdpc = imf_raw["indicators"]["NGDPDPC"]["values"]["KOR"]
+    def weo_series(code: str) -> dict[int, float]:
+        values = imf_raw.get("indicators", {}).get(code, {}).get("values", {}).get("KOR", {})
+        result = {}
+        for year, raw in values.items():
+            try:
+                value = float(raw)
+                year_number = int(year)
+            except (TypeError, ValueError):
+                continue
+            if math.isfinite(value):
+                result[year_number] = value
+        return result
 
-    imf_proj_years = [str(y) for y in range(2026, 2032) if str(y) in imf_ngdp_rpch]
-    imf_avg_real_growth = round(
-        sum(float(imf_ngdp_rpch[y]) for y in imf_proj_years) / len(imf_proj_years), 2
-    )
-    imf_avg_inflation = round(
-        sum(float(imf_pcpipch[y]) for y in imf_proj_years if y in imf_pcpipch) / len(imf_proj_years), 2
-    )
-    # Population CAGR in IMF WEO 2025->2031 or Statistics Korea medium projection (-0.10%)
-    imf_pop_cagr = (
-        cagr_pct(float(imf_lp["2031"]), float(imf_lp["2025"]), 6)
-        if "2031" in imf_lp and "2025" in imf_lp
-        else -0.10
-    )
+    imf_real = weo_series("NGDP_RPCH")
+    imf_cpi = weo_series("PCPIPCH")
+    imf_pop = weo_series("LP")
+    imf_gdp_pc = weo_series("NGDPDPC")
+    last_projection = max((y for y in imf_real if y > base_year), default=base_year)
+    projection_years = range(base_year + 1, last_projection + 1)
 
+    def projection_mean(series):
+        if not projection_years or any(y not in series for y in projection_years):
+            return None
+        return round(sum(series[y] for y in projection_years) / len(projection_years), 2)
+
+    imf_pop_cagr = None
+    if projection_years and min(imf_pop.get(base_year, 0), imf_pop.get(last_projection, 0)) > 0:
+        imf_pop_cagr = cagr_pct(imf_pop[last_projection], imf_pop[base_year], len(projection_years))
+
+    observed_gdp_usd = gdp_usd["KOR"].get(base_year)
     simulator_config = {
-        "base_year": 2025,
+        "base_year": base_year,
         "target_gni_pc_usd": 50000,
-        "max_horizon_year": 2060,
+        "max_horizon_year": base_year + 35,
         "base_values": {
-            "gni_pc_usd": round(kor_2025["gni_pc_usd"], 2),
-            "gdp_pc_usd": round(gdp_usd["KOR"][2025] / pop_tot["KOR"][2025], 2),
-            "gni_usd": kor_2025["gni_usd"],
-            "gni_krw": kor_2025["gni_lcu"],
-            "gdp_krw": kor_2025["gdp_lcu"],
-            "gdp_real_krw": kor_2025["gdp_real_lcu"],
-            "pop": kor_2025["pop"],
-            "fx_krw_per_usd": round(kor_2025["fx_lcu_per_usd"], 2),
-            "nfi_gdp_share_pct": round(kor_2025["nfi_pct_of_gdp"], 2),
+            "gni_pc_usd": round(base["gni_pc_usd"], 2),
+            "gdp_pc_usd": round(observed_gdp_usd / base["pop"], 2) if observed_gdp_usd else None,
+            "gni_usd": base["gni_usd"],
+            "gni_krw": base["gni_lcu"],
+            "gdp_krw": base["gdp_lcu"],
+            "gdp_real_krw": base["gdp_real_lcu"],
+            "pop": base["pop"],
+            "fx_krw_per_usd": round(base["fx_official"], 2) if base["fx_official"] else None,
+            "nfi_gdp_share_pct": round(base["nfi_pct_of_gdp"], 2),
         },
-        "historical_benchmarks": {
-            "recent_10y_2015_2025": hist_10y,
-            "recent_5y_2020_2025": hist_5y,
-        },
+        "historical_benchmarks": benchmarks,
         "imf_weo_forecast": {
             "source": "IMF World Economic Outlook (WEO) DataMapper",
-            "horizon": "2026–2031",
-            "avg_real_gdp_growth_pct": imf_avg_real_growth,
-            "avg_cpi_inflation_pct": imf_avg_inflation,
+            "horizon": f"{base_year + 1}–{last_projection}" if projection_years else None,
+            "avg_real_gdp_growth_pct": projection_mean(imf_real),
+            "avg_cpi_inflation_pct": projection_mean(imf_cpi),
             "avg_pop_growth_pct": imf_pop_cagr,
-            "gdp_per_capita_usd_series": {
-                y: round(float(imf_ngdpdpc[y]), 2)
-                for y in sorted(imf_ngdpdpc.keys())
-                if int(y) >= 2020
-            },
-            "real_gdp_growth_series": {
-                y: round(float(imf_ngdp_rpch[y]), 2)
-                for y in sorted(imf_ngdp_rpch.keys())
-                if int(y) >= 2020
-            },
+            "gdp_per_capita_usd_series": {str(y): round(v, 2) for y, v in sorted(imf_gdp_pc.items()) if y >= base_year - 5 and v > 0},
+            "real_gdp_growth_series": {str(y): round(v, 2) for y, v in sorted(imf_real.items()) if y >= base_year - 5},
         },
         "presets": [
             {
                 "id": "low",
                 "label_ko": "저성장",
-                "description_ko": "최근 5년 저성장·고환율 추세 지속 (실질성장 1.3%, 디플레이터 1.8%, 인구 -0.15%, 환율 연 +1.0% 상승, 순수취 본원소득 1.2%)",
+                "description_ko": "databrew 분석 가정. 낮은 실질 성장률과 원화 약세가 함께 이어지는 경우를 비교한다.",
                 "params": {
                     "real_growth_pct": 1.3,
                     "deflator_pct": 1.8,
@@ -737,7 +744,7 @@ def main():
             {
                 "id": "baseline",
                 "label_ko": "기준",
-                "description_ko": "한국은행·IMF 중기 잠재성장률 및 물가안정목표 기준 (실질성장 2.0%, 디플레이터 2.0%, 인구 -0.10%, 환율 변동 0.0%, 순수취 본원소득 1.7%)",
+                "description_ko": "databrew 분석 가정. 환율 변동을 0으로 두고 다른 시나리오의 도달 시점과 비교하는 기준 경로다.",
                 "params": {
                     "real_growth_pct": 2.0,
                     "deflator_pct": 2.0,
@@ -749,7 +756,7 @@ def main():
             {
                 "id": "high",
                 "label_ko": "고성장",
-                "description_ko": "생산성 반등 및 원화 가치 안정화 경로 (실질성장 2.8%, 디플레이터 2.2%, 인구 -0.05%, 환율 연 -1.5% 절상, 순수취 본원소득 2.2%)",
+                "description_ko": "databrew 분석 가정. 생산성 개선, 원화 강세와 해외 순수취 본원소득 확대를 함께 적용한다.",
                 "params": {
                     "real_growth_pct": 2.8,
                     "deflator_pct": 2.2,
@@ -872,7 +879,7 @@ def main():
         "prev_year": kor_prev_year,
         "prev_gni_per_capita_usd": kor_prev_val,
         "target_usd": 50000.0,
-        "remaining_usd": round(50000.0 - kor_latest_val, 2),
+        "remaining_usd": max(0.0, round(50000.0 - kor_latest_val, 2)),
         "achievement_rate_pct": round((kor_latest_val / 50000.0) * 100.0, 2),
         "yoy_growth_pct": kor_yoy_pct,
         "yoy_diff_usd": kor_yoy_diff,
@@ -909,7 +916,11 @@ def main():
                 "series_1980_2025": pts,
             }
 
+    from pipeline.household_income import build_household
+    from pipeline.living_standards import build_living
     full_dataset = {
+        "living_standards": build_living(),
+        "household_income": build_household(),
         "metadata": {
             "project": "ROAD TO $50K | 대한민국 소득 5만 달러의 조건",
             "processed_at": processed_at,
@@ -948,11 +959,7 @@ def main():
     print(f"[process_data] Processed {len(race_trajectories)} countries for THE RACE.")
     print(f"[process_data] Processed {len(dna_country_profiles)} countries for GROWTH DNA.")
     print(f"[process_data] Processed {len(formula_countries)} countries for THE FORMULA.")
-    print(
-        f"[process_data] Korea 2025 GNI/capita: ${kor_latest_val:,.2f} "
-        f"(YoY {kor_yoy_pct:+.2f}%, Rank 2025: {rank_2025['rank_all'].get('KOR')}/{rank_2025['total_all']} all, "
-        f"{rank_2025['rank_sovereign_1m'].get('KOR')}/{rank_2025['total_pop_1m_sovereign']} pop>=1M)"
-    )
+    print(f"[process_data] Korea {kor_latest_year} GNI/capita: ${kor_latest_val:,.2f}")
 
 
 if __name__ == "__main__":

@@ -2,6 +2,8 @@ import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 
 import type { CSSProperties } from "react";
 import { fmtUsd } from "../math";
 import type { ArticleDataset } from "../articleData";
+import { rankedObservations } from "../raceAnalysis";
+import IncomePaths from "./IncomePaths";
 import "./race-formula.css";
 
 interface BarRow {
@@ -72,6 +74,8 @@ export default function RaceSection({ data }: { data: ArticleDataset }) {
   const korea = data.race.countries.KOR;
   const firstYear = Math.min(...peers.map((c) => c.series_1980_2025[0].year));
   const [year, setYear] = useState(firstYear);
+  const [compareYear, setCompareYear] = useState(latest);
+  const [basis, setBasis] = useState<"same" | "latest">("same");
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
 
@@ -85,28 +89,23 @@ export default function RaceSection({ data }: { data: ArticleDataset }) {
     return () => window.clearTimeout(timer);
   }, [playing, year, latest, speed]);
 
-  const current = useMemo(() => peers.map((c) => ({
-    id: c.iso3, name: c.name_ko, value: c.latest_gni_pc, year: c.latest_year,
-    detail: c.latest_year !== latest ? `${c.latest_year}년` : undefined,
-  })).sort((a, b) => b.value - a.value), [peers, latest]);
+  const current = useMemo(() => rankedObservations(peers, basis === "same" ? compareYear : "latest"), [peers, basis, compareYear]);
 
   const durations = useMemo(() => peers.flatMap((c) => {
     const s = c.stay_30k_to_50k;
     if (!s) return [];
     const years = s.years_to_50k ?? s.years_elapsed_since_30k;
     if (years === undefined) return [];
-    const note = s.first_50k_year === null ? "미도달" : c.latest_gni_pc < target ? "도달 후 하락" : "도달";
+    const note = s.first_50k_year === null ? "미도달" : c.first_drop_year !== null ? "도달 후 재하락 경험" : "도달";
     return [{ id: c.iso3, name: c.name_ko, value: years, detail: `${s.first_30k_year}–${s.first_50k_year ?? s.latest_year} · ${note}` }];
-  }).sort((a, b) => a.value - b.value), [peers, target]);
+  }).sort((a, b) => a.value - b.value), [peers]);
 
-  const historic = useMemo(() => peers.map((c) => ({
-    id: c.iso3, name: c.name_ko, year, value: c.series_1980_2025.find((p) => p.year === year)?.gni_pc ?? null,
-  })).sort((a, b) => (b.value ?? -Infinity) - (a.value ?? -Infinity)), [peers, year]);
+  const historic = useMemo(() => rankedObservations(peers, year), [peers, year]);
   const korIndex = historic.findIndex((row) => row.id === "KOR");
   const korValue = historic[korIndex]?.value;
   const observed = historic.filter((row) => row.value !== null);
-  const reaching = current.filter((row) => row.value >= target).length;
-  const source = "자료 · 세계은행 WDI. 명목 GNI(미 달러)를 총인구로 나눈 값.";
+  const reaching = current.filter((row) => row.value !== null && row.value >= target).length;
+  const source = <>자료 · 세계은행 WDI, 시장환율 기준 명목 GNI(미 달러) ÷ 총인구. 원자료 갱신 {data.race.source_dates.map(({ code, updated }, i) => <Fragment key={code}>{i > 0 && " · "}<a href={"https://data.worldbank.org/indicator/" + code}>{code}</a> ({updated})</Fragment>)}</>;
 
   return <section className="ed-section" id="race" aria-labelledby="race-title">
     <div className="ed-sec-head"><div>
@@ -116,11 +115,17 @@ export default function RaceSection({ data }: { data: ArticleDataset }) {
     </div></div>
     <div className="race-comparison">
       <figure className="econ-figure">
-        <figcaption><span className="econ-figure-time">{latest}년 기준 · 1인당 명목 GNI</span>
-          <h3>{peers.length}개 비교국 중 {reaching}개국이<br />5만 달러 선을 넘는다</h3>
-          <p>점선은 1인당 5만 달러 기준선이다. 국가명을 누르면 기준선과의 차이를 볼 수 있다.</p>
+        <figcaption><span className="econ-figure-time">{basis === "same" ? compareYear + "년 동일 연도" : "국가별 최근 관측"} · 1인당 명목 GNI</span>
+          <h3>관측된 {current.filter(row => row.value !== null).length}개 비교국 중<br />{reaching}개국이 5만 달러 이상</h3>
+          <p>선정한 {peers.length}개국 안에서 소득순으로 정렬했다. 국가명을 누르면 5만 달러와의 차이가 보인다.</p>
         </figcaption>
-        <RankedBars rows={current} target={target} caption="국가별 최근 1인당 국민소득" valueLabel="미 달러" />
+        <div className="path-controls race-basis">
+          <div role="group" aria-label="비교 시점">{(["same", "latest"] as const).map((mode) => <button key={mode} className="ed-btn" aria-pressed={basis === mode}
+            onClick={() => setBasis(mode)}>{mode === "same" ? "동일 연도" : "국가별 최근 관측"}</button>)}</div>
+          {basis === "same" && <label>연도 <select value={compareYear} onChange={e => setCompareYear(Number(e.target.value))}>
+            {Array.from({ length: latest - firstYear + 1 }, (_, i) => latest - i).map(y => <option key={y} value={y}>{y}</option>)}</select></label>}
+        </div>
+        <RankedBars rows={current} target={target} caption={basis === "same" ? compareYear + "년 비교국 내 국민소득 순서" : "국가별 최근 관측 연도와 1인당 국민소득"} valueLabel="미 달러" />
         <p className="econ-source">{source}</p>
       </figure>
       <figure className="econ-figure">
@@ -132,6 +137,7 @@ export default function RaceSection({ data }: { data: ArticleDataset }) {
         <p className="econ-source">자료 · 세계은행 WDI. 도달 여부는 각국의 연간 관측값 기준.</p>
       </figure>
     </div>
+    <IncomePaths peers={peers} target={target} />
     <figure className="econ-figure race-history">
       <figcaption><span className="econ-figure-time">연도별 실적 · {firstYear}–{latest}</span>
         <h3>한 해씩 되짚어 본 국민소득 순위</h3>
@@ -154,7 +160,7 @@ export default function RaceSection({ data }: { data: ArticleDataset }) {
             <button className="ed-btn" key={s} aria-pressed={speed === s} onClick={() => setSpeed(s)}>{s}×</button>
           )}</div>
           <p className="race-standing">{year}년 한국 <strong>{fmtUsd(korValue)}</strong>
-            <span>{korValue == null ? "해당 연도 자료 없음" : `관측된 ${observed.length}개국 중 ${korIndex + 1}위`}</span></p>
+            <span>{korValue == null ? "해당 연도 자료 없음" : `비교국 표본 ${observed.length}개국 중 ${1 + observed.filter(row => row.value! > korValue).length}위`}</span></p>
         </div>
         <RankedBars rows={historic} target={target} caption={`${year}년 국가별 1인당 국민소득 순위`} valueLabel="미 달러" animate />
       </div>

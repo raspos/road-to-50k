@@ -160,7 +160,7 @@ def main():
 
     # 2. Fetch World Bank indicators (1970-2025 so 10-year pre-50k window and YoY growth in 1980 work cleanly)
     for code, info in WB_INDICATORS.items():
-        url = f"https://api.worldbank.org/v2/country/all/indicator/{code}?date=1970:2025&per_page=20000&format=json"
+        url = f"https://api.worldbank.org/v2/country/all/indicator/{code}?date=1970:{collected_at[:4]}&per_page=20000&format=json"
         print(f"  Fetching WB {code} ({info['name']})...")
         payload = fetch_json(url)
         meta = payload[0]
@@ -230,22 +230,7 @@ def main():
     imf_path.write_text(json.dumps(imf_raw, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"  Saved {imf_path.name}")
 
-    # 4. Record Bank of Korea (BOK ECOS) official benchmark reference for Korea domestic release comparison
-    # BOK National Accounts (2020 base year revision, 2024~2025 official release) vs World Bank WDI market FX series
-    bok_ref = {
-        "source": "한국은행 경제통계시스템(ECOS) 국민계정 (2020년 기준년 개편 확정·잠정 공표치)",
-        "reference_note": "국제 비교는 전 국가 동일 기준인 World Bank WDI 시장환율 명목 GNI(NY.GNP.MKTP.CD / SP.POP.TOTL)를 사용하고, 한국은행 ECOS 공표 1인당 GNI(추계인구 및 한국은행 기준환율 적용)와의 산출 방식 차이를 명시함.",
-        "collected_at": collected_at,
-        "series": {
-            "2022": {"gni_per_capita_usd_bok": 35220, "gni_krw_billion": 2351837.0, "fx_krw_usd": 1291.95},
-            "2023": {"gni_per_capita_usd_bok": 36194, "gni_krw_billion": 2443361.9, "fx_krw_usd": 1305.41},
-            "2024": {"gni_per_capita_usd_bok": 36624, "gni_krw_billion": 2593762.0, "fx_krw_usd": 1363.98},
-            "2025": {"gni_per_capita_usd_bok": 36855, "gni_krw_billion": 2709101.0, "fx_krw_usd": 1422.44},
-        },
-    }
-    (RAW_DIR / "bok_ecos_reference.json").write_text(
-        json.dumps(bok_ref, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    # The checked-in ECOS benchmark is a dated reference. Preserve its original collection date.
     print("[fetch_data] Complete.")
 
 

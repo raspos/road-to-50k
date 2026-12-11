@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && node scripts/prerender.mjs",
+    "test": "node --experimental-strip-types --test",
+    "build": "tsc -b && vite build && node scripts/prerender.mjs && node scripts/check-publication.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

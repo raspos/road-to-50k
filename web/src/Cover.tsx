@@ -4,7 +4,7 @@ import { fmtPct, fmtUsd } from "./math";
 
 const chapters = [
   ["cover", "표지"], ["race", "성장 레이스"], ["dna", "성장 DNA"],
-  ["formula", "성장 공식"], ["simulator", "시뮬레이터"],
+  ["formula", "성장 공식"], ["simulator", "시뮬레이터"], ["illusion", "5만 달러의 착시"], ["epilogue", "에필로그"],
 ] as const;
 
 export function Masthead({ ready }: { ready: boolean }) {
@@ -62,7 +62,7 @@ export function Masthead({ ready }: { ready: boolean }) {
     <div className="container masthead-row">
       <div className="masthead-brand"><a className="wordmark" href="https://databrew.co.kr/">databrew</a><a className="series-name" href="#cover">경제특집</a></div>
       <button type="button" ref={menu} className="menu-toggle" aria-expanded={open} aria-controls="chapters" onClick={() => setOpen(!open)}>
-        <span>0{index + 1} / 05</span> {chapters[index][1]} <span aria-hidden="true">{open ? "▴" : "▾"}</span>
+        <span>0{index + 1} / 0{chapters.length}</span> {chapters[index][1]} <span aria-hidden="true">{open ? "▴" : "▾"}</span>
       </button>
       <nav id="chapters" aria-label="특집 목차" className={open ? "chapter-nav is-open" : "chapter-nav"}>
         {chapters.map(([id, label], i) => <a href={`#${id}`} key={id} aria-current={active === id ? "location" : undefined} onClick={() => setOpen(false)}><small>0{i + 1}</small>{label}</a>)}
@@ -111,7 +111,7 @@ export function Cover({ hero, series, milestones }: { hero: HeroData; series: Se
         <div className="cover-slug">ROAD TO $50K</div>
         <div className="cover-target" aria-hidden="true"><span>$</span>{fmtUsd(hero.target_usd, 0).slice(1)}</div>
         <h1 id="cover-heading">대한민국 5만 달러의 조건</h1>
-        <p className="cover-deck">한국은 무엇으로 다음 1만 달러를 벌 것인가.</p>
+        <p className="cover-deck">한국은 왜 3만 달러대에 오래 머물렀을까.<br />다음 1만 달러는 어디에서 올까.</p>
         <a className="read-story" href="#race">특집 읽기 <span aria-hidden="true">↓</span></a>
       </div>
       <IncomeTrace hero={hero} series={series} />
@@ -121,8 +121,18 @@ export function Cover({ hero, series, milestones }: { hero: HeroData; series: Se
         <dl><dt>5만 달러 달성률</dt><dd>{fmtPct(hero.achievement_rate_pct, 1)}</dd><dd className="target-meter" aria-hidden="true"><i style={{ width: `${Math.min(100, hero.achievement_rate_pct)}%` }} /></dd></dl>
       </div>
     </div>
-    <details className="cover-milestones"><summary>소득 이정표와 연도별 실적</summary>
-      <dl>{([["k10", 10000], ["k20", 20000], ["k30", 30000], ["k40", 40000], ["k50", hero.target_usd]] as const).map(([k, value]) => <div key={k}><dt>{fmtUsd(value, 0)}</dt><dd>{milestones[k] ? `${milestones[k]}년 첫 도달` : "미도달"}</dd></div>)}</dl>
+    <figure className="threshold-story"><h2>다음 1만 달러까지 걸린 시간</h2>
+      <ol>{(["k10", "k20", "k30", "k40", "k50"] as const).map((key, i, keys) => {
+        const year = milestones[key];
+        const previous = i ? milestones[keys[i - 1]] : null;
+        return <li key={key} className={year == null ? "unreached" : ""}><strong>{i + 1}만 달러</strong>
+          <span>{year == null ? "미도달" : `${year}년`}</span>
+          <small>{previous != null ? (year != null ? `직전 문턱에서 ${year - previous}년` : `직전 문턱 이후 ${hero.latest_year - previous}년 경과`) : (year != null ? "첫 도달" : "목표")}</small>
+        </li>;
+      })}</ol>
+      <figcaption>각 문턱을 처음 넘은 연도 사이의 간격. 달러 소득이 다시 낮아진 해도 경과 기간에 포함한다.</figcaption>
+    </figure>
+    <details className="cover-milestones"><summary>한국의 연도별 실적 보기</summary>
       <table><caption>한국의 연도별 1인당 명목 GNI · World Bank WDI</caption><thead><tr><th>연도</th><th>미국 달러</th></tr></thead><tbody>{series.map(p => <tr key={p.year}><th scope="row">{p.year}</th><td>{fmtUsd(p.gni_pc, 0)}</td></tr>)}</tbody></table>
     </details>
   </section>;

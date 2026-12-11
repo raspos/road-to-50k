@@ -1,0 +1,25 @@
+{
+  "url": "https://50k.databrew.co.kr/",
+  "width": 768,
+  "height": 1024,
+  "chapters": [
+    "cover",
+    "race",
+    "dna",
+    "formula",
+    "simulator"
+  ],
+  "metrics": {
+    "width": 768,
+    "documentWidth": 768,
+    "navigationMs": 690,
+    "resources": 8,
+    "scripts": [
+      "application/ld+json",
+      "https://50k.databrew.co.kr/assets/index-CBeN38K4.js"
+    ]
+  },
+  "errors": [],
+  "responses": [],
+  "violations": []
+}

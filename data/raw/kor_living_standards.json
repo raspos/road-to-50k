@@ -1,0 +1,4293 @@
+{
+  "collected_at": "2026-12-11T07:49:35.507769+00:00",
+  "indicators": {
+    "ppp": {
+      "code": "NY.GNP.PCAP.PP.CD",
+      "url": "https://api.worldbank.org/v2/country/KOR/indicator/NY.GNP.PCAP.PP.CD?format=json&per_page=200",
+      "response": [
+        {
+          "page": 1,
+          "pages": 1,
+          "per_page": 200,
+          "total": 66,
+          "sourceid": "2",
+          "lastupdated": "2026-11-11"
+        },
+        [
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2025",
+            "value": 64210,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2024",
+            "value": 61930,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2023",
+            "value": 58260,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2022",
+            "value": 56180,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2021",
+            "value": 52260,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2020",
+            "value": 48280,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2019",
+            "value": 46890,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2018",
+            "value": 45680,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2017",
+            "value": 43320,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2016",
+            "value": 41820,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2015",
+            "value": 39910,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2014",
+            "value": 37200,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2013",
+            "value": 36060,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2012",
+            "value": 35410,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2011",
+            "value": 34150,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2010",
+            "value": 33170,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2009",
+            "value": 30690,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2008",
+            "value": 31220,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2007",
+            "value": 30180,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2006",
+            "value": 27890,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2005",
+            "value": 26000,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2004",
+            "value": 24620,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2003",
+            "value": 22840,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2002",
+            "value": 22090,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2001",
+            "value": 20310,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2000",
+            "value": 19110,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1999",
+            "value": 17240,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1998",
+            "value": 15310,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1997",
+            "value": 16160,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1996",
+            "value": 15110,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1995",
+            "value": 13870,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1994",
+            "value": 12520,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1993",
+            "value": 11330,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1992",
+            "value": 10450,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1991",
+            "value": 9710,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1990",
+            "value": 8560,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1989",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1988",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1987",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1986",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1985",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1984",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1983",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1982",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1981",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1980",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1979",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1978",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1977",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1976",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1975",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1974",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1973",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1972",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1971",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1970",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1969",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1968",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1967",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1966",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1965",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1964",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1963",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1962",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1961",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.PP.CD",
+              "value": "GNI per capita, PPP (current international $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1960",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          }
+        ]
+      ]
+    },
+    "real": {
+      "code": "NY.GNP.PCAP.KD",
+      "url": "https://api.worldbank.org/v2/country/KOR/indicator/NY.GNP.PCAP.KD?format=json&per_page=200",
+      "response": [
+        {
+          "page": 1,
+          "pages": 1,
+          "per_page": 200,
+          "total": 66,
+          "sourceid": "2",
+          "lastupdated": "2026-11-11"
+        },
+        [
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2025",
+            "value": 37085.9847281881,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2024",
+            "value": 36249.4262454475,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2023",
+            "value": 34903.2537956927,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2022",
+            "value": 34235.8502753115,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2021",
+            "value": 34351.0874311154,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2020",
+            "value": 33049.7135932022,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2019",
+            "value": 33046.6212907209,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2018",
+            "value": 32950.1452291908,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2017",
+            "value": 32459.958539348,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2016",
+            "value": 31532.3601411849,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2015",
+            "value": 30261.678109033,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2014",
+            "value": 28554.4205469578,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2013",
+            "value": 27770.6393475683,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2012",
+            "value": 26845.908203574,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2011",
+            "value": 26189.0322323359,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2010",
+            "value": 25952.1202898492,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2009",
+            "value": 24267.2416340395,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2008",
+            "value": 23773.8884133863,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2007",
+            "value": 23860.5330025589,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2006",
+            "value": 22717.8901967474,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2005",
+            "value": 21969.6453470845,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2004",
+            "value": 21438.8611648117,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2003",
+            "value": 20656.7763809382,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2002",
+            "value": 20226.3713607258,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2001",
+            "value": 18704.2301859522,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2000",
+            "value": 18147.4623152094,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1999",
+            "value": 17127.8573966008,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1998",
+            "value": 15559.309213473,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1997",
+            "value": 16941.9403049271,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1996",
+            "value": 16395.9311000565,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1995",
+            "value": 15501.9435820611,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1994",
+            "value": 14375.1251510395,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1993",
+            "value": 13267.8610008646,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1992",
+            "value": 12486.7802408237,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1991",
+            "value": 11872.6747941302,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1990",
+            "value": 10799.936018303,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1989",
+            "value": 9949.90795849941,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1988",
+            "value": 9234.79457005163,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1987",
+            "value": 8215.67541717501,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1986",
+            "value": 7214.6319686441,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1985",
+            "value": 6386.61069478236,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1984",
+            "value": 6030.49593683466,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1983",
+            "value": 5519.65168017855,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1982",
+            "value": 4909.66596512318,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1981",
+            "value": 4536.7134234559,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1980",
+            "value": 4356.51510153226,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1979",
+            "value": 4679.76356416337,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1978",
+            "value": 4409.29364335841,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1977",
+            "value": 3978.26212209681,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1976",
+            "value": 3548.94081679362,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1975",
+            "value": 3077.98673493529,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1974",
+            "value": 2991.86369460121,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1973",
+            "value": 2855.18454355619,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1972",
+            "value": 2538.53973947555,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1971",
+            "value": 2428.50704385689,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1970",
+            "value": 2270.74384743129,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1969",
+            "value": 2145.43533234057,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1968",
+            "value": 1922.81461221625,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1967",
+            "value": 1739.12345239089,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1966",
+            "value": 1611.1134506937,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1965",
+            "value": 1463.9159064611,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1964",
+            "value": 1391.41416050753,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1963",
+            "value": 1323.43761421901,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1962",
+            "value": 1223.05763207169,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1961",
+            "value": 1209.10321215785,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "NY.GNP.PCAP.KD",
+              "value": "GNI per capita (constant 2015 US$)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1960",
+            "value": 1176.90635735643,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          }
+        ]
+      ]
+    },
+    "productivity": {
+      "code": "SL.GDP.PCAP.EM.KD",
+      "url": "https://api.worldbank.org/v2/country/KOR/indicator/SL.GDP.PCAP.EM.KD?format=json&per_page=200",
+      "response": [
+        {
+          "page": 1,
+          "pages": 1,
+          "per_page": 200,
+          "total": 66,
+          "sourceid": "2",
+          "lastupdated": "2026-11-11"
+        },
+        [
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2025",
+            "value": 99045.9987724777,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2024",
+            "value": 98258.5741422485,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2023",
+            "value": 97026.6007247124,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2022",
+            "value": 96960.0305578976,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2021",
+            "value": 97284.8428897318,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2020",
+            "value": 93905.8652726407,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2019",
+            "value": 93750.5460589006,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2018",
+            "value": 92692.6222352801,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2017",
+            "value": 90163.5046416164,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2016",
+            "value": 88154.2542653821,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2015",
+            "value": 86160.4465540407,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2014",
+            "value": 84589.8305306042,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2013",
+            "value": 84089.4847842006,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2012",
+            "value": 82709.1064199138,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2011",
+            "value": 82206.9322488938,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2010",
+            "value": 81146.2680327721,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2009",
+            "value": 76906.3217081867,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2008",
+            "value": 76144.1719171651,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2007",
+            "value": 74452.2643040518,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2006",
+            "value": 71215.7179912572,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2005",
+            "value": 68541.3421461482,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2004",
+            "value": 65896.0255172525,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2003",
+            "value": 63891.9158959107,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2002",
+            "value": 61870.66863541,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2001",
+            "value": 58844.0810452867,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2000",
+            "value": 57329.615825664,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1999",
+            "value": 54909.9271148399,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1998",
+            "value": 50063.6118199093,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1997",
+            "value": 49477.7154305634,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1996",
+            "value": 47316.3042890432,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1995",
+            "value": 44736.8515990235,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1994",
+            "value": 41891.5025413435,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1993",
+            "value": 39566.2902342099,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1992",
+            "value": 37461.8547486957,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1991",
+            "value": 35977.9382182175,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1990",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1989",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1988",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1987",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1986",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1985",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1984",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1983",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1982",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1981",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1980",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1979",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1978",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1977",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1976",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1975",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1974",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1973",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1972",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1971",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1970",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1969",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1968",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1967",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1966",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1965",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1964",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1963",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1962",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1961",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          },
+          {
+            "indicator": {
+              "id": "SL.GDP.PCAP.EM.KD",
+              "value": "GDP per person employed (constant 2021 PPP $)"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1960",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 0
+          }
+        ]
+      ]
+    },
+    "gini": {
+      "code": "SI.POV.GINI",
+      "url": "https://api.worldbank.org/v2/country/KOR/indicator/SI.POV.GINI?format=json&per_page=200",
+      "response": [
+        {
+          "page": 1,
+          "pages": 1,
+          "per_page": 200,
+          "total": 66,
+          "sourceid": "2",
+          "lastupdated": "2026-11-11"
+        },
+        [
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2025",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2024",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2023",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2022",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2021",
+            "value": 32.9,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2020",
+            "value": 32.7,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2019",
+            "value": 33.2,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2018",
+            "value": 33.7,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2017",
+            "value": 34.9,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2016",
+            "value": 35.2,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2015",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2014",
+            "value": 31.2,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2013",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2012",
+            "value": 31.6,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2011",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2010",
+            "value": 32,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2009",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2008",
+            "value": 32.3,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2007",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2006",
+            "value": 31.7,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2005",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2004",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2003",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2002",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2001",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "2000",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1999",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1998",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1997",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1996",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1995",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1994",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1993",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1992",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1991",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1990",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1989",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1988",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1987",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1986",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1985",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1984",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1983",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1982",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1981",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1980",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1979",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1978",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1977",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1976",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1975",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1974",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1973",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1972",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1971",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1970",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1969",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1968",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1967",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1966",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1965",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1964",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1963",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1962",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1961",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          },
+          {
+            "indicator": {
+              "id": "SI.POV.GINI",
+              "value": "Gini index"
+            },
+            "country": {
+              "id": "KR",
+              "value": "Korea, Rep."
+            },
+            "countryiso3code": "KOR",
+            "date": "1960",
+            "value": null,
+            "unit": "",
+            "obs_status": "",
+            "decimal": 1
+          }
+        ]
+      ]
+    }
+  }
+}

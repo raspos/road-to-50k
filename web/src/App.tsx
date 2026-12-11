@@ -3,6 +3,7 @@ import RaceSection from "./components/RaceSection";
 import DnaSection from "./components/DnaSection";
 import FormulaSection from "./components/FormulaSection";
 import SimulatorSection from "./components/SimulatorSection";
+import { IllusionSection, EpilogueSection } from "./components/ClosingSections";
 
 export default function Chapters({ data }: { data: ArticleDataset }) {
   return <>
@@ -11,6 +12,8 @@ export default function Chapters({ data }: { data: ArticleDataset }) {
       <DnaSection data={data} />
       <FormulaSection data={data} />
       <SimulatorSection data={data} />
+      <IllusionSection data={data} />
+      <EpilogueSection data={data} />
     </div>
     <footer className="footer"><div className="container">
       <div className="footer-bar"><div><a className="wordmark" href="https://databrew.co.kr/">databrew</a><p>ROAD TO $50K</p></div><a href="#cover">표지로 돌아가기 ↑</a></div>

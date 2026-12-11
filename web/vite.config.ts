@@ -31,6 +31,7 @@ export default defineConfig({
     },
   ],
   build: {
+    manifest: true,
     chunkSizeWarningLimit: 1200,
   },
 });
