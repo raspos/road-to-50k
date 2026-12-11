@@ -41,13 +41,12 @@ jobs:
           git diff --cached --quiet || git commit -m "data: monthly official data update $(date -u +%Y-%m-%d) [skip update]"
           git push
 
-  deploy-pages:
+  build-pages:
     needs: [update-data]
     if: always() && (needs.update-data.result == 'success' || needs.update-data.result == 'skipped')
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: "${{ steps.deployment.outputs.page_url }}"
+    outputs:
+      archive: ${{ format('github-pages-{0}', github.run_attempt) }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -70,6 +69,18 @@ jobs:
         working-directory: web
       - uses: actions/upload-pages-artifact@v3
         with:
+          name: github-pages-${{ github.run_attempt }}
           path: web/dist
+
+  deploy-pages:
+    needs: build-pages
+    if: "!cancelled() && needs.build-pages.result == 'success'"
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: "${{ steps.deployment.outputs.page_url }}"
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: ${{ needs.build-pages.outputs.archive }}
