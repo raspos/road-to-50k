@@ -109,7 +109,7 @@ section[id], main[id] { scroll-margin-top: 74px; }
 
 /* Keep distant chapter layouts out of the cover's first paint. Once a reader
    reaches a section the browser remembers its actual height for the return trip. */
-.profile-intro, .profile-grid, .formula-layout, .income-layout {
+.profile-intro, .profile-grid, .formula-layout {
   content-visibility: auto;
   contain-intrinsic-block-size: auto 610px;
 }
@@ -118,7 +118,7 @@ section[id], main[id] { scroll-margin-top: 74px; }
   contain-intrinsic-block-size: auto 875px;
 }
 @media (max-width: 760px) {
-  .profile-grid, .income-layout { contain-intrinsic-block-size: auto 1200px; }
+  .profile-grid { contain-intrinsic-block-size: auto 1200px; }
   .race-comparison { contain-intrinsic-block-size: auto 1650px; }
 }
 @media print {
