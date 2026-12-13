@@ -25,6 +25,13 @@ export function loadArticle() {
 
 export default function Story({ initialArticle }: { initialArticle?: Article }) {
   const [article, setArticle] = useState<Article | undefined>(initialArticle);
+  useEffect(() => {
+    if (document.querySelector('script[data-databrew-loader]')) return;
+    const analytics = document.createElement("script");
+    analytics.dataset.databrewLoader = "true";
+    analytics.src = "/databrew-analytics.js?v=61f3b92d539c";
+    document.head.appendChild(analytics);
+  }, []);
   const [error, setError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   useEffect(() => {
