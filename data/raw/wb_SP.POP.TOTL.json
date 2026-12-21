@@ -5,8 +5,8 @@
   "indicator_name_ko": "총인구",
   "unit": "persons",
   "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=1970:2026&per_page=20000&format=json",
-  "last_updated": "2026-11-11",
-  "collected_at": "2026-12-15T22:19:11Z",
+  "last_updated": "2026-12-16",
+  "collected_at": "2026-12-21T02:40:44Z",
   "total_raw_rows": 14896,
   "non_null_rows": 14596,
   "records": [
@@ -302,37 +302,37 @@
       "countryiso3code": "AFE",
       "country": "Africa Eastern and Southern",
       "date": "1977",
-      "value": 210680842
+      "value": 210677468
     },
     {
       "countryiso3code": "AFE",
       "country": "Africa Eastern and Southern",
       "date": "1976",
-      "value": 204802976
+      "value": 204800079
     },
     {
       "countryiso3code": "AFE",
       "country": "Africa Eastern and Southern",
       "date": "1975",
-      "value": 198914573
+      "value": 198914618
     },
     {
       "countryiso3code": "AFE",
       "country": "Africa Eastern and Southern",
       "date": "1974",
-      "value": 193186642
+      "value": 193189250
     },
     {
       "countryiso3code": "AFE",
       "country": "Africa Eastern and Southern",
       "date": "1973",
-      "value": 187524135
+      "value": 187528650
     },
     {
       "countryiso3code": "AFE",
       "country": "Africa Eastern and Southern",
       "date": "1972",
-      "value": 182126556
+      "value": 182125471
     },
     {
       "countryiso3code": "AFE",
@@ -686,241 +686,241 @@
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2025",
-      "value": 503356133
+      "value": 503371622
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2024",
-      "value": 492612632
+      "value": 492862604
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2023",
-      "value": 482105978
+      "value": 482512951
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2022",
-      "value": 471352066
+      "value": 471626974
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2021",
-      "value": 460646603
+      "value": 460889855
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2020",
-      "value": 453723239
+      "value": 453762770
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2019",
-      "value": 444281315
+      "value": 444441860
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2018",
-      "value": 435998060
+      "value": 436177496
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2017",
-      "value": 428315886
+      "value": 428494672
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2016",
-      "value": 419808341
+      "value": 419948862
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2015",
-      "value": 410190679
+      "value": 410283912
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2014",
-      "value": 400231008
+      "value": 400295443
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2013",
-      "value": 390954281
+      "value": 391041555
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2012",
-      "value": 381030177
+      "value": 381140642
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2011",
-      "value": 372054934
+      "value": 372162890
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2010",
-      "value": 363568534
+      "value": 363666800
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2009",
-      "value": 356386673
+      "value": 356416396
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2008",
-      "value": 347684619
+      "value": 347706160
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2007",
-      "value": 338947976
+      "value": 338957631
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2006",
-      "value": 330526310
+      "value": 330596426
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2005",
-      "value": 322628451
+      "value": 322709166
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2004",
-      "value": 315060277
+      "value": 315085004
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2003",
-      "value": 307815105
+      "value": 307784282
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2002",
-      "value": 300691509
+      "value": 300656802
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2001",
-      "value": 293580252
+      "value": 293545691
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "2000",
-      "value": 286548096
+      "value": 286517076
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "1999",
-      "value": 279709634
+      "value": 279683904
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "1998",
-      "value": 273094199
+      "value": 273074649
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "1997",
-      "value": 266565183
+      "value": 266551157
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "1996",
-      "value": 260229121
+      "value": 260215678
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "1995",
-      "value": 253952538
+      "value": 253935764
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "1994",
-      "value": 247626514
+      "value": 247607385
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "1993",
-      "value": 240926205
+      "value": 240905627
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "1992",
-      "value": 234321565
+      "value": 234300479
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "1991",
-      "value": 228402316
+      "value": 228381835
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "1990",
-      "value": 223184294
+      "value": 223164898
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "1989",
-      "value": 215969068
+      "value": 215950993
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "1988",
-      "value": 210269696
+      "value": 210253641
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "1987",
-      "value": 204524595
+      "value": 204511440
     },
     {
       "countryiso3code": "ARB",
       "country": "Arab World",
       "date": "1986",
-      "value": 198509771
+      "value": 198500744
     },
     {
       "countryiso3code": "ARB",
@@ -1358,31 +1358,31 @@
       "countryiso3code": "CEB",
       "country": "Central Europe and the Baltics",
       "date": "2025",
-      "value": 99814596
+      "value": 99844016
     },
     {
       "countryiso3code": "CEB",
       "country": "Central Europe and the Baltics",
       "date": "2024",
-      "value": 100061963
+      "value": 100069002
     },
     {
       "countryiso3code": "CEB",
       "country": "Central Europe and the Baltics",
       "date": "2023",
-      "value": 100183707
+      "value": 100187244
     },
     {
       "countryiso3code": "CEB",
       "country": "Central Europe and the Baltics",
       "date": "2022",
-      "value": 100071871
+      "value": 100116442
     },
     {
       "countryiso3code": "CEB",
       "country": "Central Europe and the Baltics",
       "date": "2021",
-      "value": 100205732
+      "value": 100206053
     },
     {
       "countryiso3code": "CEB",
@@ -1418,7 +1418,7 @@
       "countryiso3code": "CEB",
       "country": "Central Europe and the Baltics",
       "date": "2015",
-      "value": 102973167
+      "value": 102972368
     },
     {
       "countryiso3code": "CEB",
@@ -1694,13 +1694,13 @@
       "countryiso3code": "EAR",
       "country": "Early-demographic dividend",
       "date": "2025",
-      "value": 3592750579
+      "value": 3592864882
     },
     {
       "countryiso3code": "EAR",
       "country": "Early-demographic dividend",
       "date": "2024",
-      "value": 3552306404
+      "value": 3552270707
     },
     {
       "countryiso3code": "EAR",
@@ -2030,37 +2030,37 @@
       "countryiso3code": "EAS",
       "country": "East Asia & Pacific",
       "date": "2025",
-      "value": 2390873921
+      "value": 2390874393
     },
     {
       "countryiso3code": "EAS",
       "country": "East Asia & Pacific",
       "date": "2024",
-      "value": 2388319468
+      "value": 2388329183
     },
     {
       "countryiso3code": "EAS",
       "country": "East Asia & Pacific",
       "date": "2023",
-      "value": 2384441485
+      "value": 2384451199
     },
     {
       "countryiso3code": "EAS",
       "country": "East Asia & Pacific",
       "date": "2022",
-      "value": 2379617118
+      "value": 2379626828
     },
     {
       "countryiso3code": "EAS",
       "country": "East Asia & Pacific",
       "date": "2021",
-      "value": 2375117716
+      "value": 2375127430
     },
     {
       "countryiso3code": "EAS",
       "country": "East Asia & Pacific",
       "date": "2020",
-      "value": 2369420882
+      "value": 2369425740
     },
     {
       "countryiso3code": "EAS",
@@ -2366,37 +2366,37 @@
       "countryiso3code": "EAP",
       "country": "East Asia & Pacific (excluding high income)",
       "date": "2025",
-      "value": 2143908411
+      "value": 2143912268
     },
     {
       "countryiso3code": "EAP",
       "country": "East Asia & Pacific (excluding high income)",
       "date": "2024",
-      "value": 2141122258
+      "value": 2141131973
     },
     {
       "countryiso3code": "EAP",
       "country": "East Asia & Pacific (excluding high income)",
       "date": "2023",
-      "value": 2137527754
+      "value": 2137537468
     },
     {
       "countryiso3code": "EAP",
       "country": "East Asia & Pacific (excluding high income)",
       "date": "2022",
-      "value": 2133560408
+      "value": 2133570118
     },
     {
       "countryiso3code": "EAP",
       "country": "East Asia & Pacific (excluding high income)",
       "date": "2021",
-      "value": 2128553744
+      "value": 2128563458
     },
     {
       "countryiso3code": "EAP",
       "country": "East Asia & Pacific (excluding high income)",
       "date": "2020",
-      "value": 2121866294
+      "value": 2121871152
     },
     {
       "countryiso3code": "EAP",
@@ -2702,37 +2702,37 @@
       "countryiso3code": "TEA",
       "country": "East Asia & Pacific (IDA & IBRD countries)",
       "date": "2025",
-      "value": 2117367063
+      "value": 2117370920
     },
     {
       "countryiso3code": "TEA",
       "country": "East Asia & Pacific (IDA & IBRD countries)",
       "date": "2024",
-      "value": 2114653077
+      "value": 2114662792
     },
     {
       "countryiso3code": "TEA",
       "country": "East Asia & Pacific (IDA & IBRD countries)",
       "date": "2023",
-      "value": 2111139152
+      "value": 2111148866
     },
     {
       "countryiso3code": "TEA",
       "country": "East Asia & Pacific (IDA & IBRD countries)",
       "date": "2022",
-      "value": 2107261123
+      "value": 2107270833
     },
     {
       "countryiso3code": "TEA",
       "country": "East Asia & Pacific (IDA & IBRD countries)",
       "date": "2021",
-      "value": 2102350702
+      "value": 2102360416
     },
     {
       "countryiso3code": "TEA",
       "country": "East Asia & Pacific (IDA & IBRD countries)",
       "date": "2020",
-      "value": 2095759417
+      "value": 2095764275
     },
     {
       "countryiso3code": "TEA",
@@ -3038,91 +3038,91 @@
       "countryiso3code": "EMU",
       "country": "Euro area",
       "date": "2025",
-      "value": 358664361
+      "value": 359528455
     },
     {
       "countryiso3code": "EMU",
       "country": "Euro area",
       "date": "2024",
-      "value": 357603357
+      "value": 358422830
     },
     {
       "countryiso3code": "EMU",
       "country": "Euro area",
       "date": "2023",
-      "value": 356209318
+      "value": 356863199
     },
     {
       "countryiso3code": "EMU",
       "country": "Euro area",
       "date": "2022",
-      "value": 354666175
+      "value": 355074140
     },
     {
       "countryiso3code": "EMU",
       "country": "Euro area",
       "date": "2021",
-      "value": 353715415
+      "value": 353766972
     },
     {
       "countryiso3code": "EMU",
       "country": "Euro area",
       "date": "2020",
-      "value": 353536838
+      "value": 353498634
     },
     {
       "countryiso3code": "EMU",
       "country": "Euro area",
       "date": "2019",
-      "value": 353113327
+      "value": 353083830
     },
     {
       "countryiso3code": "EMU",
       "country": "Euro area",
       "date": "2018",
-      "value": 352303991
+      "value": 352273195
     },
     {
       "countryiso3code": "EMU",
       "country": "Euro area",
       "date": "2017",
-      "value": 351613647
+      "value": 351586224
     },
     {
       "countryiso3code": "EMU",
       "country": "Euro area",
       "date": "2016",
-      "value": 351027116
+      "value": 351003680
     },
     {
       "countryiso3code": "EMU",
       "country": "Euro area",
       "date": "2015",
-      "value": 350164707
+      "value": 350143515
     },
     {
       "countryiso3code": "EMU",
       "country": "Euro area",
       "date": "2014",
-      "value": 349302135
+      "value": 349284435
     },
     {
       "countryiso3code": "EMU",
       "country": "Euro area",
       "date": "2013",
-      "value": 348799535
+      "value": 348799746
     },
     {
       "countryiso3code": "EMU",
       "country": "Euro area",
       "date": "2012",
-      "value": 348406547
+      "value": 348423123
     },
     {
       "countryiso3code": "EMU",
       "country": "Euro area",
       "date": "2011",
-      "value": 347715695
+      "value": 347723971
     },
     {
       "countryiso3code": "EMU",
@@ -3152,7 +3152,7 @@
       "countryiso3code": "EMU",
       "country": "Euro area",
       "date": "2006",
-      "value": 343100724
+      "value": 343101270
     },
     {
       "countryiso3code": "EMU",
@@ -3374,91 +3374,91 @@
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "2025",
-      "value": 932525035
+      "value": 933441290
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "2024",
-      "value": 928566925
+      "value": 929491105
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "2023",
-      "value": 924805070
+      "value": 925584145
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "2022",
-      "value": 924267385
+      "value": 924804431
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "2021",
-      "value": 924375980
+      "value": 924492206
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "2020",
-      "value": 923660463
+      "value": 923677463
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "2019",
-      "value": 921929161
+      "value": 921946719
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "2018",
-      "value": 918415818
+      "value": 918418443
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "2017",
-      "value": 915063823
+      "value": 915061040
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "2016",
-      "value": 911578015
+      "value": 911570863
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "2015",
-      "value": 907526485
+      "value": 907509731
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "2014",
-      "value": 903560070
+      "value": 903542567
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "2013",
-      "value": 899906171
+      "value": 899906925
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "2012",
-      "value": 896514509
+      "value": 896531085
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "2011",
-      "value": 893009594
+      "value": 893017870
     },
     {
       "countryiso3code": "ECS",
@@ -3488,7 +3488,7 @@
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "2006",
-      "value": 878166933
+      "value": 878167479
     },
     {
       "countryiso3code": "ECS",
@@ -3584,37 +3584,37 @@
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "1990",
-      "value": 845290252
+      "value": 845290251
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "1989",
-      "value": 840881507
+      "value": 840881506
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "1988",
-      "value": 835601588
+      "value": 835601587
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "1987",
-      "value": 830294806
+      "value": 830294805
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "1986",
-      "value": 825034696
+      "value": 825034695
     },
     {
       "countryiso3code": "ECS",
       "country": "Europe & Central Asia",
       "date": "1985",
-      "value": 819874111
+      "value": 819874109
     },
     {
       "countryiso3code": "ECS",
@@ -3710,67 +3710,67 @@
       "countryiso3code": "ECA",
       "country": "Europe & Central Asia (excluding high income)",
       "date": "2025",
-      "value": 253280471
+      "value": 253297741
     },
     {
       "countryiso3code": "ECA",
       "country": "Europe & Central Asia (excluding high income)",
       "date": "2024",
-      "value": 250394482
+      "value": 250494590
     },
     {
       "countryiso3code": "ECA",
       "country": "Europe & Central Asia (excluding high income)",
       "date": "2023",
-      "value": 248718948
+      "value": 248843813
     },
     {
       "countryiso3code": "ECA",
       "country": "Europe & Central Asia (excluding high income)",
       "date": "2022",
-      "value": 250514347
+      "value": 250603407
     },
     {
       "countryiso3code": "ECA",
       "country": "Europe & Central Asia (excluding high income)",
       "date": "2021",
-      "value": 251867727
+      "value": 251932077
     },
     {
       "countryiso3code": "ECA",
       "country": "Europe & Central Asia (excluding high income)",
       "date": "2020",
-      "value": 250351240
+      "value": 250406445
     },
     {
       "countryiso3code": "ECA",
       "country": "Europe & Central Asia (excluding high income)",
       "date": "2019",
-      "value": 248576676
+      "value": 248623732
     },
     {
       "countryiso3code": "ECA",
       "country": "Europe & Central Asia (excluding high income)",
       "date": "2018",
-      "value": 246400484
+      "value": 246433905
     },
     {
       "countryiso3code": "ECA",
       "country": "Europe & Central Asia (excluding high income)",
       "date": "2017",
-      "value": 244308649
+      "value": 244333289
     },
     {
       "countryiso3code": "ECA",
       "country": "Europe & Central Asia (excluding high income)",
       "date": "2016",
-      "value": 242224182
+      "value": 242238834
     },
     {
       "countryiso3code": "ECA",
       "country": "Europe & Central Asia (excluding high income)",
       "date": "2015",
-      "value": 240083379
+      "value": 240086530
     },
     {
       "countryiso3code": "ECA",
@@ -4046,67 +4046,67 @@
       "countryiso3code": "TEC",
       "country": "Europe & Central Asia (IDA & IBRD countries)",
       "date": "2025",
-      "value": 462559433
+      "value": 462573713
     },
     {
       "countryiso3code": "TEC",
       "country": "Europe & Central Asia (IDA & IBRD countries)",
       "date": "2024",
-      "value": 459982788
+      "value": 460086489
     },
     {
       "countryiso3code": "TEC",
       "country": "Europe & Central Asia (IDA & IBRD countries)",
       "date": "2023",
-      "value": 458599775
+      "value": 458724980
     },
     {
       "countryiso3code": "TEC",
       "country": "Europe & Central Asia (IDA & IBRD countries)",
       "date": "2022",
-      "value": 460942269
+      "value": 461031990
     },
     {
       "countryiso3code": "TEC",
       "country": "Europe & Central Asia (IDA & IBRD countries)",
       "date": "2021",
-      "value": 463104389
+      "value": 463169060
     },
     {
       "countryiso3code": "TEC",
       "country": "Europe & Central Asia (IDA & IBRD countries)",
       "date": "2020",
-      "value": 462842288
+      "value": 462897493
     },
     {
       "countryiso3code": "TEC",
       "country": "Europe & Central Asia (IDA & IBRD countries)",
       "date": "2019",
-      "value": 461933206
+      "value": 461980262
     },
     {
       "countryiso3code": "TEC",
       "country": "Europe & Central Asia (IDA & IBRD countries)",
       "date": "2018",
-      "value": 459946883
+      "value": 459980304
     },
     {
       "countryiso3code": "TEC",
       "country": "Europe & Central Asia (IDA & IBRD countries)",
       "date": "2017",
-      "value": 458010325
+      "value": 458034965
     },
     {
       "countryiso3code": "TEC",
       "country": "Europe & Central Asia (IDA & IBRD countries)",
       "date": "2016",
-      "value": 455913002
+      "value": 455927654
     },
     {
       "countryiso3code": "TEC",
       "country": "Europe & Central Asia (IDA & IBRD countries)",
       "date": "2015",
-      "value": 453662073
+      "value": 453665224
     },
     {
       "countryiso3code": "TEC",
@@ -4382,91 +4382,91 @@
       "countryiso3code": "EUU",
       "country": "European Union",
       "date": "2025",
-      "value": 451127411
+      "value": 452018246
     },
     {
       "countryiso3code": "EUU",
       "country": "European Union",
       "date": "2024",
-      "value": 450228188
+      "value": 451051221
     },
     {
       "countryiso3code": "EUU",
       "country": "European Union",
       "date": "2023",
-      "value": 448897545
+      "value": 449551766
     },
     {
       "countryiso3code": "EUU",
       "country": "European Union",
       "date": "2022",
-      "value": 447203596
+      "value": 447651585
     },
     {
       "countryiso3code": "EUU",
       "country": "European Union",
       "date": "2021",
-      "value": 446228281
+      "value": 446280159
     },
     {
       "countryiso3code": "EUU",
       "country": "European Union",
       "date": "2020",
-      "value": 446870959
+      "value": 446832755
     },
     {
       "countryiso3code": "EUU",
       "country": "European Union",
       "date": "2019",
-      "value": 446910453
+      "value": 446880956
     },
     {
       "countryiso3code": "EUU",
       "country": "European Union",
       "date": "2018",
-      "value": 446058453
+      "value": 446027657
     },
     {
       "countryiso3code": "EUU",
       "country": "European Union",
       "date": "2017",
-      "value": 445321060
+      "value": 445293637
     },
     {
       "countryiso3code": "EUU",
       "country": "European Union",
       "date": "2016",
-      "value": 444676652
+      "value": 444653216
     },
     {
       "countryiso3code": "EUU",
       "country": "European Union",
       "date": "2015",
-      "value": 443793218
+      "value": 443772026
     },
     {
       "countryiso3code": "EUU",
       "country": "European Union",
       "date": "2014",
-      "value": 442920819
+      "value": 442903119
     },
     {
       "countryiso3code": "EUU",
       "country": "European Union",
       "date": "2013",
-      "value": 442425741
+      "value": 442425952
     },
     {
       "countryiso3code": "EUU",
       "country": "European Union",
       "date": "2012",
-      "value": 442069839
+      "value": 442086415
     },
     {
       "countryiso3code": "EUU",
       "country": "European Union",
       "date": "2011",
-      "value": 441414078
+      "value": 441422354
     },
     {
       "countryiso3code": "EUU",
@@ -4496,7 +4496,7 @@
       "countryiso3code": "EUU",
       "country": "European Union",
       "date": "2006",
-      "value": 437263803
+      "value": 437264349
     },
     {
       "countryiso3code": "EUU",
@@ -4718,13 +4718,13 @@
       "countryiso3code": "FCV",
       "country": "Fragility, Conflict, and Violence (FCV) situations",
       "date": "2025",
-      "value": 1103451863
+      "value": 1103563272
     },
     {
       "countryiso3code": "FCV",
       "country": "Fragility, Conflict, and Violence (FCV) situations",
       "date": "2024",
-      "value": 1078261697
+      "value": 1078226000
     },
     {
       "countryiso3code": "FCV",
@@ -5390,67 +5390,67 @@
       "countryiso3code": "IBD",
       "country": "IBRD only",
       "date": "2025",
-      "value": 5006926951
+      "value": 5006938008
     },
     {
       "countryiso3code": "IBD",
       "country": "IBRD only",
       "date": "2024",
-      "value": 4979670326
+      "value": 4979783742
     },
     {
       "countryiso3code": "IBD",
       "country": "IBRD only",
       "date": "2023",
-      "value": 4952209753
+      "value": 4952344672
     },
     {
       "countryiso3code": "IBD",
       "country": "IBRD only",
       "date": "2022",
-      "value": 4928196300
+      "value": 4928295731
     },
     {
       "countryiso3code": "IBD",
       "country": "IBRD only",
       "date": "2021",
-      "value": 4905212516
+      "value": 4905286901
     },
     {
       "countryiso3code": "IBD",
       "country": "IBRD only",
       "date": "2020",
-      "value": 4878296727
+      "value": 4878356790
     },
     {
       "countryiso3code": "IBD",
       "country": "IBRD only",
       "date": "2019",
-      "value": 4845075024
+      "value": 4845122080
     },
     {
       "countryiso3code": "IBD",
       "country": "IBRD only",
       "date": "2018",
-      "value": 4806981820
+      "value": 4807015241
     },
     {
       "countryiso3code": "IBD",
       "country": "IBRD only",
       "date": "2017",
-      "value": 4765773411
+      "value": 4765798051
     },
     {
       "countryiso3code": "IBD",
       "country": "IBRD only",
       "date": "2016",
-      "value": 4721566970
+      "value": 4721581622
     },
     {
       "countryiso3code": "IBD",
       "country": "IBRD only",
       "date": "2015",
-      "value": 4676773551
+      "value": 4676776702
     },
     {
       "countryiso3code": "IBD",
@@ -5678,37 +5678,37 @@
       "countryiso3code": "IBD",
       "country": "IBRD only",
       "date": "1977",
-      "value": 2714845767
+      "value": 2714842393
     },
     {
       "countryiso3code": "IBD",
       "country": "IBRD only",
       "date": "1976",
-      "value": 2664387118
+      "value": 2664384221
     },
     {
       "countryiso3code": "IBD",
       "country": "IBRD only",
       "date": "1975",
-      "value": 2613194091
+      "value": 2613194136
     },
     {
       "countryiso3code": "IBD",
       "country": "IBRD only",
       "date": "1974",
-      "value": 2561343989
+      "value": 2561346597
     },
     {
       "countryiso3code": "IBD",
       "country": "IBRD only",
       "date": "1973",
-      "value": 2508370507
+      "value": 2508375022
     },
     {
       "countryiso3code": "IBD",
       "country": "IBRD only",
       "date": "1972",
-      "value": 2454764228
+      "value": 2454763143
     },
     {
       "countryiso3code": "IBD",
@@ -5726,67 +5726,67 @@
       "countryiso3code": "IBT",
       "country": "IDA & IBRD total",
       "date": "2025",
-      "value": 6993790788
+      "value": 6993920334
     },
     {
       "countryiso3code": "IBT",
       "country": "IDA & IBRD total",
       "date": "2024",
-      "value": 6925362193
+      "value": 6925439912
     },
     {
       "countryiso3code": "IBT",
       "country": "IDA & IBRD total",
       "date": "2023",
-      "value": 6857438587
+      "value": 6857573506
     },
     {
       "countryiso3code": "IBT",
       "country": "IDA & IBRD total",
       "date": "2022",
-      "value": 6793703268
+      "value": 6793802699
     },
     {
       "countryiso3code": "IBT",
       "country": "IDA & IBRD total",
       "date": "2021",
-      "value": 6731708832
+      "value": 6731783217
     },
     {
       "countryiso3code": "IBT",
       "country": "IDA & IBRD total",
       "date": "2020",
-      "value": 6665588686
+      "value": 6665648749
     },
     {
       "countryiso3code": "IBT",
       "country": "IDA & IBRD total",
       "date": "2019",
-      "value": 6593373309
+      "value": 6593420365
     },
     {
       "countryiso3code": "IBT",
       "country": "IDA & IBRD total",
       "date": "2018",
-      "value": 6517257782
+      "value": 6517291203
     },
     {
       "countryiso3code": "IBT",
       "country": "IDA & IBRD total",
       "date": "2017",
-      "value": 6439279067
+      "value": 6439303707
     },
     {
       "countryiso3code": "IBT",
       "country": "IDA & IBRD total",
       "date": "2016",
-      "value": 6359496256
+      "value": 6359510908
     },
     {
       "countryiso3code": "IBT",
       "country": "IDA & IBRD total",
       "date": "2015",
-      "value": 6280370137
+      "value": 6280373288
     },
     {
       "countryiso3code": "IBT",
@@ -6014,37 +6014,37 @@
       "countryiso3code": "IBT",
       "country": "IDA & IBRD total",
       "date": "1977",
-      "value": 3330100473
+      "value": 3330097099
     },
     {
       "countryiso3code": "IBT",
       "country": "IDA & IBRD total",
       "date": "1976",
-      "value": 3263961394
+      "value": 3263958497
     },
     {
       "countryiso3code": "IBT",
       "country": "IDA & IBRD total",
       "date": "1975",
-      "value": 3197383499
+      "value": 3197383544
     },
     {
       "countryiso3code": "IBT",
       "country": "IDA & IBRD total",
       "date": "1974",
-      "value": 3130311063
+      "value": 3130313671
     },
     {
       "countryiso3code": "IBT",
       "country": "IDA & IBRD total",
       "date": "1973",
-      "value": 3062162367
+      "value": 3062166882
     },
     {
       "countryiso3code": "IBT",
       "country": "IDA & IBRD total",
       "date": "1972",
-      "value": 2993927780
+      "value": 2993926695
     },
     {
       "countryiso3code": "IBT",
@@ -6398,13 +6398,13 @@
       "countryiso3code": "IDX",
       "country": "IDA only",
       "date": "2025",
-      "value": 1297080455
+      "value": 1297198944
     },
     {
       "countryiso3code": "IDX",
       "country": "IDA only",
       "date": "2024",
-      "value": 1268734216
+      "value": 1268698519
     },
     {
       "countryiso3code": "IDX",
@@ -6734,13 +6734,13 @@
       "countryiso3code": "IDA",
       "country": "IDA total",
       "date": "2025",
-      "value": 1986863837
+      "value": 1986982326
     },
     {
       "countryiso3code": "IDA",
       "country": "IDA total",
       "date": "2024",
-      "value": 1945691867
+      "value": 1945656170
     },
     {
       "countryiso3code": "IDA",
@@ -7070,241 +7070,241 @@
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2025",
-      "value": 2330425681
+      "value": 2330341302
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2024",
-      "value": 2328876323
+      "value": 2329279032
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2023",
-      "value": 2326294294
+      "value": 2326839383
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2022",
-      "value": 2323799602
+      "value": 2324178488
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2021",
-      "value": 2320127658
+      "value": 2320445295
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2020",
-      "value": 2316152452
+      "value": 2316252046
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2019",
-      "value": 2308878047
+      "value": 2309085648
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2018",
-      "value": 2298394042
+      "value": 2298606899
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2017",
-      "value": 2285870134
+      "value": 2286073560
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2016",
-      "value": 2270841806
+      "value": 2270996979
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2015",
-      "value": 2256126712
+      "value": 2256222297
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2014",
-      "value": 2241122152
+      "value": 2241186587
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2013",
-      "value": 2225005187
+      "value": 2225092461
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2012",
-      "value": 2209319631
+      "value": 2209430096
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2011",
-      "value": 2193171336
+      "value": 2193279292
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2010",
-      "value": 2179525352
+      "value": 2179623618
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2009",
-      "value": 2167303374
+      "value": 2167333097
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2008",
-      "value": 2153941306
+      "value": 2153962847
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2007",
-      "value": 2139958608
+      "value": 2139968263
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2006",
-      "value": 2126122277
+      "value": 2126192939
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2005",
-      "value": 2112603351
+      "value": 2112684066
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2004",
-      "value": 2099412663
+      "value": 2099437390
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2003",
-      "value": 2086139068
+      "value": 2086108245
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2002",
-      "value": 2072599555
+      "value": 2072564848
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2001",
-      "value": 2058600486
+      "value": 2058565925
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "2000",
-      "value": 2043581322
+      "value": 2043550302
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1999",
-      "value": 2027628907
+      "value": 2027603177
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1998",
-      "value": 2010169496
+      "value": 2010149946
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1997",
-      "value": 1991505992
+      "value": 1991491966
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1996",
-      "value": 1972254664
+      "value": 1972241221
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1995",
-      "value": 1952702058
+      "value": 1952685284
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1994",
-      "value": 1932650915
+      "value": 1932631786
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1993",
-      "value": 1912010271
+      "value": 1911989693
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1992",
-      "value": 1890820460
+      "value": 1890799374
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1991",
-      "value": 1868272190
+      "value": 1868251709
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1990",
-      "value": 1844718134
+      "value": 1844698738
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1989",
-      "value": 1819952808
+      "value": 1819934733
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1988",
-      "value": 1793220326
+      "value": 1793204271
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1987",
-      "value": 1765799733
+      "value": 1765786578
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1986",
-      "value": 1738504785
+      "value": 1738495758
     },
     {
       "countryiso3code": "LTE",
@@ -7358,37 +7358,37 @@
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1977",
-      "value": 1524947137
+      "value": 1524943763
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1976",
-      "value": 1502269051
+      "value": 1502266154
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1975",
-      "value": 1478265786
+      "value": 1478265831
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1974",
-      "value": 1452919554
+      "value": 1452922162
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1973",
-      "value": 1425381475
+      "value": 1425385990
     },
     {
       "countryiso3code": "LTE",
       "country": "Late-demographic dividend",
       "date": "1972",
-      "value": 1396407513
+      "value": 1396406428
     },
     {
       "countryiso3code": "LTE",
@@ -7406,13 +7406,13 @@
       "countryiso3code": "LCN",
       "country": "Latin America & Caribbean",
       "date": "2025",
-      "value": 666592570
+      "value": 666594127
     },
     {
       "countryiso3code": "LCN",
       "country": "Latin America & Caribbean",
       "date": "2024",
-      "value": 662185614
+      "value": 662185635
     },
     {
       "countryiso3code": "LCN",
@@ -8750,67 +8750,67 @@
       "countryiso3code": "LMY",
       "country": "Low & middle income",
       "date": "2025",
-      "value": 6791684991
+      "value": 6791817527
     },
     {
       "countryiso3code": "LMY",
       "country": "Low & middle income",
       "date": "2024",
-      "value": 6722971301
+      "value": 6723045427
     },
     {
       "countryiso3code": "LMY",
       "country": "Low & middle income",
       "date": "2023",
-      "value": 6654784822
+      "value": 6654919401
     },
     {
       "countryiso3code": "LMY",
       "country": "Low & middle income",
       "date": "2022",
-      "value": 6590522389
+      "value": 6590621159
     },
     {
       "countryiso3code": "LMY",
       "country": "Low & middle income",
       "date": "2021",
-      "value": 6527758150
+      "value": 6527832214
     },
     {
       "countryiso3code": "LMY",
       "country": "Low & middle income",
       "date": "2020",
-      "value": 6460393883
+      "value": 6460453946
     },
     {
       "countryiso3code": "LMY",
       "country": "Low & middle income",
       "date": "2019",
-      "value": 6387395177
+      "value": 6387442233
     },
     {
       "countryiso3code": "LMY",
       "country": "Low & middle income",
       "date": "2018",
-      "value": 6311329885
+      "value": 6311363306
     },
     {
       "countryiso3code": "LMY",
       "country": "Low & middle income",
       "date": "2017",
-      "value": 6233470764
+      "value": 6233495404
     },
     {
       "countryiso3code": "LMY",
       "country": "Low & middle income",
       "date": "2016",
-      "value": 6153938165
+      "value": 6153952817
     },
     {
       "countryiso3code": "LMY",
       "country": "Low & middle income",
       "date": "2015",
-      "value": 6075072158
+      "value": 6075075309
     },
     {
       "countryiso3code": "LMY",
@@ -9038,37 +9038,37 @@
       "countryiso3code": "LMY",
       "country": "Low & middle income",
       "date": "1977",
-      "value": 3131112735
+      "value": 3131109361
     },
     {
       "countryiso3code": "LMY",
       "country": "Low & middle income",
       "date": "1976",
-      "value": 3066514851
+      "value": 3066511954
     },
     {
       "countryiso3code": "LMY",
       "country": "Low & middle income",
       "date": "1975",
-      "value": 3001487271
+      "value": 3001487316
     },
     {
       "countryiso3code": "LMY",
       "country": "Low & middle income",
       "date": "1974",
-      "value": 2935746366
+      "value": 2935748974
     },
     {
       "countryiso3code": "LMY",
       "country": "Low & middle income",
       "date": "1973",
-      "value": 2868812682
+      "value": 2868817197
     },
     {
       "countryiso3code": "LMY",
       "country": "Low & middle income",
       "date": "1972",
-      "value": 2801673197
+      "value": 2801672112
     },
     {
       "countryiso3code": "LMY",
@@ -9086,241 +9086,241 @@
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2025",
-      "value": 828025185
+      "value": 828042222
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2024",
-      "value": 813173936
+      "value": 813423908
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2023",
-      "value": 797801454
+      "value": 798208427
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2022",
-      "value": 782349366
+      "value": 782624274
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2021",
-      "value": 767578451
+      "value": 767821703
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2020",
-      "value": 756405281
+      "value": 756444812
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2019",
-      "value": 742714463
+      "value": 742875008
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2018",
-      "value": 730362334
+      "value": 730541770
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2017",
-      "value": 718887744
+      "value": 719066530
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2016",
-      "value": 707023525
+      "value": 707164046
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2015",
-      "value": 694232973
+      "value": 694326206
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2014",
-      "value": 680716578
+      "value": 680781013
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2013",
-      "value": 667464006
+      "value": 667551280
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2012",
-      "value": 653273442
+      "value": 653383907
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2011",
-      "value": 639053870
+      "value": 639161826
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2010",
-      "value": 624828664
+      "value": 624926930
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2009",
-      "value": 612128501
+      "value": 612158224
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2008",
-      "value": 597799097
+      "value": 597820638
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2007",
-      "value": 583743828
+      "value": 583753483
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2006",
-      "value": 569898499
+      "value": 569968615
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2005",
-      "value": 556210211
+      "value": 556290926
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2004",
-      "value": 543086512
+      "value": 543111239
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2003",
-      "value": 530338988
+      "value": 530308165
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2002",
-      "value": 518193093
+      "value": 518158386
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2001",
-      "value": 506478256
+      "value": 506443695
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "2000",
-      "value": 494850317
+      "value": 494819297
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "1999",
-      "value": 483430509
+      "value": 483404779
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "1998",
-      "value": 472047033
+      "value": 472027483
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "1997",
-      "value": 460864078
+      "value": 460850052
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "1996",
-      "value": 449859387
+      "value": 449845944
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "1995",
-      "value": 438968860
+      "value": 438952086
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "1994",
-      "value": 428117445
+      "value": 428098316
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "1993",
-      "value": 417150344
+      "value": 417129766
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "1992",
-      "value": 405847278
+      "value": 405826192
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "1991",
-      "value": 394251647
+      "value": 394231166
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "1990",
-      "value": 383279026
+      "value": 383259630
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "1989",
-      "value": 370724431
+      "value": 370706356
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "1988",
-      "value": 359728415
+      "value": 359712360
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "1987",
-      "value": 348933449
+      "value": 348920294
     },
     {
       "countryiso3code": "MEA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan",
       "date": "1986",
-      "value": 338209596
+      "value": 338200569
     },
     {
       "countryiso3code": "MEA",
@@ -9422,13 +9422,13 @@
       "countryiso3code": "MNA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",
       "date": "2025",
-      "value": 753903407
+      "value": 754014816
     },
     {
       "countryiso3code": "MNA",
       "country": "Middle East, North Africa, Afghanistan & Pakistan (excluding high income)",
       "date": "2024",
-      "value": 741690916
+      "value": 741655219
     },
     {
       "countryiso3code": "MNA",
@@ -9758,13 +9758,13 @@
       "countryiso3code": "TMN",
       "country": "Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",
       "date": "2025",
-      "value": 748489811
+      "value": 748601220
     },
     {
       "countryiso3code": "TMN",
       "country": "Middle East, North Africa, Afghanistan & Pakistan (IDA & IBRD)",
       "date": "2024",
-      "value": 736401764
+      "value": 736366067
     },
     {
       "countryiso3code": "TMN",
@@ -10094,67 +10094,67 @@
       "countryiso3code": "MIC",
       "country": "Middle income",
       "date": "2025",
-      "value": 6024194822
+      "value": 6024215949
     },
     {
       "countryiso3code": "MIC",
       "country": "Middle income",
       "date": "2024",
-      "value": 5975818672
+      "value": 5975928495
     },
     {
       "countryiso3code": "MIC",
       "country": "Middle income",
       "date": "2023",
-      "value": 5927622764
+      "value": 5927757343
     },
     {
       "countryiso3code": "MIC",
       "country": "Middle income",
       "date": "2022",
-      "value": 5882746344
+      "value": 5882845114
     },
     {
       "countryiso3code": "MIC",
       "country": "Middle income",
       "date": "2021",
-      "value": 5838421323
+      "value": 5838495387
     },
     {
       "countryiso3code": "MIC",
       "country": "Middle income",
       "date": "2020",
-      "value": 5789502859
+      "value": 5789562922
     },
     {
       "countryiso3code": "MIC",
       "country": "Middle income",
       "date": "2019",
-      "value": 5735139879
+      "value": 5735186935
     },
     {
       "countryiso3code": "MIC",
       "country": "Middle income",
       "date": "2018",
-      "value": 5677402468
+      "value": 5677435889
     },
     {
       "countryiso3code": "MIC",
       "country": "Middle income",
       "date": "2017",
-      "value": 5616970904
+      "value": 5616995544
     },
     {
       "countryiso3code": "MIC",
       "country": "Middle income",
       "date": "2016",
-      "value": 5553928978
+      "value": 5553943630
     },
     {
       "countryiso3code": "MIC",
       "country": "Middle income",
       "date": "2015",
-      "value": 5490559951
+      "value": 5490563102
     },
     {
       "countryiso3code": "MIC",
@@ -10382,37 +10382,37 @@
       "countryiso3code": "MIC",
       "country": "Middle income",
       "date": "1977",
-      "value": 2923690217
+      "value": 2923686843
     },
     {
       "countryiso3code": "MIC",
       "country": "Middle income",
       "date": "1976",
-      "value": 2864224948
+      "value": 2864222051
     },
     {
       "countryiso3code": "MIC",
       "country": "Middle income",
       "date": "1975",
-      "value": 2804374454
+      "value": 2804374499
     },
     {
       "countryiso3code": "MIC",
       "country": "Middle income",
       "date": "1974",
-      "value": 2743695461
+      "value": 2743698069
     },
     {
       "countryiso3code": "MIC",
       "country": "Middle income",
       "date": "1973",
-      "value": 2681790131
+      "value": 2681794646
     },
     {
       "countryiso3code": "MIC",
       "country": "Middle income",
       "date": "1972",
-      "value": 2619476607
+      "value": 2619475522
     },
     {
       "countryiso3code": "MIC",
@@ -10766,91 +10766,91 @@
       "countryiso3code": "OED",
       "country": "OECD members",
       "date": "2025",
-      "value": 1402243571
+      "value": 1403121435
     },
     {
       "countryiso3code": "OED",
       "country": "OECD members",
       "date": "2024",
-      "value": 1396826761
+      "value": 1397647256
     },
     {
       "countryiso3code": "OED",
       "country": "OECD members",
       "date": "2023",
-      "value": 1387846131
+      "value": 1388500005
     },
     {
       "countryiso3code": "OED",
       "country": "OECD members",
       "date": "2022",
-      "value": 1378591781
+      "value": 1379039109
     },
     {
       "countryiso3code": "OED",
       "country": "OECD members",
       "date": "2021",
-      "value": 1371780402
+      "value": 1371831959
     },
     {
       "countryiso3code": "OED",
       "country": "OECD members",
       "date": "2020",
-      "value": 1369306579
+      "value": 1369268375
     },
     {
       "countryiso3code": "OED",
       "country": "OECD members",
       "date": "2019",
-      "value": 1364143219
+      "value": 1364113722
     },
     {
       "countryiso3code": "OED",
       "country": "OECD members",
       "date": "2018",
-      "value": 1356197538
+      "value": 1356166742
     },
     {
       "countryiso3code": "OED",
       "country": "OECD members",
       "date": "2017",
-      "value": 1348125258
+      "value": 1348097835
     },
     {
       "countryiso3code": "OED",
       "country": "OECD members",
       "date": "2016",
-      "value": 1340141055
+      "value": 1340119251
     },
     {
       "countryiso3code": "OED",
       "country": "OECD members",
       "date": "2015",
-      "value": 1331674197
+      "value": 1331654292
     },
     {
       "countryiso3code": "OED",
       "country": "OECD members",
       "date": "2014",
-      "value": 1323458714
+      "value": 1323441211
     },
     {
       "countryiso3code": "OED",
       "country": "OECD members",
       "date": "2013",
-      "value": 1315426979
+      "value": 1315427733
     },
     {
       "countryiso3code": "OED",
       "country": "OECD members",
       "date": "2012",
-      "value": 1307733583
+      "value": 1307750159
     },
     {
       "countryiso3code": "OED",
       "country": "OECD members",
       "date": "2011",
-      "value": 1299644689
+      "value": 1299652965
     },
     {
       "countryiso3code": "OED",
@@ -10880,7 +10880,7 @@
       "countryiso3code": "OED",
       "country": "OECD members",
       "date": "2006",
-      "value": 1255746646
+      "value": 1255747192
     },
     {
       "countryiso3code": "OED",
@@ -11102,7 +11102,7 @@
       "countryiso3code": "OSS",
       "country": "Other small states",
       "date": "2025",
-      "value": 13034928
+      "value": 13034837
     },
     {
       "countryiso3code": "OSS",
@@ -11162,7 +11162,7 @@
       "countryiso3code": "OSS",
       "country": "Other small states",
       "date": "2015",
-      "value": 11722398
+      "value": 11721599
     },
     {
       "countryiso3code": "OSS",
@@ -11390,37 +11390,37 @@
       "countryiso3code": "OSS",
       "country": "Other small states",
       "date": "1977",
-      "value": 7044675
+      "value": 7041301
     },
     {
       "countryiso3code": "OSS",
       "country": "Other small states",
       "date": "1976",
-      "value": 6913443
+      "value": 6910546
     },
     {
       "countryiso3code": "OSS",
       "country": "Other small states",
       "date": "1975",
-      "value": 6790788
+      "value": 6790833
     },
     {
       "countryiso3code": "OSS",
       "country": "Other small states",
       "date": "1974",
-      "value": 6679456
+      "value": 6682064
     },
     {
       "countryiso3code": "OSS",
       "country": "Other small states",
       "date": "1973",
-      "value": 6573195
+      "value": 6577710
     },
     {
       "countryiso3code": "OSS",
       "country": "Other small states",
       "date": "1972",
-      "value": 6460753
+      "value": 6459668
     },
     {
       "countryiso3code": "OSS",
@@ -11774,91 +11774,91 @@
       "countryiso3code": "PST",
       "country": "Post-demographic dividend",
       "date": "2025",
-      "value": 1132621782
+      "value": 1133519307
     },
     {
       "countryiso3code": "PST",
       "country": "Post-demographic dividend",
       "date": "2024",
-      "value": 1128299339
+      "value": 1129116231
     },
     {
       "countryiso3code": "PST",
       "country": "Post-demographic dividend",
       "date": "2023",
-      "value": 1121263972
+      "value": 1121914649
     },
     {
       "countryiso3code": "PST",
       "country": "Post-demographic dividend",
       "date": "2022",
-      "value": 1117420833
+      "value": 1117863614
     },
     {
       "countryiso3code": "PST",
       "country": "Post-demographic dividend",
       "date": "2021",
-      "value": 1116578102
+      "value": 1116629659
     },
     {
       "countryiso3code": "PST",
       "country": "Post-demographic dividend",
       "date": "2020",
-      "value": 1117003860
+      "value": 1116965656
     },
     {
       "countryiso3code": "PST",
       "country": "Post-demographic dividend",
       "date": "2019",
-      "value": 1114895817
+      "value": 1114866320
     },
     {
       "countryiso3code": "PST",
       "country": "Post-demographic dividend",
       "date": "2018",
-      "value": 1111104033
+      "value": 1111073237
     },
     {
       "countryiso3code": "PST",
       "country": "Post-demographic dividend",
       "date": "2017",
-      "value": 1107159559
+      "value": 1107132136
     },
     {
       "countryiso3code": "PST",
       "country": "Post-demographic dividend",
       "date": "2016",
-      "value": 1102965925
+      "value": 1102944121
     },
     {
       "countryiso3code": "PST",
       "country": "Post-demographic dividend",
       "date": "2015",
-      "value": 1097889139
+      "value": 1097870033
     },
     {
       "countryiso3code": "PST",
       "country": "Post-demographic dividend",
       "date": "2014",
-      "value": 1093024476
+      "value": 1093006973
     },
     {
       "countryiso3code": "PST",
       "country": "Post-demographic dividend",
       "date": "2013",
-      "value": 1088423167
+      "value": 1088423921
     },
     {
       "countryiso3code": "PST",
       "country": "Post-demographic dividend",
       "date": "2012",
-      "value": 1084193277
+      "value": 1084209853
     },
     {
       "countryiso3code": "PST",
       "country": "Post-demographic dividend",
       "date": "2011",
-      "value": 1079468050
+      "value": 1079476326
     },
     {
       "countryiso3code": "PST",
@@ -12446,7 +12446,7 @@
       "countryiso3code": "SST",
       "country": "Small states",
       "date": "2025",
-      "value": 20347135
+      "value": 20347044
     },
     {
       "countryiso3code": "SST",
@@ -12506,7 +12506,7 @@
       "countryiso3code": "SST",
       "country": "Small states",
       "date": "2015",
-      "value": 18482578
+      "value": 18481779
     },
     {
       "countryiso3code": "SST",
@@ -12734,37 +12734,37 @@
       "countryiso3code": "SST",
       "country": "Small states",
       "date": "1977",
-      "value": 11728016
+      "value": 11724642
     },
     {
       "countryiso3code": "SST",
       "country": "Small states",
       "date": "1976",
-      "value": 11541204
+      "value": 11538307
     },
     {
       "countryiso3code": "SST",
       "country": "Small states",
       "date": "1975",
-      "value": 11364129
+      "value": 11364174
     },
     {
       "countryiso3code": "SST",
       "country": "Small states",
       "date": "1974",
-      "value": 11199859
+      "value": 11202467
     },
     {
       "countryiso3code": "SST",
       "country": "Small states",
       "date": "1973",
-      "value": 11041388
+      "value": 11045903
     },
     {
       "countryiso3code": "SST",
       "country": "Small states",
       "date": "1972",
-      "value": 10876065
+      "value": 10874980
     },
     {
       "countryiso3code": "SST",
@@ -13742,37 +13742,37 @@
       "countryiso3code": "SSF",
       "country": "Sub-Saharan Africa",
       "date": "1977",
-      "value": 356821508
+      "value": 356818134
     },
     {
       "countryiso3code": "SSF",
       "country": "Sub-Saharan Africa",
       "date": "1976",
-      "value": 347025940
+      "value": 347023043
     },
     {
       "countryiso3code": "SSF",
       "country": "Sub-Saharan Africa",
       "date": "1975",
-      "value": 337373665
+      "value": 337373710
     },
     {
       "countryiso3code": "SSF",
       "country": "Sub-Saharan Africa",
       "date": "1974",
-      "value": 327990755
+      "value": 327993363
     },
     {
       "countryiso3code": "SSF",
       "country": "Sub-Saharan Africa",
       "date": "1973",
-      "value": 318869838
+      "value": 318874353
     },
     {
       "countryiso3code": "SSF",
       "country": "Sub-Saharan Africa",
       "date": "1972",
-      "value": 310201919
+      "value": 310200834
     },
     {
       "countryiso3code": "SSF",
@@ -14078,37 +14078,37 @@
       "countryiso3code": "SSA",
       "country": "Sub-Saharan Africa (excluding high income)",
       "date": "1977",
-      "value": 356759722
+      "value": 356756348
     },
     {
       "countryiso3code": "SSA",
       "country": "Sub-Saharan Africa (excluding high income)",
       "date": "1976",
-      "value": 346965436
+      "value": 346962539
     },
     {
       "countryiso3code": "SSA",
       "country": "Sub-Saharan Africa (excluding high income)",
       "date": "1975",
-      "value": 337314373
+      "value": 337314418
     },
     {
       "countryiso3code": "SSA",
       "country": "Sub-Saharan Africa (excluding high income)",
       "date": "1974",
-      "value": 327932818
+      "value": 327935426
     },
     {
       "countryiso3code": "SSA",
       "country": "Sub-Saharan Africa (excluding high income)",
       "date": "1973",
-      "value": 318812946
+      "value": 318817461
     },
     {
       "countryiso3code": "SSA",
       "country": "Sub-Saharan Africa (excluding high income)",
       "date": "1972",
-      "value": 310145890
+      "value": 310144805
     },
     {
       "countryiso3code": "SSA",
@@ -14414,37 +14414,37 @@
       "countryiso3code": "TSS",
       "country": "Sub-Saharan Africa (IDA & IBRD countries)",
       "date": "1977",
-      "value": 356821508
+      "value": 356818134
     },
     {
       "countryiso3code": "TSS",
       "country": "Sub-Saharan Africa (IDA & IBRD countries)",
       "date": "1976",
-      "value": 347025940
+      "value": 347023043
     },
     {
       "countryiso3code": "TSS",
       "country": "Sub-Saharan Africa (IDA & IBRD countries)",
       "date": "1975",
-      "value": 337373665
+      "value": 337373710
     },
     {
       "countryiso3code": "TSS",
       "country": "Sub-Saharan Africa (IDA & IBRD countries)",
       "date": "1974",
-      "value": 327990755
+      "value": 327993363
     },
     {
       "countryiso3code": "TSS",
       "country": "Sub-Saharan Africa (IDA & IBRD countries)",
       "date": "1973",
-      "value": 318869838
+      "value": 318874353
     },
     {
       "countryiso3code": "TSS",
       "country": "Sub-Saharan Africa (IDA & IBRD countries)",
       "date": "1972",
-      "value": 310201919
+      "value": 310200834
     },
     {
       "countryiso3code": "TSS",
@@ -14462,247 +14462,247 @@
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2025",
-      "value": 8215424893
+      "value": 8216360214
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2024",
-      "value": 8140897523
+      "value": 8142081411
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2023",
-      "value": 8062923417
+      "value": 8064119179
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2022",
-      "value": 7988550201
+      "value": 7989371865
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2021",
-      "value": 7919567995
+      "value": 7919937187
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2020",
-      "value": 7853863139
+      "value": 7853924528
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2019",
-      "value": 7777162476
+      "value": 7777340579
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2018",
-      "value": 7696159728
+      "value": 7696341789
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2017",
-      "value": 7613788655
+      "value": 7613964658
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2016",
-      "value": 7528221579
+      "value": 7528354948
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2015",
-      "value": 7441084771
+      "value": 7441161250
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2014",
-      "value": 7353532223
+      "value": 7353579155
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2013",
-      "value": 7265404737
+      "value": 7265492765
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2012",
-      "value": 7176482165
+      "value": 7176609206
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2011",
-      "value": 7086704141
+      "value": 7086820373
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2010",
-      "value": 7000860073
+      "value": 7000958339
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2009",
-      "value": 6916168196
+      "value": 6916197919
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2008",
-      "value": 6830080867
+      "value": 6830102408
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2007",
-      "value": 6744049498
+      "value": 6744059153
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2006",
-      "value": 6659536021
+      "value": 6659606683
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2005",
-      "value": 6575410029
+      "value": 6575490744
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2004",
-      "value": 6492354627
+      "value": 6492379354
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2003",
-      "value": 6409352386
+      "value": 6409321563
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2002",
-      "value": 6327171255
+      "value": 6327136548
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2001",
-      "value": 6244739668
+      "value": 6244705107
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "2000",
-      "value": 6161528496
+      "value": 6161497476
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1999",
-      "value": 6078069822
+      "value": 6078044092
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1998",
-      "value": 5993730786
+      "value": 5993711236
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1997",
-      "value": 5908180322
+      "value": 5908166296
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1996",
-      "value": 5822327903
+      "value": 5822314460
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1995",
-      "value": 5736205135
+      "value": 5736188361
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1994",
-      "value": 5650534421
+      "value": 5650515292
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1993",
-      "value": 5564459142
+      "value": 5564438564
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1992",
-      "value": 5476822930
+      "value": 5476801844
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1991",
-      "value": 5388203305
+      "value": 5388182824
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1990",
-      "value": 5298962018
+      "value": 5298942621
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1989",
-      "value": 5207378374
+      "value": 5207360298
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1988",
-      "value": 5116898810
+      "value": 5116882754
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1987",
-      "value": 5026770385
+      "value": 5026757229
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1986",
-      "value": 4937459951
+      "value": 4937450923
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1985",
-      "value": 4850494238
+      "value": 4850494236
     },
     {
       "countryiso3code": "WLD",
@@ -14750,37 +14750,37 @@
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1977",
-      "value": 4208840894
+      "value": 4208837520
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1976",
-      "value": 4135644231
+      "value": 4135641334
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1975",
-      "value": 4061959945
+      "value": 4061959990
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1974",
-      "value": 3987186772
+      "value": 3987189380
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1973",
-      "value": 3910964219
+      "value": 3910968734
     },
     {
       "countryiso3code": "WLD",
       "country": "World",
       "date": "1972",
-      "value": 3834345191
+      "value": 3834344106
     },
     {
       "countryiso3code": "WLD",
@@ -15134,7 +15134,7 @@
       "countryiso3code": "ALB",
       "country": "Albania",
       "date": "2025",
-      "value": 2349580
+      "value": 2349622
     },
     {
       "countryiso3code": "ALB",
@@ -17486,13 +17486,13 @@
       "countryiso3code": "ARM",
       "country": "Armenia",
       "date": "2025",
-      "value": 3086700
+      "value": 3086600
     },
     {
       "countryiso3code": "ARM",
       "country": "Armenia",
       "date": "2024",
-      "value": 3033500
+      "value": 3033700
     },
     {
       "countryiso3code": "ARM",
@@ -17822,13 +17822,13 @@
       "countryiso3code": "ABW",
       "country": "Aruba",
       "date": "2025",
-      "value": 108785
+      "value": 109545
     },
     {
       "countryiso3code": "ABW",
       "country": "Aruba",
       "date": "2024",
-      "value": 107995
+      "value": 108016
     },
     {
       "countryiso3code": "ABW",
@@ -18158,7 +18158,7 @@
       "countryiso3code": "AUS",
       "country": "Australia",
       "date": "2025",
-      "value": 27614411
+      "value": 27611026
     },
     {
       "countryiso3code": "AUS",
@@ -18494,7 +18494,7 @@
       "countryiso3code": "AUT",
       "country": "Austria",
       "date": "2025",
-      "value": 9208163
+      "value": 9206585
     },
     {
       "countryiso3code": "AUT",
@@ -18830,7 +18830,7 @@
       "countryiso3code": "AZE",
       "country": "Azerbaijan",
       "date": "2025",
-      "value": 10246996
+      "value": 10243620
     },
     {
       "countryiso3code": "AZE",
@@ -19502,7 +19502,7 @@
       "countryiso3code": "BHR",
       "country": "Bahrain",
       "date": "2025",
-      "value": 1600366
+      "value": 1603260
     },
     {
       "countryiso3code": "BHR",
@@ -20510,7 +20510,7 @@
       "countryiso3code": "BLR",
       "country": "Belarus",
       "date": "2025",
-      "value": 9085991
+      "value": 9082690
     },
     {
       "countryiso3code": "BLR",
@@ -20846,13 +20846,13 @@
       "countryiso3code": "BEL",
       "country": "Belgium",
       "date": "2025",
-      "value": 11941781
+      "value": 11919402
     },
     {
       "countryiso3code": "BEL",
       "country": "Belgium",
       "date": "2024",
-      "value": 11858610
+      "value": 11850296
     },
     {
       "countryiso3code": "BEL",
@@ -20918,7 +20918,7 @@
       "countryiso3code": "BEL",
       "country": "Belgium",
       "date": "2013",
-      "value": 11159407
+      "value": 11170983
     },
     {
       "countryiso3code": "BEL",
@@ -24542,7 +24542,7 @@
       "countryiso3code": "BGR",
       "country": "Bulgaria",
       "date": "2025",
-      "value": 6433302
+      "value": 6430284
     },
     {
       "countryiso3code": "BGR",
@@ -30926,13 +30926,13 @@
       "countryiso3code": "HRV",
       "country": "Croatia",
       "date": "2025",
-      "value": 3876200
+      "value": 3874993
     },
     {
       "countryiso3code": "HRV",
       "country": "Croatia",
       "date": "2024",
-      "value": 3866200
+      "value": 3866233
     },
     {
       "countryiso3code": "HRV",
@@ -31598,7 +31598,7 @@
       "countryiso3code": "CUW",
       "country": "Curacao",
       "date": "2025",
-      "value": 156263
+      "value": 157060
     },
     {
       "countryiso3code": "CUW",
@@ -32270,7 +32270,7 @@
       "countryiso3code": "CZE",
       "country": "Czechia",
       "date": "2025",
-      "value": 10886878
+      "value": 10912670
     },
     {
       "countryiso3code": "CZE",
@@ -35630,7 +35630,7 @@
       "countryiso3code": "EST",
       "country": "Estonia",
       "date": "2025",
-      "value": 1366475
+      "value": 1365370
     },
     {
       "countryiso3code": "EST",
@@ -35690,7 +35690,7 @@
       "countryiso3code": "EST",
       "country": "Estonia",
       "date": "2015",
-      "value": 1315407
+      "value": 1314608
     },
     {
       "countryiso3code": "EST",
@@ -36638,43 +36638,43 @@
       "countryiso3code": "FRO",
       "country": "Faroe Islands",
       "date": "2025",
-      "value": 54900
+      "value": 54862
     },
     {
       "countryiso3code": "FRO",
       "country": "Faroe Islands",
       "date": "2024",
-      "value": 54640
+      "value": 54623
     },
     {
       "countryiso3code": "FRO",
       "country": "Faroe Islands",
       "date": "2023",
-      "value": 54398
+      "value": 54394
     },
     {
       "countryiso3code": "FRO",
       "country": "Faroe Islands",
       "date": "2022",
-      "value": 53903
+      "value": 53900
     },
     {
       "countryiso3code": "FRO",
       "country": "Faroe Islands",
       "date": "2021",
-      "value": 53291
+      "value": 53289
     },
     {
       "countryiso3code": "FRO",
       "country": "Faroe Islands",
       "date": "2020",
-      "value": 52561
+      "value": 52560
     },
     {
       "countryiso3code": "FRO",
       "country": "Faroe Islands",
       "date": "2019",
-      "value": 51790
+      "value": 51789
     },
     {
       "countryiso3code": "FRO",
@@ -36848,37 +36848,37 @@
       "countryiso3code": "FRO",
       "country": "Faroe Islands",
       "date": "1990",
-      "value": 47741
+      "value": 47740
     },
     {
       "countryiso3code": "FRO",
       "country": "Faroe Islands",
       "date": "1989",
-      "value": 47959
+      "value": 47958
     },
     {
       "countryiso3code": "FRO",
       "country": "Faroe Islands",
       "date": "1988",
-      "value": 47356
+      "value": 47355
     },
     {
       "countryiso3code": "FRO",
       "country": "Faroe Islands",
       "date": "1987",
-      "value": 46702
+      "value": 46701
     },
     {
       "countryiso3code": "FRO",
       "country": "Faroe Islands",
       "date": "1986",
-      "value": 46132
+      "value": 46131
     },
     {
       "countryiso3code": "FRO",
       "country": "Faroe Islands",
       "date": "1985",
-      "value": 45709
+      "value": 45707
     },
     {
       "countryiso3code": "FRO",
@@ -37310,7 +37310,7 @@
       "countryiso3code": "FIN",
       "country": "Finland",
       "date": "2025",
-      "value": 5646436
+      "value": 5644426
     },
     {
       "countryiso3code": "FIN",
@@ -37646,31 +37646,31 @@
       "countryiso3code": "FRA",
       "country": "France",
       "date": "2025",
-      "value": 68720337
+      "value": 68997455
     },
     {
       "countryiso3code": "FRA",
       "country": "France",
       "date": "2024",
-      "value": 68551653
+      "value": 68775952
     },
     {
       "countryiso3code": "FRA",
       "country": "France",
       "date": "2023",
-      "value": 68372286
+      "value": 68552653
     },
     {
       "countryiso3code": "FRA",
       "country": "France",
       "date": "2022",
-      "value": 68184457
+      "value": 68263853
     },
     {
       "countryiso3code": "FRA",
       "country": "France",
       "date": "2021",
-      "value": 67842811
+      "value": 67910136
     },
     {
       "countryiso3code": "FRA",
@@ -38996,61 +38996,61 @@
       "countryiso3code": "GEO",
       "country": "Georgia",
       "date": "2024",
-      "value": 3812518
+      "value": 3912672
     },
     {
       "countryiso3code": "GEO",
       "country": "Georgia",
       "date": "2023",
-      "value": 3715483
+      "value": 3868779
     },
     {
       "countryiso3code": "GEO",
       "country": "Georgia",
       "date": "2022",
-      "value": 3712502
+      "value": 3801562
     },
     {
       "countryiso3code": "GEO",
       "country": "Georgia",
       "date": "2021",
-      "value": 3708610
+      "value": 3772960
     },
     {
       "countryiso3code": "GEO",
       "country": "Georgia",
       "date": "2020",
-      "value": 3722716
+      "value": 3777921
     },
     {
       "countryiso3code": "GEO",
       "country": "Georgia",
       "date": "2019",
-      "value": 3720161
+      "value": 3767217
     },
     {
       "countryiso3code": "GEO",
       "country": "Georgia",
       "date": "2018",
-      "value": 3726549
+      "value": 3759970
     },
     {
       "countryiso3code": "GEO",
       "country": "Georgia",
       "date": "2017",
-      "value": 3728004
+      "value": 3752644
     },
     {
       "countryiso3code": "GEO",
       "country": "Georgia",
       "date": "2016",
-      "value": 3727505
+      "value": 3742157
     },
     {
       "countryiso3code": "GEO",
       "country": "Georgia",
       "date": "2015",
-      "value": 3725276
+      "value": 3728427
     },
     {
       "countryiso3code": "GEO",
@@ -39326,7 +39326,7 @@
       "countryiso3code": "DEU",
       "country": "Germany",
       "date": "2025",
-      "value": 83491249
+      "value": 83522129
     },
     {
       "countryiso3code": "DEU",
@@ -40334,79 +40334,79 @@
       "countryiso3code": "GRC",
       "country": "Greece",
       "date": "2025",
-      "value": 10413962
+      "value": 10369461
     },
     {
       "countryiso3code": "GRC",
       "country": "Greece",
       "date": "2024",
-      "value": 10405134
+      "value": 10374050
     },
     {
       "countryiso3code": "GRC",
       "country": "Greece",
       "date": "2023",
-      "value": 10407351
+      "value": 10388816
     },
     {
       "countryiso3code": "GRC",
       "country": "Greece",
       "date": "2022",
-      "value": 10437805
+      "value": 10431748
     },
     {
       "countryiso3code": "GRC",
       "country": "Greece",
       "date": "2021",
-      "value": 10570130
+      "value": 10508486
     },
     {
       "countryiso3code": "GRC",
       "country": "Greece",
       "date": "2020",
-      "value": 10698599
+      "value": 10583968
     },
     {
       "countryiso3code": "GRC",
       "country": "Greece",
       "date": "2019",
-      "value": 10721582
+      "value": 10623902
     },
     {
       "countryiso3code": "GRC",
       "country": "Greece",
       "date": "2018",
-      "value": 10732882
+      "value": 10651275
     },
     {
       "countryiso3code": "GRC",
       "country": "Greece",
       "date": "2017",
-      "value": 10754679
+      "value": 10687432
     },
     {
       "countryiso3code": "GRC",
       "country": "Greece",
       "date": "2016",
-      "value": 10775971
+      "value": 10721471
     },
     {
       "countryiso3code": "GRC",
       "country": "Greece",
       "date": "2015",
-      "value": 10820883
+      "value": 10776728
     },
     {
       "countryiso3code": "GRC",
       "country": "Greece",
       "date": "2014",
-      "value": 10892413
+      "value": 10856168
     },
     {
       "countryiso3code": "GRC",
       "country": "Greece",
       "date": "2013",
-      "value": 10965211
+      "value": 10937150
     },
     {
       "countryiso3code": "GRC",
@@ -44030,7 +44030,7 @@
       "countryiso3code": "HUN",
       "country": "Hungary",
       "date": "2025",
-      "value": 9514251
+      "value": 9513965
     },
     {
       "countryiso3code": "HUN",
@@ -44048,7 +44048,7 @@
       "countryiso3code": "HUN",
       "country": "Hungary",
       "date": "2022",
-      "value": 9605074
+      "value": 9644437
     },
     {
       "countryiso3code": "HUN",
@@ -44366,7 +44366,7 @@
       "countryiso3code": "ISL",
       "country": "Iceland",
       "date": "2025",
-      "value": 392404
+      "value": 391884
     },
     {
       "countryiso3code": "ISL",
@@ -46046,13 +46046,13 @@
       "countryiso3code": "IRL",
       "country": "Ireland",
       "date": "2025",
-      "value": 5484367
+      "value": 5475422
     },
     {
       "countryiso3code": "IRL",
       "country": "Ireland",
       "date": "2024",
-      "value": 5395790
+      "value": 5395980
     },
     {
       "countryiso3code": "IRL",
@@ -46160,7 +46160,7 @@
       "countryiso3code": "IRL",
       "country": "Ireland",
       "date": "2006",
-      "value": 4273591
+      "value": 4274137
     },
     {
       "countryiso3code": "IRL",
@@ -47054,13 +47054,13 @@
       "countryiso3code": "ITA",
       "country": "Italy",
       "date": "2025",
-      "value": 58915656
+      "value": 58943146
     },
     {
       "countryiso3code": "ITA",
       "country": "Italy",
       "date": "2024",
-      "value": 58952704
+      "value": 58957347
     },
     {
       "countryiso3code": "ITA",
@@ -50078,7 +50078,7 @@
       "countryiso3code": "XKX",
       "country": "Kosovo",
       "date": "2025",
-      "value": 1576876
+      "value": 1583956
     },
     {
       "countryiso3code": "XKX",
@@ -51422,25 +51422,25 @@
       "countryiso3code": "LVA",
       "country": "Latvia",
       "date": "2025",
-      "value": 1847785
+      "value": 1852831
     },
     {
       "countryiso3code": "LVA",
       "country": "Latvia",
       "date": "2024",
-      "value": 1866124
+      "value": 1869570
     },
     {
       "countryiso3code": "LVA",
       "country": "Latvia",
       "date": "2023",
-      "value": 1883710
+      "value": 1886907
     },
     {
       "countryiso3code": "LVA",
       "country": "Latvia",
       "date": "2022",
-      "value": 1879383
+      "value": 1883930
     },
     {
       "countryiso3code": "LVA",
@@ -53102,13 +53102,13 @@
       "countryiso3code": "LIE",
       "country": "Liechtenstein",
       "date": "2025",
-      "value": 41024
+      "value": 41057
     },
     {
       "countryiso3code": "LIE",
       "country": "Liechtenstein",
       "date": "2024",
-      "value": 40450
+      "value": 40451
     },
     {
       "countryiso3code": "LIE",
@@ -53438,7 +53438,7 @@
       "countryiso3code": "LTU",
       "country": "Lithuania",
       "date": "2025",
-      "value": 2888774
+      "value": 2889128
     },
     {
       "countryiso3code": "LTU",
@@ -53774,7 +53774,7 @@
       "countryiso3code": "LUX",
       "country": "Luxembourg",
       "date": "2025",
-      "value": 686970
+      "value": 686466
     },
     {
       "countryiso3code": "LUX",
@@ -56126,7 +56126,7 @@
       "countryiso3code": "MLT",
       "country": "Malta",
       "date": "2025",
-      "value": 579704
+      "value": 581252
     },
     {
       "countryiso3code": "MLT",
@@ -57422,37 +57422,37 @@
       "countryiso3code": "MUS",
       "country": "Mauritius",
       "date": "1977",
-      "value": 921379
+      "value": 918005
     },
     {
       "countryiso3code": "MUS",
       "country": "Mauritius",
       "date": "1976",
-      "value": 906507
+      "value": 903610
     },
     {
       "countryiso3code": "MUS",
       "country": "Mauritius",
       "date": "1975",
-      "value": 892000
+      "value": 892045
     },
     {
       "countryiso3code": "MUS",
       "country": "Mauritius",
       "date": "1974",
-      "value": 878042
+      "value": 880650
     },
     {
       "countryiso3code": "MUS",
       "country": "Mauritius",
       "date": "1973",
-      "value": 864819
+      "value": 869334
     },
     {
       "countryiso3code": "MUS",
       "country": "Mauritius",
       "date": "1972",
-      "value": 852053
+      "value": 850968
     },
     {
       "countryiso3code": "MUS",
@@ -58142,19 +58142,19 @@
       "countryiso3code": "MDA",
       "country": "Moldova",
       "date": "2025",
-      "value": 2360527
+      "value": 2377108
     },
     {
       "countryiso3code": "MDA",
       "country": "Moldova",
       "date": "2024",
-      "value": 2402306
+      "value": 2402060
     },
     {
       "countryiso3code": "MDA",
       "country": "Moldova",
       "date": "2023",
-      "value": 2457783
+      "value": 2429352
     },
     {
       "countryiso3code": "MDA",
@@ -58814,37 +58814,37 @@
       "countryiso3code": "MNG",
       "country": "Mongolia",
       "date": "2025",
-      "value": 3568978
+      "value": 3572835
     },
     {
       "countryiso3code": "MNG",
       "country": "Mongolia",
       "date": "2024",
-      "value": 3524788
+      "value": 3534503
     },
     {
       "countryiso3code": "MNG",
       "country": "Mongolia",
       "date": "2023",
-      "value": 3481145
+      "value": 3490859
     },
     {
       "countryiso3code": "MNG",
       "country": "Mongolia",
       "date": "2022",
-      "value": 3433748
+      "value": 3443458
     },
     {
       "countryiso3code": "MNG",
       "country": "Mongolia",
       "date": "2021",
-      "value": 3383741
+      "value": 3393455
     },
     {
       "countryiso3code": "MNG",
       "country": "Mongolia",
       "date": "2020",
-      "value": 3327204
+      "value": 3332062
     },
     {
       "countryiso3code": "MNG",
@@ -59150,7 +59150,7 @@
       "countryiso3code": "MNE",
       "country": "Montenegro",
       "date": "2025",
-      "value": 623129
+      "value": 623115
     },
     {
       "countryiso3code": "MNE",
@@ -61502,7 +61502,7 @@
       "countryiso3code": "NLD",
       "country": "Netherlands",
       "date": "2025",
-      "value": 18087633
+      "value": 18087118
     },
     {
       "countryiso3code": "NLD",
@@ -63518,7 +63518,7 @@
       "countryiso3code": "MKD",
       "country": "North Macedonia",
       "date": "2025",
-      "value": 1820909
+      "value": 1820509
     },
     {
       "countryiso3code": "MKD",
@@ -64196,13 +64196,13 @@
       "countryiso3code": "NOR",
       "country": "Norway",
       "date": "2024",
-      "value": 5572279
+      "value": 5572272
     },
     {
       "countryiso3code": "NOR",
       "country": "Norway",
       "date": "2023",
-      "value": 5519601
+      "value": 5519594
     },
     {
       "countryiso3code": "NOR",
@@ -64244,25 +64244,25 @@
       "countryiso3code": "NOR",
       "country": "Norway",
       "date": "2016",
-      "value": 5234519
+      "value": 5236151
     },
     {
       "countryiso3code": "NOR",
       "country": "Norway",
       "date": "2015",
-      "value": 5188607
+      "value": 5189894
     },
     {
       "countryiso3code": "NOR",
       "country": "Norway",
       "date": "2014",
-      "value": 5137232
+      "value": 5137429
     },
     {
       "countryiso3code": "NOR",
       "country": "Norway",
       "date": "2013",
-      "value": 5079623
+      "value": 5080166
     },
     {
       "countryiso3code": "NOR",
@@ -67214,7 +67214,7 @@
       "countryiso3code": "POL",
       "country": "Poland",
       "date": "2025",
-      "value": 36435861
+      "value": 36415130
     },
     {
       "countryiso3code": "POL",
@@ -67550,91 +67550,91 @@
       "countryiso3code": "PRT",
       "country": "Portugal",
       "date": "2025",
-      "value": 10804871
+      "value": 11405627
     },
     {
       "countryiso3code": "PRT",
       "country": "Portugal",
       "date": "2024",
-      "value": 10694681
+      "value": 11295785
     },
     {
       "countryiso3code": "PRT",
       "country": "Portugal",
       "date": "2023",
-      "value": 10578174
+      "value": 11067026
     },
     {
       "countryiso3code": "PRT",
       "country": "Portugal",
       "date": "2022",
-      "value": 10434332
+      "value": 10764411
     },
     {
       "countryiso3code": "PRT",
       "country": "Portugal",
       "date": "2021",
-      "value": 10361831
+      "value": 10407707
     },
     {
       "countryiso3code": "PRT",
       "country": "Portugal",
       "date": "2020",
-      "value": 10297081
+      "value": 10373508
     },
     {
       "countryiso3code": "PRT",
       "country": "Portugal",
       "date": "2019",
-      "value": 10286263
+      "value": 10354446
     },
     {
       "countryiso3code": "PRT",
       "country": "Portugal",
       "date": "2018",
-      "value": 10283822
+      "value": 10334633
     },
     {
       "countryiso3code": "PRT",
       "country": "Portugal",
       "date": "2017",
-      "value": 10300300
+      "value": 10340124
     },
     {
       "countryiso3code": "PRT",
       "country": "Portugal",
       "date": "2016",
-      "value": 10325452
+      "value": 10356516
     },
     {
       "countryiso3code": "PRT",
       "country": "Portugal",
       "date": "2015",
-      "value": 10358076
+      "value": 10381838
     },
     {
       "countryiso3code": "PRT",
       "country": "Portugal",
       "date": "2014",
-      "value": 10401062
+      "value": 10419607
     },
     {
       "countryiso3code": "PRT",
       "country": "Portugal",
       "date": "2013",
-      "value": 10457295
+      "value": 10473991
     },
     {
       "countryiso3code": "PRT",
       "country": "Portugal",
       "date": "2012",
-      "value": 10514844
+      "value": 10531420
     },
     {
       "countryiso3code": "PRT",
       "country": "Portugal",
       "date": "2011",
-      "value": 10557560
+      "value": 10565836
     },
     {
       "countryiso3code": "PRT",
@@ -68222,241 +68222,241 @@
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2025",
-      "value": 2972215
+      "value": 2873401
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2024",
-      "value": 2857822
+      "value": 3143491
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2023",
-      "value": 2656032
+      "value": 3063005
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2022",
-      "value": 2657333
+      "value": 2932241
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2021",
-      "value": 2504910
+      "value": 2748162
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2020",
-      "value": 2794148
+      "value": 2833679
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2019",
-      "value": 2638657
+      "value": 2799202
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2018",
-      "value": 2580734
+      "value": 2760170
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2017",
-      "value": 2545820
+      "value": 2724606
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2016",
-      "value": 2477113
+      "value": 2617634
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2015",
-      "value": 2344557
+      "value": 2437790
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2014",
-      "value": 2151745
+      "value": 2216180
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2013",
-      "value": 1916426
+      "value": 2003700
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2012",
-      "value": 1722438
+      "value": 1832903
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2011",
-      "value": 1624761
+      "value": 1732717
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2010",
-      "value": 1616832
+      "value": 1715098
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2009",
-      "value": 1608903
+      "value": 1638626
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2008",
-      "value": 1426938
+      "value": 1448479
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2007",
-      "value": 1208595
+      "value": 1218250
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2006",
-      "value": 972831
+      "value": 1042947
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2005",
-      "value": 825408
+      "value": 906123
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2004",
-      "value": 773332
+      "value": 798059
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2003",
-      "value": 744682
+      "value": 713859
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2002",
-      "value": 711205
+      "value": 676498
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2001",
-      "value": 677925
+      "value": 643364
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "2000",
-      "value": 644989
+      "value": 613969
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "1999",
-      "value": 612500
+      "value": 586770
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "1998",
-      "value": 580540
+      "value": 560990
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "1997",
-      "value": 550500
+      "value": 536474
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "1996",
-      "value": 529019
+      "value": 515576
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "1995",
-      "value": 514325
+      "value": 497551
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "1994",
-      "value": 499459
+      "value": 480330
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "1993",
-      "value": 484545
+      "value": 463967
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "1992",
-      "value": 469657
+      "value": 448571
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "1991",
-      "value": 454853
+      "value": 434372
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "1990",
-      "value": 440175
+      "value": 420779
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "1989",
-      "value": 425646
+      "value": 407571
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "1988",
-      "value": 411264
+      "value": 395209
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "1987",
-      "value": 397005
+      "value": 383850
     },
     {
       "countryiso3code": "QAT",
       "country": "Qatar",
       "date": "1986",
-      "value": 382422
+      "value": 373395
     },
     {
       "countryiso3code": "QAT",
@@ -68558,31 +68558,31 @@
       "countryiso3code": "ROU",
       "country": "Romania",
       "date": "2025",
-      "value": 19020271
+      "value": 19042237
     },
     {
       "countryiso3code": "ROU",
       "country": "Romania",
       "date": "2024",
-      "value": 19051804
+      "value": 19055364
     },
     {
       "countryiso3code": "ROU",
       "country": "Romania",
       "date": "2023",
-      "value": 19061062
+      "value": 19061402
     },
     {
       "countryiso3code": "ROU",
       "country": "Romania",
       "date": "2022",
-      "value": 19048502
+      "value": 19049163
     },
     {
       "countryiso3code": "ROU",
       "country": "Romania",
       "date": "2021",
-      "value": 19122059
+      "value": 19122380
     },
     {
       "countryiso3code": "ROU",
@@ -71246,7 +71246,7 @@
       "countryiso3code": "SRB",
       "country": "Serbia",
       "date": "2025",
-      "value": 6549143
+      "value": 6549901
     },
     {
       "countryiso3code": "SRB",
@@ -72926,7 +72926,7 @@
       "countryiso3code": "SVK",
       "country": "Slovak Republic",
       "date": "2025",
-      "value": 5413813
+      "value": 5414429
     },
     {
       "countryiso3code": "SVK",
@@ -73262,7 +73262,7 @@
       "countryiso3code": "SVN",
       "country": "Slovenia",
       "date": "2025",
-      "value": 2130986
+      "value": 2132979
     },
     {
       "countryiso3code": "SVN",
@@ -74942,13 +74942,13 @@
       "countryiso3code": "ESP",
       "country": "Spain",
       "date": "2025",
-      "value": 49355143
+      "value": 49359198
     },
     {
       "countryiso3code": "ESP",
       "country": "Spain",
       "date": "2024",
-      "value": 48848840
+      "value": 48873996
     },
     {
       "countryiso3code": "ESP",
@@ -77966,13 +77966,13 @@
       "countryiso3code": "CHE",
       "country": "Switzerland",
       "date": "2025",
-      "value": 9092436
+      "value": 9087659
     },
     {
       "countryiso3code": "CHE",
       "country": "Switzerland",
       "date": "2024",
-      "value": 9005582
+      "value": 9006644
     },
     {
       "countryiso3code": "CHE",
@@ -78302,13 +78302,13 @@
       "countryiso3code": "SYR",
       "country": "Syrian Arab Republic",
       "date": "2025",
-      "value": 25620427
+      "value": 25731836
     },
     {
       "countryiso3code": "SYR",
       "country": "Syrian Arab Republic",
       "date": "2024",
-      "value": 24672760
+      "value": 24637063
     },
     {
       "countryiso3code": "SYR",
@@ -83678,7 +83678,7 @@
       "countryiso3code": "GBR",
       "country": "United Kingdom",
       "date": "2025",
-      "value": 69487000
+      "value": 69502000
     },
     {
       "countryiso3code": "GBR",

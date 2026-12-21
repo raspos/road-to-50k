@@ -1,5 +1,5 @@
 {
-  "collected_at": "2026-12-15T22:23:33.946752+00:00",
+  "collected_at": "2026-12-21T02:41:07.844659+00:00",
   "indicators": {
     "ppp": {
       "code": "NY.GNP.PCAP.PP.CD",
@@ -11,7 +11,7 @@
           "per_page": 200,
           "total": 66,
           "sourceid": "2",
-          "lastupdated": "2026-11-11"
+          "lastupdated": "2026-12-16"
         },
         [
           {
@@ -25,7 +25,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2025",
-            "value": 64210,
+            "value": 64400,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -41,7 +41,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2024",
-            "value": 61930,
+            "value": 62120,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -57,7 +57,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2023",
-            "value": 58260,
+            "value": 58200,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -73,7 +73,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2022",
-            "value": 56180,
+            "value": 56270,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -89,7 +89,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2021",
-            "value": 52260,
+            "value": 52300,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -1083,7 +1083,7 @@
           "per_page": 200,
           "total": 66,
           "sourceid": "2",
-          "lastupdated": "2026-11-11"
+          "lastupdated": "2026-12-16"
         },
         [
           {
@@ -1097,7 +1097,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2025",
-            "value": 37085.9847281881,
+            "value": 37112.3435244979,
             "unit": "",
             "obs_status": "",
             "decimal": 1
@@ -1113,7 +1113,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2024",
-            "value": 36249.4262454475,
+            "value": 36310.9366717298,
             "unit": "",
             "obs_status": "",
             "decimal": 1
@@ -1129,7 +1129,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2023",
-            "value": 34903.2537956927,
+            "value": 34827.5245428558,
             "unit": "",
             "obs_status": "",
             "decimal": 1
@@ -1145,7 +1145,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2022",
-            "value": 34235.8502753115,
+            "value": 34263.2327892343,
             "unit": "",
             "obs_status": "",
             "decimal": 1
@@ -1161,7 +1161,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2021",
-            "value": 34351.0874311154,
+            "value": 34373.1488515764,
             "unit": "",
             "obs_status": "",
             "decimal": 1
@@ -2155,7 +2155,7 @@
           "per_page": 200,
           "total": 66,
           "sourceid": "2",
-          "lastupdated": "2026-11-11"
+          "lastupdated": "2026-12-16"
         },
         [
           {
@@ -2169,7 +2169,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2025",
-            "value": 99045.9987724777,
+            "value": 99517.2492574251,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2185,7 +2185,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2024",
-            "value": 98258.5741422485,
+            "value": 98597.2064068706,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2201,7 +2201,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2023",
-            "value": 97026.6007247124,
+            "value": 97180.4142616982,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2217,7 +2217,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2022",
-            "value": 96960.0305578976,
+            "value": 97209.9305914695,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2233,7 +2233,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2021",
-            "value": 97284.8428897318,
+            "value": 97363.961072583,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2249,7 +2249,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2020",
-            "value": 93905.8652726407,
+            "value": 93907.229087694,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2265,7 +2265,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2019",
-            "value": 93750.5460589006,
+            "value": 93751.9076182195,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2281,7 +2281,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2018",
-            "value": 92692.6222352801,
+            "value": 92693.9684301442,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2297,7 +2297,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2017",
-            "value": 90163.5046416164,
+            "value": 90164.8141055624,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2313,7 +2313,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2016",
-            "value": 88154.2542653821,
+            "value": 88155.5345485532,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2329,7 +2329,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2015",
-            "value": 86160.4465540407,
+            "value": 86161.6978807141,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2345,7 +2345,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2014",
-            "value": 84589.8305306042,
+            "value": 84591.0590468838,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2361,7 +2361,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2013",
-            "value": 84089.4847842006,
+            "value": 84090.7060338513,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2377,7 +2377,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2012",
-            "value": 82709.1064199138,
+            "value": 82710.3076220331,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2393,7 +2393,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2011",
-            "value": 82206.9322488938,
+            "value": 82208.1261578297,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2409,7 +2409,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2010",
-            "value": 81146.2680327721,
+            "value": 81147.4465374538,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2425,7 +2425,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2009",
-            "value": 76906.3217081867,
+            "value": 76907.4386352172,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2441,7 +2441,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2008",
-            "value": 76144.1719171651,
+            "value": 76145.2777753304,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2457,7 +2457,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2007",
-            "value": 74452.2643040518,
+            "value": 74453.3455902794,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2473,7 +2473,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2006",
-            "value": 71215.7179912572,
+            "value": 71216.7522724274,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2489,7 +2489,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2005",
-            "value": 68541.3421461482,
+            "value": 68542.3375867836,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2505,7 +2505,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2004",
-            "value": 65896.0255172525,
+            "value": 65896.9825393862,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2521,7 +2521,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2003",
-            "value": 63891.9158959107,
+            "value": 63892.8438119299,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2537,7 +2537,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2002",
-            "value": 61870.66863541,
+            "value": 61871.567196421,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2553,7 +2553,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2001",
-            "value": 58844.0810452867,
+            "value": 58844.935650516,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2569,7 +2569,7 @@
             },
             "countryiso3code": "KOR",
             "date": "2000",
-            "value": 57329.615825664,
+            "value": 57330.4484359896,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2585,7 +2585,7 @@
             },
             "countryiso3code": "KOR",
             "date": "1999",
-            "value": 54909.9271148399,
+            "value": 54910.7245835066,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2601,7 +2601,7 @@
             },
             "countryiso3code": "KOR",
             "date": "1998",
-            "value": 50063.6118199093,
+            "value": 50064.3389044979,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2617,7 +2617,7 @@
             },
             "countryiso3code": "KOR",
             "date": "1997",
-            "value": 49477.7154305634,
+            "value": 49478.4340060529,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2633,7 +2633,7 @@
             },
             "countryiso3code": "KOR",
             "date": "1996",
-            "value": 47316.3042890432,
+            "value": 47316.9914738944,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2649,7 +2649,7 @@
             },
             "countryiso3code": "KOR",
             "date": "1995",
-            "value": 44736.8515990235,
+            "value": 44737.5013219292,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2665,7 +2665,7 @@
             },
             "countryiso3code": "KOR",
             "date": "1994",
-            "value": 41891.5025413435,
+            "value": 41892.1109406336,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2681,7 +2681,7 @@
             },
             "countryiso3code": "KOR",
             "date": "1993",
-            "value": 39566.2902342099,
+            "value": 39566.8648639422,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2697,7 +2697,7 @@
             },
             "countryiso3code": "KOR",
             "date": "1992",
-            "value": 37461.8547486957,
+            "value": 37462.3988152594,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -2713,7 +2713,7 @@
             },
             "countryiso3code": "KOR",
             "date": "1991",
-            "value": 35977.9382182175,
+            "value": 35978.4607335426,
             "unit": "",
             "obs_status": "",
             "decimal": 0
@@ -3227,7 +3227,7 @@
           "per_page": 200,
           "total": 66,
           "sourceid": "2",
-          "lastupdated": "2026-11-11"
+          "lastupdated": "2026-12-16"
         },
         [
           {

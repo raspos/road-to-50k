@@ -5,10 +5,10 @@
   "indicator_name_ko": "연평균 시장환율(미 달러당 자국통화)",
   "unit": "LCU per US$",
   "url": "https://api.worldbank.org/v2/country/all/indicator/PA.NUS.FCRF?date=1970:2026&per_page=20000&format=json",
-  "last_updated": "2026-11-11",
-  "collected_at": "2026-12-15T22:19:11Z",
+  "last_updated": "2026-12-16",
+  "collected_at": "2026-12-21T02:40:44Z",
   "total_raw_rows": 14896,
-  "non_null_rows": 10905,
+  "non_null_rows": 10906,
   "records": [
     {
       "countryiso3code": "EMU",
@@ -7256,7 +7256,7 @@
       "countryiso3code": "BIH",
       "country": "Bosnia and Herzegovina",
       "date": "2025",
-      "value": 1.73592901689708
+      "value": 1.73581666666666
     },
     {
       "countryiso3code": "BIH",
@@ -21386,7 +21386,7 @@
       "countryiso3code": "GMB",
       "country": "Gambia, The",
       "date": "2025",
-      "value": 71.2893818242692
+      "value": 71.2874524190093
     },
     {
       "countryiso3code": "GMB",
@@ -34604,7 +34604,7 @@
       "countryiso3code": "LIE",
       "country": "Liechtenstein",
       "date": "2025",
-      "value": 0.831355833333333
+      "value": 0.831350079365079
     },
     {
       "countryiso3code": "LIE",
@@ -63434,7 +63434,7 @@
       "countryiso3code": "VUT",
       "country": "Vanuatu",
       "date": "2025",
-      "value": 120.324285714285
+      "value": 120.325
     },
     {
       "countryiso3code": "VUT",
@@ -63765,6 +63765,12 @@
       "country": "Vanuatu",
       "date": "1970",
       "value": 100.985000099985
+    },
+    {
+      "countryiso3code": "VEN",
+      "country": "Venezuela, RB",
+      "date": "2021",
+      "value": 2104580.83528659
     },
     {
       "countryiso3code": "VEN",
