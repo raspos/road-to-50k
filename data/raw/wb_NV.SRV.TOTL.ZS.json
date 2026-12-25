@@ -6,7 +6,7 @@
   "unit": "% of GDP",
   "url": "https://api.worldbank.org/v2/country/all/indicator/NV.SRV.TOTL.ZS?date=1970:2026&per_page=20000&format=json",
   "last_updated": "2026-12-16",
-  "collected_at": "2026-12-21T02:40:44Z",
+  "collected_at": "2026-12-25T11:07:36Z",
   "total_raw_rows": 14896,
   "non_null_rows": 10126,
   "records": [
