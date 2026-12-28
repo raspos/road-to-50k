@@ -1,0 +1,42 @@
+const {chromium}=require('playwright')
+const {pathToFileURL}=require('node:url')
+const {resolve}=require('node:path')
+const assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await chromium.launch({channel:'chrome'})
+ const url=pathToFileURL(resolve('../../BREWMENTARY-50K.html')).href
+ const errors=[]
+ try{
+  const p=await browser.newPage({viewport:{width:1280,height:800},offline:true})
+  p.on('pageerror',e=>{errors.push(e.message);console.log(e.message.slice(0,170))})
+  await p.goto(url,{waitUntil:'domcontentloaded',timeout:60000})
+  await p.waitForFunction(()=>document.querySelector('.opening video')?.currentTime>.1)
+  await p.keyboard.press('Escape')
+  await p.waitForSelector('.title-black')
+  const seek=async time=>{
+    await p.evaluate(s=>{location.hash='watch='+s},time)
+    await p.waitForFunction(s=>Math.abs(document.querySelector('.reel-media').currentTime-s)<1,time)
+  }
+  await seek(57.8)
+  await p.locator('.sparks button[aria-label^="일본"]').click()
+  await p.locator('.show-tools button').first().click()
+  await p.waitForFunction(()=>document.querySelector('audio')?.currentTime>.12)
+  await p.locator('.show-modes button').first().click()
+  await seek(131)
+  await p.waitForSelector('.cascade')
+  await p.locator('.show-modes button:last-child').click()
+  await p.waitForSelector('#japan .lab-total')
+  assert.match(await p.locator('#japan .lab-total').innerText(),/12,235/)
+  await p.evaluate(()=>{location.hash='simulate'})
+  await p.waitForSelector('#simulate .lab-inputs')
+  assert.equal(await p.locator('#simulate .lab-inputs input[type=range]').count(),5)
+  await p.locator('#simulate .lab-cases .lab-switch button').nth(4).click()
+  assert.match(await p.locator('.lab-outcome').innerText(),/2034년/)
+  await p.locator('.show-modes button:first-child').click()
+  await p.waitForSelector('.cascade')
+  await seek(317)
+  await p.waitForSelector('.reel-finish')
+  assert.deepEqual(errors,[])
+  console.log('Offline: intro, title, data, music, Japan, simulator, resume, ending passed')
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e.message.slice(0,550));process.exitCode=1})

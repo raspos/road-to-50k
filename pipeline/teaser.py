@@ -25,12 +25,12 @@ SIZE = (1920, 1080)
 # Inclusive first frame, duration in frames. All cuts come from the master.
 SHOTS = [
     (10, 39),   # Seoul, 1950
-    (133, 30),  # Seoul, 1960
-    (185, 26),  # loom, AI reenactment
-    (287, 21),  # car body
-    (347, 19),  # port
-    (483, 15),  # wafer, AI reenactment
-    (580, 30),  # Seoul, bridge lights
+    (117, 30),  # archive tool and composited dust
+    (200, 26),  # hot steel, AI
+    (265, 21),  # port, AI
+    (361, 19),  # die grid, AI
+    (464, 15),  # wafer, AI
+    (592, 30),  # Seoul, bridge lights
 ]
 BREAK_FRAMES, PLOT_FRAMES, END_FRAMES = 33, 117, 90
 MONTAGE = sum(length for _, length in SHOTS)
@@ -66,10 +66,10 @@ def title_layers(folder: Path) -> tuple[Path, Path]:
     pause = Image.new("RGB", SIZE, "#000000")
     center(pause, "그런데.", 532, sans, 103, 550, "#ffffff")
     end = Image.new("RGBA", SIZE)
-    center(end, "databrew.", 267, outfit, 49, 660, "#f3c685")
+    center(end, "databrew", 236, outfit, 42, 630, "#eee9e0")
+    center(end, "BREWMENTARY", 286, outfit, 17, 430, "#abb3b9", 6)
     center(end, "5만 달러, 그 이후", 475, serif, 148, 630, "#f7f4ed")
     center(end, "ROAD TO $50K", 634, outfit, 40, 530, "#efc58b", 10)
-    center(end, "한국은 그 선을 지킬 수 있을까.", 808, sans, 50, 430, "#e6eaf0")
     a, b = folder / "intertitle.png", folder / "title.png"
     pause.save(a)
     end.save(b)
@@ -93,13 +93,12 @@ def assemble(folder: Path):
         "[blank][right]xfade=transition=wiperight:duration=1.7:offset=0.125,"
         f"trim=end_frame={PLOT_FRAMES},setpts=PTS-STARTPTS,format=yuv420p,"
         "fade=in:nb_frames=6,fade=out:start_frame=108:nb_frames=9[chart]",
-        # The social poster supplies the defocused background behind the lockup.
-        "[3:v]scale=480:270:force_original_aspect_ratio=increase,crop=480:270,setsar=1,"
-        "gblur=sigma=21,eq=brightness=-0.035:saturation=0.82,scale=1920:1080,setsar=1[bg]",
+        # Match the feature's black title field.
+        "[3:v]scale=1920:1080,setsar=1,drawbox=c=black:t=fill[bg]",
         f"[bg][4:v]overlay=0:0,trim=end_frame={END_FRAMES},setpts=PTS-STARTPTS,"
         "format=yuv420p,fade=in:nb_frames=11,fade=out:start_frame=80:nb_frames=10[title]",
         "[history][break][chart][title]concat=n=4:v=1:a=0,fps=24,format=yuv420p[v]",
-        # Use only the master score before 25 seconds. The pause is deliberate.
+        # Use only the master score before 27 seconds. The pause is deliberate.
         "[0:a]atrim=start=6.0:end=13.5,asetpts=PTS-STARTPTS,"
         "afade=in:d=0.18,afade=out:st=7.43:d=0.07[up]",
         "anullsrc=r=48000:cl=stereo,atrim=duration=1.375[quiet]",
@@ -115,7 +114,7 @@ def assemble(folder: Path):
     subprocess.run(driver + [
         "-filter_complex", filters, "-map", "[v]", "-map", "[a]", "-t", str(TOTAL/FPS),
         "-map_metadata", "0", "-metadata",
-        "comment=Trailer. AI reenactments at 2.88–3.96 s and 5.63–6.25 s. Source film credits: "
+        "comment=Trailer. Added dust and AI reenactments at 2.88–6.25 s. Source film credits: "
         + metadata(INTRO)["format"]["tags"]["comment"], "-metadata", "title=5만 달러, 그 이후 | ROAD TO $50K · databrew",
         "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-threads", "4",
         "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_range", "tv",

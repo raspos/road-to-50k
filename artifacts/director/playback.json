@@ -1,31 +1,111 @@
 {
+  "rateAfter12s": 1,
   "events": [
     {
       "type": "waiting",
+      "track": "intro",
       "t": 0,
       "muted": true,
-      "ms": 865,
+      "ms": 938,
       "frames": 0
     },
     {
       "type": "playing",
-      "t": 0.004087,
+      "track": "intro",
+      "t": 0.003042,
       "muted": true,
-      "ms": 1658,
+      "ms": 1436,
       "frames": 4
     },
     {
       "type": "ended",
+      "track": "intro",
       "t": 30,
       "muted": true,
-      "ms": 31696,
+      "ms": 31475,
       "frames": 720
+    },
+    {
+      "type": "playing",
+      "track": "reel-media",
+      "t": 0.003171,
+      "muted": true,
+      "ms": 31488,
+      "frames": 4
+    },
+    {
+      "type": "waiting",
+      "track": "reel-media",
+      "t": 160.100212,
+      "muted": true,
+      "ms": 191626,
+      "frames": 3753
+    },
+    {
+      "type": "playing",
+      "track": "reel-media",
+      "t": 160.161178,
+      "muted": true,
+      "ms": 192679,
+      "frames": 3849
+    },
+    {
+      "type": "ended",
+      "track": "reel-media",
+      "t": 318,
+      "muted": true,
+      "ms": 350576,
+      "frames": 7632
     }
   ],
+  "chapters": [
+    "0",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7"
+  ],
+  "scenes": [
+    "0",
+    "6",
+    "9.6",
+    "25",
+    "36",
+    "45",
+    "60",
+    "64",
+    "67.6",
+    "81",
+    "96",
+    "107",
+    "110.6",
+    "123",
+    "139",
+    "146",
+    "149.6",
+    "163",
+    "176",
+    "183",
+    "190",
+    "197",
+    "208",
+    "217",
+    "220.6",
+    "230",
+    "239",
+    "248",
+    "256",
+    "266",
+    "269.6",
+    "295",
+    "300"
+  ],
   "errors": [],
-  "autoplayDenied": "skip",
+  "autoplayDenied": "interactive available",
   "deepLinks": [
-    "keep",
     "ireland",
     "future"
   ]

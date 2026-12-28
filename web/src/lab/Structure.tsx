@@ -60,8 +60,6 @@ function Comparison({report,metric,peer}:{report:Report;metric:Metric;peer:Econo
     {label:peer.name,value:peer.values[key],sub:labels[peer.group],tone:"peer",members:[]},
   ];
   return <div className="st-comparison">
-    <h3>{metric.label}</h3>
-    <p className="lab-note">{metric.description}</p>
     <div aria-live="polite" aria-atomic="true">
       {rows.map(row=><div className={"st-item st-"+row.tone} key={row.tone}>
         <div><b>{row.label}</b><small>{row.sub}</small>
@@ -74,7 +72,7 @@ function Comparison({report,metric,peer}:{report:Report;metric:Metric;peer:Econo
       </div>)}
     </div>
     <div className="st-ticks"><span>{format(axis.min,unit)}</span><span>{format(axis.max,unit)}</span></div>
-    <p className="lab-note">작은 점은 지표별 표본에 포함된 경제권입니다. 큰 점은 집단의 중앙값과 한국·선택 국가의 값입니다. 값이 같으면 점이 겹칩니다.</p>
+    <p className="lab-note">작은 점은 개별 경제권, 큰 점은 집단 중앙값과 두 나라의 값입니다. 같은 값은 겹칩니다.</p>
   </div>;
 }
 
@@ -96,8 +94,8 @@ function Annual({report,metric,peer}:{report:Report;metric:Metric;peer:Economy})
   const info=(meta.start+index)+"년 "+tracks.map(t=>t.name+" "+format(t.values[index],unit)).join(", ");
   return <div className="st-annual">
     <h3>해마다 어떻게 달라졌나</h3>
-    <p className="lab-note">{key==="fxVolatility" ? "연도별 달러 환산율 변동률(%)입니다. 10년 변동성(%p)은 이 값들의 표준편차입니다." :
-      "그래프나 조절 막대를 움직여 연도별 값을 비교하세요."}</p>
+    <p className="lab-note">{key==="fxVolatility" ? "달러 환산율의 연간 변동률(%)입니다. 변동성(%p)은 이 값들의 표준편차입니다." :
+      metric.label+" · "+meta.start+"–"+meta.end+"년"}</p>
     <div className="st-legend">
       <b>{meta.start+index}년</b>
       {tracks.map((track,i)=><span className={i ? "st-peer":"st-korea"} key={i}>
@@ -146,7 +144,7 @@ function Dashboard({report}:{report:Report}) {
   const list=Object.values(countries).sort((a,b)=>a.name.localeCompare(b.name,"ko"));
   const ordered=groups.flatMap(group=>list.filter(c=>c.group===group));
   return <>
-    <p className="lab-lead">첫 5만 달러 진입 이후 {meta.cohortYears}년 동안 한 번도 이탈하지 않은 {meta.kept}곳과 이탈을 겪은 {meta.exited}곳을 나눴습니다. 이번에는 모두 같은 {meta.start}–{meta.end}년을 비교합니다. 한국은 두 집단에서 제외했습니다.</p>
+    <p className="lab-lead">첫 진입 뒤 {meta.cohortYears}년간 5만 달러를 지킨 {meta.kept}곳과 이탈을 겪은 {meta.exited}곳을 한국과 비교합니다.</p>
     <div className="st-controls">
       <label>비교 지표
         <select value={key} onChange={e=>setKey(e.target.value)}>
@@ -162,8 +160,24 @@ function Dashboard({report}:{report:Report}) {
       </label>
     </div>
     <div className="st-grid">
-      <Comparison report={report} peer={peer} metric={metric}/>
       <Annual report={report} peer={peer} metric={metric}/>
+      <div>
+        <h3>{meta.start}–{meta.end}년 {key==="fxVolatility" ? "변동성" : "평균"}</h3>
+        <p className="lab-note">{metric.description}</p>
+        <table className="lab-metrics">
+          <thead><tr><th scope="col">비교 대상</th><th scope="col">{metric.label}</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">한국</th><td>{format(metric.korea,metric.unit)}</td></tr>
+            <tr><th scope="row">{peer.name}</th><td>{format(peer.values[key],metric.unit)}</td></tr>
+            {groups.map(group=><tr key={group}><th scope="row">{labels[group]}</th>
+              <td>{format(metric[group],metric.unit)} <small>중앙값 · {group==="kept"?metric.keptN:metric.exitedN}곳</small></td></tr>)}
+          </tbody>
+        </table>
+        <details>
+          <summary>경제권별 분포와 집단 중앙값</summary>
+          <Comparison report={report} peer={peer} metric={metric}/>
+        </details>
+      </div>
     </div>
     <details><summary>전체 {metrics.length}개 지표 비교표</summary>
       <p>{meta.start}–{meta.end}년 기준입니다. 집단은 지표별 중앙값이며 괄호에는 실제 표본 수를 적었습니다. 취업자당 GDP는 구매력평가 기준 국제달러입니다.</p>
@@ -178,7 +192,7 @@ function Dashboard({report}:{report:Report}) {
       </table>
     </details>
     <details><summary>표본 검증표 · {metric.label}</summary>
-      <p>{meta.years}개 연도 값이 전부 있는 경제권만 지표별 계산에 포함합니다. —는 계산에 필요한 자료가 부족하다는 뜻입니다.</p>
+      <p>한국은 두 집단에 포함하지 않고 따로 비교합니다. {meta.years}개 연도 값이 전부 있는 경제권만 지표별 계산에 포함합니다. —는 계산에 필요한 자료가 부족하다는 뜻입니다.</p>
       <table className="st-verify"><thead><tr><th>경제권</th><th scope="col">분류</th><th scope="col">관측 연수</th><th scope="col">{metric.key==="fxVolatility"?"표준편차":"평균"}</th></tr></thead>
         <tbody>{[countries.KOR,...ordered].map(c=>
           <tr key={c.iso3} className={c.iso3===selected?"st-current":undefined}>

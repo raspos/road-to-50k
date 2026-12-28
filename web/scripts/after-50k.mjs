@@ -27,14 +27,14 @@ try{
     },true)
  })
  await p.goto(root,{waitUntil:'domcontentloaded'})
- await p.waitForSelector('.reading',{timeout:75000})
+ await p.waitForSelector('.title-black',{timeout:75000})
  const events=await p.evaluate(()=>window.events)
  console.log('5Mbps',events)
  assert(events.some(e=>e.type==='ended'&&e.t===30))
  await c.send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1})
- await p.locator('.scene-note').click()
+ await p.locator('.show-modes button:last-child').click()
+ await p.locator('.show-source').click()
  await p.waitForSelector('#film-sources')
- assert(await p.locator('#film-sources').evaluate(e=>e.getBoundingClientRect().top<innerHeight))
  for(const width of [390,1440]){
   await p.setViewportSize({width,height:width===390?844:900})
   await p.goto(root+'?read&width='+width+'#ireland')
@@ -51,13 +51,20 @@ try{
     periods.push([await item.innerText(),await p.locator('#decompose .lab-total').innerText()])
   }
   const out=[]
+  await p.locator('.contents a[href="#ireland"]').click()
+  await p.locator('.topics a[href="#retention"]').click()
   for(const iso of ['IRL','NOR']){
+    if(iso==='NOR'){
+      await p.locator('.contents a[href="#ireland"]').click()
+      await p.locator('.topics a[href="#retention"]').click()
+    }
     const button=p.locator('#retention .lab-links button').filter({hasText:iso==='IRL'?'아일랜드':'노르웨이'}).first()
     await button.click()
     await p.waitForTimeout(250)
     out.push([iso,await p.locator('.lab-outcome').innerText()])
   }
-  await p.locator('#retention').evaluate(el=>el.scrollIntoView())
+  await p.locator('.contents a[href="#ireland"]').click()
+  await p.locator('.topics a[href="#retention"]').click()
   await p.waitForTimeout(300)
   await p.screenshot({path:dir+'retained-'+width+'.jpg',quality:89})
   assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0)

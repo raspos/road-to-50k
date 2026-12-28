@@ -1,6 +1,4 @@
-import {useState,useEffect} from 'react'
-import type {RoadTo50kDataset} from '../types'
-import type {PathData} from '../lab/model'
+import {useState} from 'react'
 import Paths from '../lab/Paths'
 import Factors from '../lab/Factors'
 import Future from '../lab/Future'
@@ -8,124 +6,149 @@ import Retention from '../lab/Retention'
 import Structure from '../lab/Structure'
 import Cases from '../lab/Cases'
 import Method from '../lab/Method'
-import Cinema from './Cinema'
-import type {IrelandData} from './Ireland'
+import Ireland from './Ireland'
+import Outlook from './Outlook'
+import Peers from './Peers'
+import Conditions from './Conditions'
+import {fmtSignedUsd,fmtUsd} from '../math'
+import {acts,pages,pageChapter,type Library} from './program'
 import {Chase,Club,Line,Portraits,Buffer} from './Chapters'
 import Korea from '../lab/Korea'
 import '../lab/lab.css'
 import './article.css'
 
-const chapters=[
- ['chase','추격','추격의 시대','1970년, 한국의 1인당 국민소득은 287달러였다. 1만 달러를 넘기까지 24년이 걸렸다. 그다음 1만 달러를 더하는 데는 11년, 다시 1만 달러를 더하는 데는 9년이 걸렸다.'],
- ['club','진입','5만 달러 클럽','3만 달러부터 5만 달러까지 싱가포르는 5년, 미국은 14년, 일본은 20년이 걸렸다. 한국이 3만 달러를 넘은 건 2014년이다. 그때부터 같은 시계를 돌리면 어떤 차이가 보일까.'],
- ['line','이탈','5만 달러를 찍고 내려온 나라들','2011년 미국과 일본, 캐나다가 나란히 5만 달러를 넘었다. 세 나라의 차이는 700달러도 되지 않았다. 14년 뒤 가장 높은 미국과 가장 낮은 일본 사이에 5만 달러 이상의 간격이 벌어졌다.'],
- ['keep','유지','5만 달러를 넘어선 나라들','2009년 아일랜드의 1인당 국민소득은 17.99%, 노르웨이는 16.73% 줄었다. 노르웨이는 8만 달러를 지켰다. 아일랜드는 5만 달러 아래로 내려갔지만, 다시 돌아와 10년 연속 그 선을 지켰다.'],
- ['conditions','조건','5만 달러의 조건','2022년 한국의 실질 경제는 성장했다. 그런데 1인당 국민소득은 달러로 2,644달러 줄었다. 무엇이 성장을 지웠고, 다시 올라선 뒤에는 무엇이 소득을 지탱할까.'],
- ['future','미래','대한민국의 미래','한국은 언제 선을 넘을까. 그 이듬해 달러당 원화 환율이 10% 오르면 어떻게 될까. 다섯 변수를 바꿔 첫 진입과 이탈, 회복을 직접 계산해 보자.']
-]
-const images=['seoul84','port','digital','ship','exports','river']
-function Heading({n}:{n:number}){
- const [, ,title,lead]=chapters[n-1]
- return <div className={'chapter-heading hd'+n}>
-   <img src={'./edition/photos/'+images[n-1]+'.webp'} alt="" loading="lazy"/>
-   <div className="lab-wrap"><span className="folio">CHAPTER　0{n}</span><h2>{title}</h2><p>{lead}</p></div>
- </div>
-}
-async function get<T,>(url:string):Promise<T>{
- const res=await fetch(url)
- if(!res.ok)throw Error(url)
- return res.json()
-}
-async function read(){
- const [ireland,db,dataset]=await Promise.all([get<IrelandData>('./edition/ireland.json'),get<PathData>('./edition/paths.json'),get<RoadTo50kDataset>('./data/road_to_50k_data.json')])
- const list=Object.values(db.countries).sort((a,b)=>a.name.localeCompare(b.name,'ko'))
- const eligible=list.filter(c=>dataset.formula.countries[c.iso3]?.available_years.length>=2)
- if(db.meta.endYear!==dataset.simulator.base_year||db.countries.KOR.latest!==dataset.simulator.base_values.gni_pc_usd||db.meta.gni.collected_at!==dataset.metadata.sources['NY.GNP.MKTP.CD'].collected_at)throw Error('자료의 기준 시점 불일치')
- return {db,list,eligible,dataset,ireland}
-}
-type Props={replay:()=>void;audible:boolean;sound:(enabled:boolean)=>void}
-export default function Article(props:Props){
- const [data,setData]=useState<Awaited<ReturnType<typeof read>>>()
- const [error,setError]=useState(false)
- useEffect(()=>{read().then(setData).catch(()=>setError(true))},[])
- if(!data)return <div role="status" className="loading">{error?<button onClick={()=>location.reload()}>자료를 불러오지 못했습니다. 다시 시도</button>:'자료를 불러오는 중…'}</div>
- return <Story {...props} {...data}/>
+function Income({data}:{data:Library}){
+ const ids=['KOR','JPN','IRL']
+ const {countries}=data.dataset.formula
+ const years=countries.KOR.available_years.filter(y=>ids.every(id=>countries[id].series[y]))
+ const [index,setIndex]=useState(years.length-1)
+ const year=years[index]
+ return <>
+  <h1>국내에서 만든 가치, 거주자에게 돌아간 소득</h1>
+  <div className="lab-row">
+   <h3>{year}년</h3>
+   <p className="lab-note">1인당 명목 금액 · 미 달러</p>
+  </div>
+  <table aria-label={year+'년 한국·일본·아일랜드의 1인당 GDP와 GNI'}>
+   <thead><tr><th scope="col">국가</th><th scope="col">GDP</th><th scope="col">GNI</th><th scope="col">GNI − GDP</th></tr></thead>
+   <tbody>{ids.map(id=>{
+    const row=countries[id].series[year]
+    const gdp=row.gdp_lcu/row.pop/row.fx_lcu_per_usd
+    const gni=row.gni_pc_usd
+    return <tr key={id}>
+     <th scope="row">{data.db.countries[id].name}</th>
+     <td>{fmtUsd(gdp)}</td><td>{fmtUsd(gni)}</td>
+     <td style={{color:gni>=gdp?'var(--aqua)':'var(--coral)'}}>{fmtSignedUsd(gni-gdp)}</td>
+    </tr>
+   })}</tbody>
+  </table>
+  <div className="lab-cursor">
+   <button aria-label="이전 연도" disabled={index===0} onClick={()=>setIndex(index-1)}>←</button>
+   <input type="range" aria-label="GDP와 GNI 비교 연도" aria-valuetext={year+'년'} min={years[0]} max={years.at(-1)} value={year}
+    onChange={e=>setIndex(years.indexOf(+e.target.value))}/>
+   <button aria-label="다음 연도" disabled={index===years.length-1} onClick={()=>setIndex(index+1)}>→</button>
+  </div>
+  <p className="lab-note">두 금액의 차이는 해외에서 받은 임금·이자·배당 등에서 해외로 지급한 몫을 뺀 값입니다.</p>
+  <details>
+   <summary>국외 순수취 본원소득과 계산 방법</summary>
+   <p>국내에서 생산한 부가가치인 GDP에 국외 순수취 본원소득을 더하면 거주자에게 귀속되는 소득인 GNI가 됩니다. 거주자에는 기업과 정부도 포함됩니다.</p>
+   <p>세계은행의 자국통화 GDP와 GNI를 같은 인구와 환산율로 나눴습니다. 자국통화 GNI를 당해 미 달러 GNI로 나눈 값이 환산율입니다. 각 금액은 반올림 전 값으로 계산했습니다.</p>
+   <div className="lab-links">
+    <a href="https://data.worldbank.org/indicator/NY.GDP.MKTP.CN">명목 GDP</a>
+    <a href="https://data.worldbank.org/indicator/NY.GNP.MKTP.CN">자국통화 GNI</a>
+    <a href="https://data.worldbank.org/indicator/NY.GNP.MKTP.CD">달러 GNI</a>
+    <a href="https://data.worldbank.org/indicator/SP.POP.TOTL">총인구</a>
+   </div>
+  </details>
+ </>
 }
 
-function jump(id:string){
- if(location.hash!=='#'+id)history.pushState(null,'','#'+id)
- requestAnimationFrame(()=>document.getElementById(id)?.scrollIntoView())
-}
-function Story({db,ireland,list,eligible,dataset,replay,audible,sound}:Props&Awaited<ReturnType<typeof read>>){
- const [selected,setIso]=useState('KOR'),[compare,setCompare]=useState('JPN'),[focus,setFocus]=useState('IRL')
+type Props={data:Library;page:string;go:(id:string)=>void;replay:()=>void;play:(at:number)=>void}
+export default function Article({data,page,go,replay,play}:Props){
+ const {db,dataset,list,eligible,ireland}=data
+ const [selected,setIso]=useState('KOR'),[comparison,setCompare]=useState({iso:'JPN',n:0}),[focus,setFocus]=useState('IRL')
  const [example,setExample]=useState<{value?:number;n:number}>({n:0})
- const [active,setActive]=useState('chase')
- useEffect(()=>{
-   const sections=Array.from(document.querySelectorAll<HTMLElement>('.journal article, #credits'))
-   const update=()=>setActive(sections.filter(e=>e.getBoundingClientRect().top<=innerHeight*.39).at(-1)?.id??'chase')
-   window.addEventListener('scroll',update,{passive:true})
-   const watch=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in-frame');watch.unobserve(e.target)}}),{threshold:.12})
-   document.querySelectorAll('.first-chart,.club-time,.chapter-heading,.panorama').forEach(el=>watch.observe(el))
-   document.fonts.ready.then(()=>{if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();update()})
-   return ()=>{watch.disconnect();window.removeEventListener('scroll',update)}
- },[])
- const factors=(id:string)=>{setIso(id);jump('decompose')}
- return <main className="lab journal">
-  <nav aria-label="장 이동" className="contents"><div className="lab-wrap">
-    <a className="brand" href="#title">databrew<span>.</span></a>
-    {chapters.map(([id,name,title],i)=><a key={id} href={'#'+id} aria-label={'제'+(i+1)+'장 '+title} aria-current={active===id?'location':undefined}><span>0{i+1}</span>{name}</a>)}
-    <a href="#credits">출처</a>
+ const factors=(id:string)=>{setIso(id);go('decompose')}
+ const compare=(iso:string)=>{setCompare(prev=>({iso,n:prev.n+1}));go('paths')}
+ const chapter=pageChapter(page)
+ const tabs=pages[chapter-1]||[]
+ const slot=pages.flat().findIndex(([key])=>key===page)
+ const next=pages.flat()[slot+1]
+ return <main className="lab journal hands-on" onClick={e=>{
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+    const link=(e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]')
+    const id=link?.hash.slice(1)
+    if(!id||id==='title')return
+    e.preventDefault()
+    go(id)
+  }}>
+  <nav className="contents" aria-label="장 이동"><div className="lab-wrap">
+   {acts.slice(1,7).map(({label,title},i)=><a key={i} href={'#'+pages[i][0][0]} aria-current={chapter===i+1?'location':undefined} aria-label={'제'+(i+1)+'장 '+title}><span>0{i+1}</span>{label}</a>)}
   </div></nav>
-  <article id="chase"><Heading n={1}/><div className="lab-wrap section-body"><Chase db={db} list={list}/></div></article>
-  <article id="club"><Heading n={2}/><div className="lab-wrap section-body">
-    <Club list={list} choose={id=>{setCompare(id);jump('paths')}}/>
-    <div id="paths"><Paths key={compare} comparison={compare} list={list} eligible={eligible} chooseFactors={factors}/></div>
-  </div></article>
-  <article id="line"><Heading n={3}/><div className="lab-wrap section-body">
-    <Line db={db} factors={factors}/>
-    <Cases list={list} dataset={dataset} select={factors}/>
-  </div></article>
-  <article id="keep"><Heading n={4}/>
-    <div className="lab-wrap section-body"><Buffer db={db}/></div>
-    <Portraits report={ireland} factors={()=>factors('IRL')} db={db} choose={id=>{setFocus(id);jump('retention')}}/>
-    <div className="lab-wrap section-body">
-     <div id="retention"><Retention key={focus} initial={focus} onTry={value=>{setExample({value,n:example.n+1});jump('simulate')}}/></div>
-     <div className="interlude"><span className="folio">2013 — 2022</span><h2>성장률이 비슷해도<br/>한 사람이 만드는 가치는 달랐다</h2>
-     <p>두 집단의 실질 성장률 중앙값은 2.11%와 2.08%였다. 취업자 한 명이 만든 부가가치는 무이탈 집단이 16만 국제달러, 이탈 집단은 12만 국제달러였다. 한국은 9만 국제달러였다.</p>
-     <p>같은 10년을 비교했지만 일부 국가의 이탈은 그보다 앞선다. 두 집단의 차이만으로 이탈한 이유를 단정할 수 없다.</p></div>
-     <div id="structure"><Structure/></div>
-     <p className="lab-note">스위스는 1995년 5만 달러를 넘고 1997년 이탈했다. 2003년 회복해 2025년 11만629달러로 올라섰지만 이 표에서는 여전히 이탈 집단이다. <a href="./edition/retention.md">전체 분석 읽기</a></p>
+  {tabs.length>1&&<div className="topics lab-wrap">{tabs.map(([key,label])=><a href={'#'+key} aria-current={page===key?'page':undefined} key={key}>{label}</a>)}</div>}
+  <div className="chapter-live">
+   <article className="lab-wrap" hidden={page!=='chase'} id="chase"><Chase db={db} list={list}/></article>
+   <article className="lab-wrap" hidden={page!=='outlook'} id="outlook"><Outlook data={data}/></article>
+   <article className="lab-wrap" hidden={page!=='income'} id="income"><Income data={data}/></article>
+   <article className="lab-wrap" hidden={page!=='peers'} id="peers"><Peers data={data} compare={compare}/></article>
+   <article className="lab-wrap" hidden={page!=='line'} id="line"><Line db={db} factors={factors}/></article>
+   <article className="lab-wrap" hidden={page!=='paths'} id="paths"><Paths key={comparison.n} comparison={comparison.iso} list={list} eligible={eligible} chooseFactors={factors}/></article>
+   <article className="lab-wrap" hidden={page!=='club'} id="club"><Club list={list} choose={compare}/></article>
+   <article className="lab-wrap" hidden={page!=='examples'} id="examples"><Cases list={list} dataset={dataset} select={factors}/></article>
+   <article className="lab-wrap" hidden={page!=='japan'} id="japan">
+    <Factors list={eligible} countries={dataset.formula.countries} selected="JPN" choose={id=>{if(id!=='JPN')factors(id)}}/>
+    <div className="lab-links">
+     <button onClick={()=>factors('KOR')}>한국의 2021~2022년과 비교하기 →</button>
+     <a href="./edition/cohort.md">일본의 기여액 검증</a>
     </div>
-  </article>
-  <article id="conditions"><Heading n={5}/>
-   <div className="lab-wrap section-body">
-    <div id="decompose"><span className="folio">PART A　·　도달</span>
-     <Factors list={eligible} countries={dataset.formula.countries} selected={selected} choose={setIso} key={selected}/>
-     {selected!=='KOR'&&<button className="lab-link" onClick={()=>factors('KOR')}>한국의 2021~2022년으로 돌아가기</button>}
-    </div>
-    <div id="korea"><span className="folio">PART B　·　유지</span><Korea sim={dataset.simulator}/></div>
-   </div>
-  </article>
-  <article id="future"><Heading n={6}/>
-   <div className="lab-wrap section-body" id="simulate"><Future key={example.n} sim={dataset.simulator} korea={db.countries.KOR} example={example.value}/></div>
-  </article>
-  <div className="lab-wrap"><div className="interlude closing"><span className="folio">EPILOGUE</span><h2>우리는 더 잘살게 될까</h2>
+   </article>
+   <article className="lab-wrap" hidden={page!=='decompose'} id="decompose">
+    <Factors list={eligible} countries={dataset.formula.countries} selected={selected} choose={setIso} key={selected}/>
+    {selected!=='KOR'&&<button className="lab-link" onClick={()=>factors('KOR')}>한국의 2021~2022년으로 돌아가기</button>}
+   </article>
+   <article hidden={page!=='ireland'}><Ireland report={ireland} country={db.countries.IRL} factors={()=>factors('IRL')}/></article>
+   <article hidden={page!=='keep'} id="keep"><Portraits report={ireland} factors={()=>factors('IRL')} db={db} choose={id=>{setFocus(id);go('retention')}}/></article>
+   <article className="lab-wrap" hidden={page!=='buffer'} id="buffer"><Buffer db={db}/></article>
+   <article className="lab-wrap" hidden={page!=='retention'} id="retention"><Retention key={focus} initial={focus} onTry={value=>{setExample({value,n:example.n+1});go('simulate')}}/></article>
+   <article className="lab-wrap" hidden={page!=='structure'} id="structure"><Structure/>
+    <details><summary>생산성과 소득 유지의 관계</summary><p>2013~2022년 두 집단의 실질 성장률 중앙값은 2.11%와 2.08%였다. 취업자 한 명이 만든 가치는 무이탈 집단 16만 국제달러, 이탈 집단 12만 국제달러, 한국 9만 국제달러였다. 이탈 시기가 서로 달라 인과관계는 알 수 없다. <a href="./edition/retention.md">분석 읽기</a></p></details>
+   </article>
+   <article className="lab-wrap" hidden={page!=='conditions'} id="conditions"><Conditions data={data}/></article>
+   <article className="lab-wrap" hidden={page!=='korea'} id="korea"><Korea sim={dataset.simulator}/></article>
+   <article className="lab-wrap" hidden={page!=='simulate'} id="simulate">
+    <Future key={example.n} sim={dataset.simulator} korea={db.countries.KOR} example={example.value}/>
+    <details><summary>가계의 살림도 나아졌을까</summary>
    <p>달러 소득이 줄었던 2022년, 한국 가계의 실질 순처분가능소득은 전년보다 1.21% 늘었다. 물가를 반영해 가계와 가계에 봉사하는 비영리단체 전체가 소비하거나 저축할 수 있는 소득을 합친 값이다. 한 사람의 몫이나 집집마다 겪는 차이까지 보여주지는 않는다.</p>
    <a href="https://sdmx.oecd.org/public/rest/data/OECD.SDD.NAD,DSD_NAAG@DF_NAAG_V,1.0/A.KOR.B6N_R_PPP_P31S14_GR.PC.NAAG_V?startPeriod=2022&amp;endPeriod=2022">OECD 가계소득 통계</a>　<a href="./analysis.html#illusion">가계와 물가 살펴보기 →</a>
-  </div></div>
-  <div id="end"><Cinema audible={audible} sound={sound} leave={()=>jump('credits')}/></div>
-  <footer id="credits" className="lab-wrap section-body">
+
+    </details>
+   </article>
+  </div>
+  {chapter>0&&<div className="lab-wrap next-topic">
+    <button className="lab-link" onClick={()=>play(acts[chapter].at)}>▷ 이 장 처음부터</button>
+    {next?<a href={'#'+next[0]}>{next[1]} →</a>:<button className="lab-link" onClick={()=>play(acts.at(-1)!.at)}>에필로그 보기 →</button>}
+  </div>}
+  <footer id="credits" hidden={chapter!==0} className="lab-wrap section-body">
    <div className="colophon"><b>databrew<span>.</span></b><p>5만 달러, 그 이후</p><span>ROAD TO $50K</span>
     <div><button className="lab-link" onClick={replay}>인트로 다시 보기</button>　<a href="#chase">첫 장으로</a>　<a href="./analysis.html#race">기존 심화 분석</a></div>
    </div>
-   <Method meta={db.meta}/>
+   <details><summary>자료와 계산 방법</summary>
+    <div className="lab-links">
+     <a href="./edition/outlook.md">정부 전망과 달성 환율</a>
+     <a href="./edition/cohort.md">비교국 13개국과 일본의 소득 분해</a>
+     <a href="./edition/conditions.md">한국과 비교국의 경제 구조</a>
+     <a href="./edition/script.md">내레이션 원고</a>
+    </div>
+    <Method meta={db.meta}/>
+   </details>
    <section id="film-sources" className="film-sources">
-    <h3>인트로에 쓰인 영상</h3>
-    <p><b>기록영상</b>　처음 7초는 미 육군 통신대가 촬영한 1950년 10월 전쟁 중 서울의 폐허와 1960년 8월 서울 주택 건설 현장입니다.</p>
-    <p><b>AI 재현</b>　방직공장(7.00~10.42초)과 반도체 웨이퍼 이송(17.58~20.83초)은 Runway로 만든 장면입니다. 특정 인물이나 사업장을 묘사하지 않습니다.</p>
-    <p><b>자료화면</b>　용광로·자동차 조립·항구는 촬영 국가와 시기를 특정할 수 없는 산업 영상입니다. 도심과 한강은 서울에서 촬영했습니다.</p>
-    <p lang="en">U.S. Army Signal Corps · 111-ADC-8403, 111-LC-44092<br/>Courtesy: National Archives and Records Administration</p>
-    <div className="lab-links"><a href="./edition/intro.md">장면별 출처와 시각</a><a href="./edition/film-credits.txt">원작자와 이용 조건</a><a href="#title">타이틀로 돌아가기 ↑</a></div>
+    <h3>영상과 음악</h3>
+    <p><b>기록영상</b>　첫 6.25초는 미 육군 통신대가 촬영한 1950년 10월 전쟁 중 서울입니다. 손에서 흩어지는 먼지는 합성했습니다.</p>
+    <p><b>AI 재현</b>　6.25~22.75초의 제철소, 수출항, 반도체와 교차로는 Runway로 재현했습니다. 실제 사업장이나 도로의 기록은 아닙니다.</p>
+    <p><b>자료화면</b>　마지막 장면은 김주언 작가가 촬영한 서울 한강의 저녁입니다.</p>
+    <p><b>본편</b>　서울의 도로와 한강, 항구, 전자기판은 실제 촬영 영상입니다. 특정 과거 연도의 현장을 뜻하지 않습니다. 시간에 맞춰 나타나는 선과 막대는 본문 데이터에서 직접 그립니다. 음악은 Sound로 제작한 연주곡입니다.</p>
+    <p lang="en">U.S. Army Signal Corps · 111-ADC-8403<br/>Courtesy: National Archives and Records Administration</p>
+    <div className="lab-links"><a href="./edition/intro.md">장면별 출처와 시각</a><a href="./edition/clips.md">본편 자료화면</a><a href="./edition/film-credits.txt">원작자와 이용 조건</a><a href="#title">타이틀로 돌아가기 ↑</a></div>
    </section>
    <div className="lab-footer"><span>databrew · ROAD TO $50K</span><div>{[['race','소득 레이스'],['dna','산업 구조'],['simulator','목표 조건 역산'],['illusion','생활 수준']].map(([id,label])=><a key={id} href={'./analysis.html#'+id}>{label}</a>)}</div></div>
   </footer>

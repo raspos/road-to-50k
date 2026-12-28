@@ -10,22 +10,30 @@ const examples=[
 ] as const
 
 export default function Cases({list,dataset,select}:{list:PathCountry[];dataset:RoadTo50kDataset;select:(iso:string)=>void}){
- return <details className="country-studies">
-  <summary>본편 네 나라의 소득과 산업 구조</summary>
-  <p>2011년에 진입한 미국·일본·캐나다와 2008년에 진입한 핀란드를 같은 기간으로 비교했다. 2011~2025년 1인당 명목 GNI 증감 중 실질 생산과 환율 두 항목의 기여액을 골랐다. 각 항목의 원인은 이 계산으로 알 수 없다.</p>
+ return <div className="country-studies">
+  <h1>네 나라의 소득과 산업 구조</h1>
+  <p className="lab-note">2011~2025년 1인당 명목 GNI · 미 달러</p>
   {examples.map(([id,name,title,desc,industry,services])=>{
     const country=list.find(c=>c.iso3===id)!
     const rows=dataset.formula.countries[id].series
     const v=decomposeGniChange(rows[2011],rows[2025])
-    return <section key={id}>
-      <h3>{name}　{title}</h3>
+    return <details key={id}>
+      <summary>{name}　{title}</summary>
       <p>{desc}</p>
       <p className="lab-note">첫 진입 {country.first50}년 {fmtUsd(country.entry)} · 최고 {country.peakYear}년 {fmtUsd(country.peak)} · 2025년 {fmtUsd(country.latest)}<br/>
       2011~2025년 실질 GDP 기여 {fmtSignedUsd(v.factors[0].usd_change)} · 환율 기여 {fmtSignedUsd(v.factors[4].usd_change)}<br/>
       2022년 GDP 중 제조업 {industry}% · 서비스업 {services}%</p>
       <button className="lab-link" onClick={()=>select(id)}>{name}의 다섯 요인 살펴보기</button>
-    </section>
+    </details>
   })}
-  <p className="lab-note">자료　세계은행 WDI · <a href="https://data.worldbank.org/indicator/NV.IND.MANF.ZS">제조업 부가가치</a> · <a href="https://data.worldbank.org/indicator/NV.SRV.TOTL.ZS">서비스업 부가가치</a>. 산업 비중은 공통 관측 연도의 참고값이다.</p>
- </details>
+  <details>
+   <summary>비교 기준과 출처</summary>
+   <p>미국·일본·캐나다는 2011년에, 핀란드는 2008년에 처음 5만 달러에 도달했다. 핀란드는 13개 비교국 밖에서 여러 차례 이탈한 사례다. 네 나라 모두 2011~2025년을 기준으로 실질 생산과 환율의 기여액을 비교했다. 산업 비중은 2022년 수치이며 소득 변동의 원인으로 단정할 수 없다.</p>
+   <div className="lab-links">
+    <a href="https://data.worldbank.org/indicator/NY.GNP.MKTP.CD">세계은행 명목 GNI</a>
+    <a href="https://data.worldbank.org/indicator/NV.IND.MANF.ZS">제조업 부가가치</a>
+    <a href="https://data.worldbank.org/indicator/NV.SRV.TOTL.ZS">서비스업 부가가치</a>
+   </div>
+  </details>
+ </div>
 }

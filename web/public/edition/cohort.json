@@ -1,0 +1,214 @@
+{
+  "startYear": 1970,
+  "endYear": 2025,
+  "thresholdUSD": 50000,
+  "source": {
+    "gni": {
+      "url": "https://api.worldbank.org/v2/country/all/indicator/NY.GNP.MKTP.CD?date=1970:2026&per_page=20000&format=json",
+      "collected_at": "2026-12-25T11:07:36Z",
+      "last_updated": "2026-12-16"
+    },
+    "population": {
+      "url": "https://api.worldbank.org/v2/country/all/indicator/SP.POP.TOTL?date=1970:2026&per_page=20000&format=json",
+      "collected_at": "2026-12-25T11:07:36Z",
+      "last_updated": "2026-12-16"
+    }
+  },
+  "peers": [
+    "USA",
+    "JPN",
+    "DEU",
+    "GBR",
+    "FRA",
+    "ITA",
+    "CHE",
+    "SGP",
+    "IRL",
+    "DNK",
+    "NLD",
+    "AUS",
+    "CAN"
+  ],
+  "entered": [
+    "CHE",
+    "DNK",
+    "IRL",
+    "NLD",
+    "AUS",
+    "USA",
+    "JPN",
+    "SGP",
+    "CAN",
+    "DEU",
+    "GBR"
+  ],
+  "exited": [
+    "CHE",
+    "IRL",
+    "NLD",
+    "AUS",
+    "JPN",
+    "CAN",
+    "DEU"
+  ],
+  "below": [
+    "FRA",
+    "ITA"
+  ],
+  "countries": {
+    "CHE": {
+      "name": "스위스",
+      "first50": 1995,
+      "entry": 51977.09,
+      "firstExit": 1997,
+      "lowYear": 2001,
+      "low": 41631.38,
+      "reentry": 2003,
+      "latestYear": 2025,
+      "latest": 110628.71,
+      "consecutiveYears": 23
+    },
+    "DNK": {
+      "name": "덴마크",
+      "first50": 2006,
+      "entry": 52749.32,
+      "firstExit": null,
+      "lowYear": 2015,
+      "low": 54731.66,
+      "reentry": null,
+      "latestYear": 2025,
+      "latest": 80347.65,
+      "consecutiveYears": 20
+    },
+    "IRL": {
+      "name": "아일랜드",
+      "first50": 2007,
+      "entry": 53080.12,
+      "firstExit": 2009,
+      "lowYear": 2012,
+      "low": 39955.49,
+      "reentry": 2016,
+      "latestYear": 2025,
+      "latest": 88743.17,
+      "consecutiveYears": 10
+    },
+    "NLD": {
+      "name": "네덜란드",
+      "first50": 2007,
+      "entry": 51461.48,
+      "firstExit": 2015,
+      "lowYear": 2015,
+      "low": 45138.78,
+      "reentry": 2018,
+      "latestYear": 2025,
+      "latest": 71953.72,
+      "consecutiveYears": 8
+    },
+    "AUS": {
+      "name": "호주",
+      "first50": 2010,
+      "entry": 50365.55,
+      "firstExit": 2016,
+      "lowYear": 2016,
+      "low": 49121.36,
+      "reentry": 2017,
+      "latestYear": 2025,
+      "latest": 63551.47,
+      "consecutiveYears": 9
+    },
+    "USA": {
+      "name": "미국",
+      "first50": 2011,
+      "entry": 50865.78,
+      "firstExit": null,
+      "lowYear": 2012,
+      "low": 52937.42,
+      "reentry": null,
+      "latestYear": 2025,
+      "latest": 89887.28,
+      "consecutiveYears": 15
+    },
+    "JPN": {
+      "name": "일본",
+      "first50": 2011,
+      "entry": 50540.45,
+      "firstExit": 2013,
+      "lowYear": 2024,
+      "low": 35854.22,
+      "reentry": null,
+      "latestYear": 2025,
+      "latest": 38305.12,
+      "consecutiveYears": 0
+    },
+    "SGP": {
+      "name": "싱가포르",
+      "first50": 2011,
+      "entry": 52039.67,
+      "firstExit": null,
+      "lowYear": 2015,
+      "low": 51848.75,
+      "reentry": null,
+      "latestYear": 2025,
+      "latest": 82117.99,
+      "consecutiveYears": 15
+    },
+    "CAN": {
+      "name": "캐나다",
+      "first50": 2011,
+      "entry": 51237.44,
+      "firstExit": 2015,
+      "lowYear": 2016,
+      "low": 41797.13,
+      "reentry": 2021,
+      "latestYear": 2025,
+      "latest": 55013.74,
+      "consecutiveYears": 5
+    },
+    "DEU": {
+      "name": "독일",
+      "first50": 2018,
+      "entry": 50840.21,
+      "firstExit": 2019,
+      "lowYear": 2020,
+      "low": 48598.95,
+      "reentry": 2021,
+      "latestYear": 2025,
+      "latest": 62661.81,
+      "consecutiveYears": 5
+    },
+    "GBR": {
+      "name": "영국",
+      "first50": 2024,
+      "entry": 52750.22,
+      "firstExit": null,
+      "lowYear": 2025,
+      "low": 57009.71,
+      "reentry": null,
+      "latestYear": 2025,
+      "latest": 57009.71,
+      "consecutiveYears": 2
+    }
+  },
+  "world": {
+    "observed": 209,
+    "entered": 32,
+    "exited": 19
+  },
+  "japan": {
+    "startYear": 2011,
+    "endYear": 2025,
+    "start": 50540.45064585467,
+    "end": 38305.11786180033,
+    "fxStart": 79.80701983218923,
+    "fxEnd": 149.6579268909511,
+    "contributions": {
+      "real_gdp": 4963.4646072937085,
+      "deflator": 7441.216407926864,
+      "nfi": 1543.1491799452424,
+      "pop": 1569.7793439047323,
+      "fx": -27752.942323124887
+    },
+    "difference": -12235.332784054335,
+    "residual": 5.4569682106375694e-12
+  }
+}

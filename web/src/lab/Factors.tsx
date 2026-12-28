@@ -20,6 +20,7 @@ export default function Factors({list, countries, selected, choose}: {
   const peak = name.peakYear;
   const startYear = peak != null && peak < latest && years.includes(peak) ? peak : years[Math.max(0,years.length-6)];
   const [[start,end], setPeriod] = useState(
+    selected==="JPN" && years.includes(2011) && years.includes(2025) ? [2011,2025] :
     selected==="KOR" && years.includes(2021) && years.includes(2022) ? [2021,2022] :
     selected==="IRL" && years.includes(2015) && years.includes(2016) ? [2015,2016] :
     [startYear,latest]);
@@ -28,14 +29,15 @@ export default function Factors({list, countries, selected, choose}: {
   const bars = result.factors;
   const max = Math.max(...bars.map(f=>Math.abs(f.usd_change)), 1);
   const fixedFx = result.end_gni_pc * final.fx_lcu_per_usd / base.fx_lcu_per_usd;
-  const periods = selected === "KOR" ? [[2014,2021],[2021,2022],[2021,latest]] :
+  const periods = selected === "JPN" ? [[2011,2013],[2011,2024],[2011,2025]] :
+    selected === "KOR" ? [[2014,2021],[2021,2022],[2021,latest]] :
     selected === "IRL" ? [[2008,2009],[2014,2015],[2015,2016],[2016,latest]] :
     [[years[0],latest],[years[Math.max(0,years.length-11)],latest],[startYear,latest]];
   const pctFx = (final.fx_lcu_per_usd/base.fx_lcu_per_usd - 1) * 100;
   const fx = (value:number) => value.toLocaleString("ko-KR",{maximumSignificantDigits:6});
   return <>
     <h1>무엇이 소득을 바꿨을까</h1>
-    <p className="lab-lead">두 해의 1인당 명목 GNI 차이를 다섯 요인으로 나눴습니다. 각 금액은 회계적 기여분입니다. 인과관계는 추정하지 않습니다.</p>
+    <p className="lab-lead">두 해의 1인당 명목 GNI 차이를 다섯 요인의 기여액으로 나눴습니다.</p>
     <div className="lab-pair">
       <div className="lab-period">
         <CountryPicker list={list} selected={name} label="분해 국가" choose={choose}/>
@@ -69,18 +71,21 @@ export default function Factors({list, countries, selected, choose}: {
               <td>{fmtSignedUsd(f.usd_change)}</td>
             </tr>)}</tbody>
         </table>
-        <p className="lab-note">기여액을 각각 반올림하면 합계와 순변화가 다를 수 있습니다.</p>
+        <p className="lab-note">각 기여액은 달러 단위로 반올림했습니다.</p>
       </div>
       <div className="lab-insight">
-        <h2>환산율이 그대로였다면</h2>
-        <p>{name.name}의 달러당 자국통화 환산율은 {start}년 {fx(base.fx_lcu_per_usd)}에서 {end}년 {fx(final.fx_lcu_per_usd)}로 변했습니다. 두 해의 변동률은 {fmtPct(pctFx,2,true)}입니다.</p>
-        <p>{end}년 자국통화 소득을 {start}년 환산율로 바꿔 계산하면 1인당 <strong>{fmtUsd(fixedFx)}</strong>입니다. 실제 관측값과의 차이는 {fmtSignedUsd(fixedFx-result.end_gni_pc)}입니다.</p>
-        <p className="lab-note">환산율만 바꾼 가정입니다. 다섯 요인의 변화를 동시에 배분한 표의 환산율 기여액과 다를 수 있습니다.</p>
-        <p className="lab-note">필수 자료가 갖춰진 {list.length}개 국가·경제권에서 두 관측 연도를 선택할 수 있습니다.</p>
+        <h2>{start}년 환율을 적용하면</h2>
+        <p>{end}년 {name.name}의 1인당 GNI는 <strong>{fmtUsd(fixedFx)}</strong>로, 실제와의 차이는 {fmtSignedUsd(fixedFx-result.end_gni_pc)}입니다.</p>
+        <details>
+          <summary>환산율 변동과 계산 조건</summary>
+          <p>1달러당 자국통화는 {start}년 {fx(base.fx_lcu_per_usd)}에서 {end}년 {fx(final.fx_lcu_per_usd)}로 {fmtPct(pctFx,2,true)} 변했습니다.</p>
+          <p>{end}년의 자국통화 소득을 그대로 두고 환산율만 바꿨습니다. 다섯 요인을 동시에 고려한 표의 환산율 기여액과 다를 수 있습니다.</p>
+        </details>
       </div>
     </div>
     <details>
       <summary>산식과 기여율 검산</summary>
+      <p>자료가 갖춰진 {list.length}개 국가·경제권에서 두 해를 비교할 수 있습니다. 기여액은 회계적으로 나눈 값으로 인과관계를 뜻하지 않습니다. 각 항목을 반올림한 합계와 순변화는 다를 수 있습니다.</p>
       <p>1인당 명목 GNI = 실질 GDP × (GDP 디플레이터 ÷ 100) × (명목 GNI ÷ 명목 GDP) ÷ (인구 × 달러 환산율)</p>
       <p>두 소득의 로그평균에 각 항의 로그 변화량을 곱합니다. 분모 항에는 음의 부호를 붙입니다. 기여율은 기여액을 순변화로 나눕니다. 순변화가 1센트 미만이면 생략합니다.</p>
       <table>

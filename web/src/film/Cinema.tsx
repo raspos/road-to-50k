@@ -10,10 +10,9 @@ export function Icon({name}:{name:keyof typeof icons}){
  return <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden><path d={icons[name]}/></svg>
 }
 // Fixed portrait framing per cut. Boundaries are 24 fps master frames in pipeline/intro.py.
-const focusCuts=[[60,43],[98,58],[130,50],[168,37],[250,42],[280,63],
-                 [320,48],[376,43],[422,50],[500,50],[720,60]]
+const focusCuts=[[72,45],[111,58],[150,51],[228,51],[325,61],[400,50],[481,50],[546,50],[720,60]]
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-export default function Cinema({intro=false,leave,audible,sound,prepare}:{intro?:boolean;prepare?:()=>void;leave:()=>void;audible:boolean;sound:(enabled:boolean)=>void}){
+export default function Cinema({intro=false,leave,audible,sound,prepare,explore}:{explore?:()=>void;intro?:boolean;prepare?:()=>void;leave:()=>void;audible:boolean;sound:(enabled:boolean)=>void}){
  const video=useRef<HTMLVideoElement>(null)
  const [show,setShow]=useState(false),[stopped,setStopped]=useState(reduce.matches)
  const [finished,setFinished]=useState(false),[failed,setFailed]=useState(false)
@@ -74,7 +73,7 @@ export default function Cinema({intro=false,leave,audible,sound,prepare}:{intro?
    onPointerMove={e=>{if(e.pointerType==='mouse'&&(e.movementX||e.movementY))reveal()}} onPointerDown={reveal} onFocus={reveal}>
    <video key={file} ref={video} src={stream+'.mp4'} muted={!audible} autoPlay={intro&&!reduce.matches} playsInline
      preload={intro?'auto':'none'} poster={stream+'.jpg'} disablePictureInPicture
-     aria-label={intro?'서울의 폐허와 재건 기록, 산업화와 한강 야경. 방직공장과 웨이퍼 이송은 AI 재현. 30초, 대사 없음':'서울 거리와 한강의 일상. 18초, 대사 없음'}
+     aria-label={intro?'서울의 폐허에서 한강 야경까지. 제철과 수출항, 반도체와 도로는 AI 재현. 30초, 대사 없음':'서울 거리와 한강의 일상. 18초, 대사 없음'}
      onPlay={()=>{setStopped(false);setFinished(false)}} onPause={()=>setStopped(true)}
      onError={()=>setFailed(true)}
      onTimeUpdate={e=>{
@@ -86,6 +85,7 @@ export default function Cinema({intro=false,leave,audible,sound,prepare}:{intro?
      onEnded={()=>{if(intro)leave();else setFinished(true)}}/>
    {!intro&&cue>=0&&<p className="subtitle">{['5만 달러.','우리가 오랫동안 바라본 숫자입니다.','그 선을 넘은 뒤,','우리는 더 잘살게 될까요?'][cue]}</p>}
    <div className="controls">
+    {intro&&explore&&<button aria-label="인터랙티브 열기" onClick={explore}><svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3" aria-hidden><path d="M5 20V12M12 20V4M19 20V9"/></svg></button>}
     <button aria-label={finished||failed?'다시 보기':stopped?'재생':'일시정지'} onClick={toggle}><Icon name={failed||finished?'repeat':stopped?'play':'pause'}/></button>
     <button aria-label={audible?'소리 끄기':'소리 켜기'} onClick={enable}><Icon name={audible?'sound':'mute'}/></button>
     <button aria-label="처음부터 다시 재생" onClick={rewind}><Icon name="repeat"/></button>

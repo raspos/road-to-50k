@@ -84,8 +84,8 @@ export default function Ireland({report,country,factors}:{report:IrelandData;cou
  const margin=row.gni!-50000
  return <div className="ie-report lab-wrap" id="ireland">
    <div className="ie-overline">IRELAND　/　{meta.first50} — {meta.latestYear}</div>
-   <h2>실질 GDP가 24.65% 늘어난 해,<br/>5만 달러까지 85달러가 모자랐다</h2>
-   <p className="ie-intro">2015년 다국적기업들이 지식재산권 등 대규모 자산을 아일랜드로 옮겼다. 해외에 맡긴 생산 실적도 아일랜드 통계에 더 많이 잡혔다. 실질 GDP가 급증한 그해, 1인당 국민소득은 4만9915달러였다. <a href={sources.assets}>CSO의 설명</a></p>
+   <h2>아일랜드, 7년 만의 복귀</h2>
+   <details><summary>2015년, GDP가 24.65% 늘어도 85달러 모자랐다</summary><p className="ie-intro">2015년 다국적기업들이 지식재산권 등 대규모 자산을 아일랜드로 옮겼다. 해외에 맡긴 생산 실적도 아일랜드 통계에 더 많이 잡혔다. 실질 GDP가 급증한 그해, 1인당 국민소득은 4만9915달러였다. <a href={sources.assets}>CSO의 설명</a></p></details>
    <div className="ie-dates" role="group" aria-label="아일랜드 소득 경로의 주요 연도">
      {dates.map(([y,tag])=><button key={y} onClick={()=>set(y)} aria-pressed={cursor===y}><b>{y}</b>{tag}</button>)}
    </div>
@@ -106,15 +106,15 @@ export default function Ireland({report,country,factors}:{report:IrelandData;cou
    </div>
    <div className="ie-streak">
     <div><b>{meta.streakStart} — {meta.latestYear}</b><strong>{above.length}년 연속</strong></div>
-    <p>{meta.exits[0]}년 이탈 후 {meta.streakStart-meta.exits[0]}년 만에 돌아왔다. 복귀한 해를 포함해 {meta.streakYears}개 연도 모두 5만 달러 이상이었다. 복귀한 해와 마지막 관측 사이의 간격은 9년이다. 최초 진입 뒤 10년({meta.first50+1}~{meta.first50+10}년)으로 분류하면 이탈 경험이 있는 나라다.</p>
+    <p>2007년 첫 진입, 2009년 이탈. 2016년 복귀한 해를 포함해 {meta.streakYears}개 연도 연속 선을 지켰다.</p>
    </div>
-   <p className="ie-context">2016~2025년, 순본원소득 적자 비율은 GDP 대비 10.11%포인트 커졌다. 같은 기간 1인당 실질 GDP는 57.97% 늘었고 달러 기준 1인당 GNI는 69.89% 증가했다. 생산의 증가가 국외로 나간 소득의 영향을 웃돌았다.</p>
-   <Lens report={report}/>
-   <div className="ie-korea"><h3>한국이 투자 유치 뒤에 확인할 숫자</h3>
+   <details><summary>무엇이 소득을 지탱했나</summary><p className="ie-context">2016~2025년, 순본원소득 적자 비율은 GDP 대비 10.11%포인트 커졌다. 같은 기간 1인당 실질 GDP는 57.97% 늘었고 달러 기준 1인당 GNI는 69.89% 증가했다. 생산의 증가가 국외로 나간 소득의 영향을 웃돌았다.</p><p>2016~2025년은 9년 간격의 10개 관측치다. 첫 진입 뒤 10년(2008~2017년)으로 분류하면 이탈 경험이 있다.</p></details>
+   <details className="ie-expand"><summary>산업 · 해외소득 · 가계 생활 비교</summary><Lens report={report}/></details>
+   <details><summary>한국이 투자 유치 뒤에 확인할 숫자</summary><div className="ie-korea">
     <p>2013~2022년 순본원소득의 GDP 대비 비율은 아일랜드가 연평균 −22.97%, 한국은 +0.63%였다. 외국인 투자와 해외에 투자한 국내 기업의 소득이 함께 반영돼 두 나라의 출발점부터 다르다.</p>
     <p>한국도 반도체 공장과 연구소 유치 성과를 볼 때 투자액과 수출액에 더해 국내 협력사의 부가가치, 지역 고용과 임금, 국외에 주고받는 소득을 추적할 필요가 있다. 성장의 과실이 가계까지 닿았는지는 물가를 반영한 중위 가처분소득으로 따로 확인해야 한다.</p>
     <div className="lab-links"><a href="#structure">한국과 13개 구조 지표 비교</a><a href="./edition/ireland.md">분석 근거와 출처</a><a href="./edition/ireland.json" download>가공 자료 내려받기</a></div>
-   </div>
+   </div></details>
    <details><summary>아일랜드 연도별 소득과 산업 구성</summary>
    <div className="lab-scroll" role="region" tabIndex={0} aria-label="아일랜드 연도별 소득과 산업 구성"><table><thead><tr>{['연도','1인당 GNI','1인당 GDP','제조업','서비스업','순본원소득'].map(l=><th key={l}>{l}</th>)}</tr></thead>
    <tbody>{annual.map(p=><tr key={p.year}><th>{p.year}</th><td>{fmtUsd(country.series.find(v=>v.year===p.year)?.value,2)}</td><td>{fmtUsd(p.gdp,2)}</td><td>{pct(p.manufacturing)}</td><td>{pct(p.services)}</td><td>{pct(p.nfi)}</td></tr>)}</tbody></table></div>

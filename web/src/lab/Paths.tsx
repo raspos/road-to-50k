@@ -53,13 +53,17 @@ export default function Paths({list, eligible, chooseFactors, comparison='JPN'}:
   const start = Math.min(...allTimes), end = Math.max(...allTimes);
   const shared = tracks[0].series.filter(p=>tracks[1].series.some(q=>q.year===p.year));
   const initial = shared.at(-1)?.year ?? end;
+  const metrics = rows(milestone);
+  const keyRows = new Set(["첫 3만 달러","첫 5만 달러","3만 → 5만","최근 관측"]);
+  const renderRows = (primary:boolean) => metrics.filter(([k])=>keyRows.has(k)===primary).map(([k,fn])=>
+    <tr key={k}><th scope="row">{k}</th>{pair.map(c=><td key={c.iso3}>{fn(c)}</td>)}</tr>);
   function change(id:string,i:number) {
     if (id === pair[1-i].iso3) setPair([second,first]);
     else setPair(i===0 ? [id,second] : [first,id]);
   }
   return <>
     <h1>어느 나라가 먼저 도착했을까</h1>
-    <p className="lab-lead">소득이 관측된 국가·경제권 {list.filter(c=>c.series.length).length}곳 중 {list.filter(c=>c.first50!=null).length}곳이 5만 달러에 도달했습니다. 이 중 {list.filter(c=>c.exits.length>0).length}곳은 다시 아래로 내려갔습니다.</p>
+    <p className="lab-lead">관측된 {list.filter(c=>c.series.length).length}곳 중 {list.filter(c=>c.first50!=null).length}곳이 5만 달러에 도달했고, 그중 {list.filter(c=>c.exits.length>0).length}곳은 다시 선 아래로 내려갔습니다.</p>
     <div className="lab-pair">
       <div className="lab-two">{pair.map((c,i)=>
         <CountryPicker key={i} list={list} label={i?"비교 국가":"첫 국가"} selected={c} color={palette[i]} choose={id=>change(id,i)} />)}</div>
@@ -82,7 +86,7 @@ export default function Paths({list, eligible, chooseFactors, comparison='JPN'}:
           <button onClick={()=>{setPair(["JPN","CAN"]);setAxis(50)}}>일본과 캐나다의 진입 이후</button>
           <button onClick={()=>{setPair(["USA","FIN"]);setAxis(50)}}>미국과 핀란드의 진입 이후</button>
         </div>
-        <p className="lab-note">그래프 위에서 시점을 바꾸거나 아래 조절 막대를 움직여 보세요. 관측값이 없는 구간은 비웠습니다.</p>
+        <p className="lab-note">선이 끊긴 구간은 관측값이 없습니다.</p>
         <details>
           <summary>연도별 소득 전체 보기</summary>
           <div className="lab-scroll" tabIndex={0} role="region" aria-label="연도별 관측값">
@@ -98,12 +102,19 @@ export default function Paths({list, eligible, chooseFactors, comparison='JPN'}:
         <table className="lab-metrics">
           <thead><tr><th>관측 기록</th>{pair.map((c,i)=>
             <th scope="col" key={c.iso3} style={{color:palette[i]}}>{c.name}</th>)}</tr></thead>
-          <tbody>{rows(milestone).map(([k,fn])=><tr key={k}>
-            <th scope="row">{k}</th>{pair.map(c=><td key={c.iso3}>{fn(c)}</td>)}</tr>)}</tbody>
+          <tbody>{renderRows(true)}</tbody>
         </table>
-        <p className="lab-note">* 직전 연도 관측이 없어 실제 진입은 더 이를 수 있습니다. 자료가 없거나 계산할 수 없는 항목은 —로 표시합니다.</p>
+        <p className="lab-note">* 직전 해 자료가 없어 실제 진입은 더 이를 수 있습니다. —는 미관측 또는 계산 불가입니다.</p>
         <div className="lab-links">{pair.map(c=> eligible.includes(c) &&
           <button key={c.iso3} onClick={()=>chooseFactors(c.iso3)}>{c.name} 소득 분해 →</button>)}</div>
+        <details>
+          <summary>소득 이정표와 이탈·회복 기록</summary>
+          <table className="lab-metrics">
+            <thead><tr><th>관측 기록</th>{pair.map((c,i)=>
+              <th scope="col" key={c.iso3} style={{color:palette[i]}}>{c.name}</th>)}</tr></thead>
+            <tbody>{renderRows(false)}</tbody>
+          </table>
+        </details>
       </div>
     </div>
   </>;

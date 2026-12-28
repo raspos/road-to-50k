@@ -49,7 +49,7 @@ function exchangeRate(sim: SimulatorConfig): Note | undefined {
   if (!first || !next || !stressed) return;
   const limit = breakEvenFx(base.params, first.value, sim.target_gni_pc_usd);
   return {
-    number: "+" + limit.toFixed(2), unit: "%", caption: "기준 경로에서 진입 이듬해 5만 달러를 지킬 수 있는 원·달러 환율 상승폭의 상한",
+    number: "+" + limit.toFixed(2), unit: "%", caption: "기준 경로에서 진입 이듬해 5만 달러를 지킬 수 있는 원·달러 환율 상승률 상한",
     chart: next.year + "년 가정별 1인당 명목 GNI", format: n => integer(n) + "달러",
     rows: [["환율 그대로", next.value], ["환율 +" + shockFx + "%", stressed.value, true]],
     title: "5만 달러를 넘은 뒤 원화가 약해진다면",
@@ -133,7 +133,11 @@ function Detail({ note }: { note: Note }) {
     </div>
     <div className="kr-copy">
       <h3>{note.title}</h3>
-      <p>{note.evidence}</p><p>{note.takeaway}</p>
+      <details>
+        <summary>수치의 의미와 해석</summary>
+        <p>{note.evidence}</p>
+        <p>{note.takeaway}</p>
+      </details>
       <div className="kr-links">{note.sources.map(([label, url]) =>
         <a key={url} href={url} target="_blank" rel="noopener noreferrer">{label} <span aria-hidden="true">↗</span></a>
       )}</div>
@@ -179,6 +183,6 @@ export default function Korea({ sim }: { sim?: SimulatorConfig } = {}) {
         <p className="kr-state">{loading ? "자료를 불러오는 중입니다." : <>수치를 확인할 수 없습니다.{" "}
           <button type="button" onClick={() => { setScenario(undefined); setNotes(undefined); setRetry(n => n + 1); }}>다시 불러오기</button></>}</p>}
     </div>
-    <a className="kr-next" href="#future">다음 장에서 한국의 미래 경로 계산하기 <span aria-hidden="true">→</span></a>
+    <a className="kr-next" href="#future">한국의 미래 경로 계산하기 <span aria-hidden="true">→</span></a>
   </section>;
 }
