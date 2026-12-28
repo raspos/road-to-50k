@@ -1,9 +1,9 @@
-import {useContext,useEffect,useMemo,useState} from 'react'
+import {useEffect,useMemo,useState} from 'react'
 import {project,shockFx} from '../lab/model'
 import {fmtPct} from '../math'
 import {variables} from '../scenario'
 import type {SimulatorParams} from '../types'
-import {clock,coral,gold,Inspector,Lines,money} from './Graphics'
+import {clock,coral,gold,money} from './Graphics'
 import type {Library} from './program'
 import './live-simulation.css'
 
@@ -17,15 +17,14 @@ function caption(t:number){
  return t<274?'이번에는 실질 성장률과 물가 상승률을 연 2%로 가정합니다.':
   t<277.8?'원·달러 환율은 그대로 둡니다.':t<281?'이 조건에서는 2033년에 5만 달러를 넘습니다.':
   t<284?'그런데 이듬해 환율이 10% 오르면,':t<288?'1년 만에 다시 선을 내줍니다.':
-  t<291.5?'같은 성장세가 이어지면 2035년에 복귀합니다.':'우리가 넘어야 할 선은 이 숫자 하나일까요?'
+  t<291.5?'같은 성장세가 이어지면 2035년에 복귀합니다.':t<295?'1인당 국민소득은 내 연봉과 다릅니다.':'우리 집 살림도 그만큼 나아질까요?'
 }
 
-export default function LiveSimulation({data,t,active}:Props){
+export function useProjection({data,t,active}:Props){
  const sim=data.dataset.simulator
  const start=sim.base_year,end=2035
  const baseline=sim.presets.find(p=>p.id==='baseline')!.params
  const clockYear=clock(t,[[269.6,2025],[271,2025],[278,2033],[282,2033],[284,2034],[287,2034],[289,2035]])
- const {selected,select}=useContext(Inspector)
  const [userParams,setParams]=useState<SimulatorParams>()
  const [userShock,setShock]=useState<boolean>()
  const reset=()=>{setParams(undefined);setShock(undefined)}
@@ -42,18 +41,12 @@ export default function LiveSimulation({data,t,active}:Props){
  const cap=peak<=75000?75000:Math.ceil(peak/50000)*50000
  const {entry,exit,reentry}=result
  const last=result.series.find(p=>p.year===end)!
- const year=selected?.year??Math.floor(clockYear)
  const status=entry==null||entry>end?'2035년까지 미도달':[
   entry+'년 진입',
   exit!=null&&exit<=end?exit+'년 이탈':null,
   reentry!=null&&reentry<=end?reentry+'년 복귀':null
  ].filter(Boolean).join(' · ')
- return <>
-  <Inspector.Provider value={{selected:active?{...selected,year}:selected,select}}>
-   <Lines year={clockYear} start={start} end={end} traces={traces} cap={cap} projection
-    unit={active?'1인당 GNI · 조건부 미 달러':'한국 · 1인당 GNI 조건부 시나리오 · 미 달러'} caption={caption(t)}/>
-  </Inspector.Provider>
-  {active&&<>
+ return {traces,caption:caption(t),year:clockYear,cap,controls:active&&<>
    <div className="live-sim" role="group" aria-label="2035년 소득 시뮬레이션" onClick={e=>e.stopPropagation()}>
     {variables.map(v=>{
      const pct=fmtPct(params[v.key],v.step<.1?2:1,true)
@@ -74,5 +67,4 @@ export default function LiveSimulation({data,t,active}:Props){
     <span>{status}</span>
    </div>
   </>}
- </>
 }

@@ -1,9 +1,10 @@
 import {preview} from 'vite'
 import {createRequire} from 'node:module'
-import {writeFile} from 'node:fs/promises'
+import {mkdir,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const dir='../artifacts/director/'
+await mkdir(dir,{recursive:true})
 const server=await preview({preview:{host:'127.0.0.1',port:5273}})
 const b=await chromium.launch({channel:'chrome'})
 const root=server.resolvedUrls.local[0]
@@ -27,15 +28,25 @@ try{
     },true)
  })
  await p.goto(root,{waitUntil:'domcontentloaded'})
- await p.waitForSelector('.title-black',{timeout:75000})
+ // The city title appears while the last film frames are still moving.
+ // The browser may detach the video just before dispatching "ended".
+ await p.waitForSelector('.opening video',{timeout:30000})
+ const opening=await p.locator('.opening video').elementHandle()
+ await p.waitForSelector('.city-title',{timeout:75000})
+ assert(await opening.evaluate(v=>v.muted&&v.duration===30&&v.videoWidth===960))
+ await p.waitForSelector('.cover-actions',{timeout:30000})
+ assert(await opening.evaluate(v=>v.currentTime>29.9))
+ assert.equal(await p.locator('.journey').getAttribute('data-mode'),'read')
  const events=await p.evaluate(()=>window.events)
  console.log('5Mbps',events)
- assert(events.some(e=>e.type==='ended'&&e.t===30))
+ assert(events.some(e=>e.type==='playing')&&!events.some(e=>e.type==='error'))
  await c.send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1})
- await p.locator('.show-modes button:last-child').click()
- await p.locator('.stage-notes').click()
- await p.locator('.show-source').click()
+ await p.locator('.cover-actions button:last-child').click()
+ await p.waitForSelector('.world-chart')
+ await p.locator('.reader-foot .stage-notes').click()
+ await p.locator('.sheet-nav button:first-child').click()
  await p.waitForSelector('#film-sources')
+ assert.match(await p.locator('#film-sources').innerText(),/AI 재현/)
  for(const width of [390,1440]){
   await p.setViewportSize({width,height:width===390?844:900})
   await p.goto(root+'?read&width='+width+'#ireland')

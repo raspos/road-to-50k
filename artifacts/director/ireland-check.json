@@ -5,23 +5,16 @@
     {
       "type": "waiting",
       "t": 0,
-      "ms": 1178,
+      "ms": 1585,
       "frames": 0,
       "dropped": 0
     },
     {
       "type": "playing",
-      "t": 0.000957,
-      "ms": 2249,
+      "t": 0.000941,
+      "ms": 1999,
       "frames": 4,
       "dropped": 0
-    },
-    {
-      "type": "ended",
-      "t": 30,
-      "ms": 32330,
-      "frames": 720,
-      "dropped": 5
     }
   ],
   "runs": [

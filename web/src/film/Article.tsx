@@ -83,7 +83,7 @@ export default function Article({data,page,go,replay,play}:Props){
     go(id)
   }}>
   <nav className="contents" aria-label="장 이동"><div className="lab-wrap">
-   {acts.slice(1,7).map(({label,title},i)=><a key={i} href={'#'+pages[i][0][0]} aria-current={chapter===i+1?'location':undefined} aria-label={'제'+(i+1)+'장 '+title}><span>0{i+1}</span>{label}</a>)}
+   {[...acts.slice(1,5),acts[6],acts[7]].map(({label,title},i)=><a key={i} href={'#'+pages[i][0][0]} aria-current={chapter===i+1?'location':undefined} aria-label={'제'+(i+1)+'장 '+title}><span>0{i+1}</span>{label}</a>)}
   </div></nav>
   {tabs.length>1&&<div className="topics lab-wrap">{tabs.map(([key,label])=><a href={'#'+key} aria-current={page===key?'page':undefined} key={key}>{label}</a>)}</div>}
   <div className="chapter-live">
@@ -125,8 +125,8 @@ export default function Article({data,page,go,replay,play}:Props){
    </article>
   </div>
   {chapter>0&&<div className="lab-wrap next-topic">
-    <button className="lab-link" onClick={()=>play(acts[chapter].at)}>▷ 이 장 처음부터</button>
-    {next?<a href={'#'+next[0]}>{next[1]} →</a>:<button className="lab-link" onClick={()=>play(acts.at(-1)!.at)}>에필로그 보기 →</button>}
+    <button className="lab-link" onClick={()=>play(acts[chapter>=5?chapter+1:chapter].at)}>▷ 이 장 처음부터</button>
+    {next?<a href={'#'+next[0]}>{next[1]} →</a>:<button className="lab-link" onClick={()=>play(300)}>에필로그 보기 →</button>}
   </div>}
   <footer id="credits" hidden={chapter!==0} className="lab-wrap section-body">
    <div className="colophon"><b>databrew<span>.</span></b><p>5만 달러, 그 이후</p><span>ROAD TO $50K</span>
@@ -144,9 +144,9 @@ export default function Article({data,page,go,replay,play}:Props){
    <section id="film-sources" className="film-sources">
     <h3>영상과 음악</h3>
     <p><b>기록영상</b>　첫 6.25초는 미 육군 통신대가 촬영한 1950년 10월 전쟁 중 서울입니다. 손에서 흩어지는 먼지는 합성했습니다.</p>
-    <p><b>AI 재현</b>　6.25~22.75초의 제철소, 수출항, 웨이퍼 반사광과 교차로는 Runway로 재현했습니다. 16.67~20.04초에는 컨테이너와 도로에 맞춰 그린 회로를 합성했습니다. 실제 사업장이나 도로의 기록은 아닙니다.</p>
-    <p><b>자료화면</b>　마지막 장면은 김주언 작가가 촬영한 서울 한강의 저녁입니다.</p>
-    <p><b>본편</b>　서울의 도로와 한강, 항구, 전자기판은 실제 촬영 영상입니다. 일본과 아일랜드 장면의 도시 불빛과 기판은 산업을 나타내는 자료화면이며 현지나 해당 연도의 기록은 아닙니다. 시간에 맞춰 나타나는 선과 막대는 본문 데이터에서 직접 그립니다. 음악은 Sound로 제작한 연주곡입니다.</p>
+    <p><b>AI 재현</b>　6.25~22.75초의 제철소, 수출항, 웨이퍼 반사광과 교차로는 Runway로 재현했습니다. 16.67~20.04초에는 컨테이너와 도로에 맞춰 그린 회로를 합성했습니다. 20.04~22.75초에는 한강 다리의 가로등과 위치가 맞도록 도로 조명을 합성했습니다. 실제 사업장이나 도로의 기록은 아닙니다.</p>
+    <p><b>자료화면</b>　오프닝의 마지막 장면은 김주언 작가가 촬영한 서울 한강의 저녁입니다.</p>
+    <p><b>본편</b>　도시의 불빛, 교차로, 해안, 전자 기판과 전망대는 자료화면입니다. 일본과 유럽 국가들의 사례에 등장하는 장면이 해당 지역이나 연도의 현장 기록을 뜻하지는 않습니다. 시간에 맞춰 나타나는 선과 막대는 본문 데이터에서 직접 그립니다. 음악은 Sound로 제작한 연주곡입니다.</p>
     <p lang="en">U.S. Army Signal Corps · 111-ADC-8403<br/>Courtesy: National Archives and Records Administration</p>
     <div className="lab-links"><a href="./edition/intro.md">장면별 출처와 시각</a><a href="./edition/clips.md">본편 자료화면</a><a href="./edition/film-credits.txt">원작자와 이용 조건</a><a href="#title">타이틀로 돌아가기 ↑</a></div>
    </section>

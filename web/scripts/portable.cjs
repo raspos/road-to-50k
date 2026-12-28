@@ -12,7 +12,7 @@ const output = path.resolve(__dirname, '../../../BREWMENTARY-50K.html')
 const read = name => fs.readFileSync(path.join(dist, name), 'utf8')
 const manifest = JSON.parse(read('.vite/manifest.json'))
 const types = {
-  // The film soundtrack is multiplexed into documentary.mp4. Skip separate audio masters.
+  // One common score and a separate exploration loop.
   m4a:'audio/mp4', mp4: 'video/mp4', webm: 'video/webm',
   vtt: 'text/vtt;charset=utf-8', woff2: 'font/woff2', woff: 'font/woff',
   jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', svg: 'image/svg+xml',
@@ -74,8 +74,8 @@ async function bundle(entry, entries) {
     }}]
   })
   const code = result.outputFiles[0].text
-  if (code.includes('documentary.mp4') && !entries['edition/documentary.mp4']) {
-    throw Error('Missing edition/documentary.mp4 in web/dist')
+  for (const name of ['score.m4a','explore.m4a',...[1,2,3,4,5].map(i=>'bridge-'+i+'.mp4')]) {
+    if(!entries['edition/'+name]) throw Error('Missing '+name)
   }
   return 'applyStyles(' + JSON.stringify(cssFor(entry, entries)) + ');\n' + code
 }

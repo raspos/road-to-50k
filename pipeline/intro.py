@@ -24,7 +24,7 @@ NIGHT=("zscale=transfer=linear:npl=620,format=gbrpf32le,zscale=primaries=bt709,"
 CUTS=[
  (72,'history/ruins',.54,'crop=632:356:10:66',ARCH+',fade=in:d=0.52',45),
  (111,'history/salvage',.78,'crop=632:356:10:30',ARCH,58),
- (150,'history/hands',26/24,'crop=504:284:0:44',ARCH,51),
+ (150,'history/hands',26/24,'crop=468:264:0:56',ARCH,51),
  (228,'reenactment/embers',7/24,'',"hue=s='min(.82,.07+.41*t)',eq=contrast=1.055",51),
  # Counter the lateral drift of the load and land its corner on the next grid.
  (325,'reenactment/embers',92/24,"crop=1160:652:'438+224*(1-cos(PI*n/96))/2':6",STEEL,50),
@@ -33,10 +33,10 @@ CUTS=[
  (481,'reenactment/wafer',1.59,'crop=1456:820:224:120',
      'eq=saturation=.31:gamma=.80:contrast=1.06,colorbalance=rh=.04:gh=-.012:bh=-.095:bm=.037',50),
  (546,'reenactment/embers',294/24,'',STEEL,50),
- (720,'urban/37522118',1.47,'',NIGHT+',fade=out:st=4.26:d=2.58,tpad=stop=12',60)
+ (720,'urban/37522118',1.47,'',NIGHT,50)
 ]
 CREDIT=('1950 Seoul | U.S. Army Signal Corps, 111-ADC-8403. Courtesy: National Archives and Records Administration. '
-        'Runway AI interpretations: steel, port, container grid, wafer light and intersection. Dust and die artwork: composited. '
+        'Runway AI interpretations: steel, port, container grid, wafer light and intersection. Dust, die artwork and road lights: composited. '
         'Seoul at twilight: Jueon Kim / Pexels License https://www.pexels.com/license/. '
         'Original music and sound design: Sound. Edited for databrew.')
 
@@ -100,7 +100,7 @@ def check(path,expected,size=(1920,1080)):
     assert (v['width'],v['height'],v['r_frame_rate'],int(v['nb_frames']))==(*size,'24/1',expected),v
 
 def render(reuse=False):
-    from .match_cut import grid, chip, crane, contact_sheet
+    from .match_cut import grid, chip, crane, city, contact_sheet
     if not reuse:
         mix()
         motes()
@@ -108,7 +108,7 @@ def render(reuse=False):
     playlist=[]
     sources=[]
     for j,(end,name,start,gate,grade,pos) in enumerate(CUTS):
-        cut=work/(f'focus-{j}.mp4' if j in (2,3,4) else f'time-{j}.mp4')
+        cut=work/('river.mp4' if j==8 else f'focus-{j}.mp4' if j in (2,3,4) else f'time-{j}.mp4')
         print(prev,end,name,flush=True)
         if not reuse or not cut.exists():
             filters=['fps=24',gate,'scale=1920:1080:flags=lanczos',grade,'setsar=1','format=yuv420p',
@@ -120,10 +120,13 @@ def render(reuse=False):
         sources.append((cut,end-prev))
         prev=end
     for j,(cut,count) in enumerate(sources):
-        if j in (4,5,6):
+        if j in (4,5,6,7,8):
             cut=work/f'axis-{j}.mp4'
             if not reuse or not cut.exists():
-                {4:crane,5:grid,6:chip}[j]()
+                if j>=7:
+                    city(j)
+                else:
+                    {4:crane,5:grid,6:chip}[j]()
             check(cut,count)
         playlist.append(f"file '{cut.name}'")
     index=work/'title.ffconcat'
@@ -143,7 +146,7 @@ def render(reuse=False):
     contact_sheet(film)
 
 def portrait():
-    x='60'
+    x=str(CUTS[-1][-1])
     for end,_,_,_,_,pos in reversed(CUTS[:-1]):
         x=f'if(lt(n,{end}),{pos},{x})'
     mobile=work/'portrait-final.mp4'
@@ -157,6 +160,7 @@ def proofs():
     film=pub/'intro.mp4'
     for m in ('intro','intro-portrait'):
         ff('-ss',.63,'-i',pub/(m+'.mp4'),'-frames:v',1,'-q:v',2,pub/(m+'.jpg'))
+        ff('-ss',29,'-i',pub/(m+'.mp4'),'-vf','select=eq(n\\,23)','-frames:v',1,'-q:v',1,pub/(m+'-last.jpg'))
     for sec,name in [(11.78,'harbor'),(25.1,'han')]:
         ff('-ss',sec,'-i',film,'-frames:v',1,'-vf','scale=1280:-2','-q:v',2,art/(name+'.jpg'))
     ff('-i',film,'-vf','fps=1,scale=300:168,tile=5x6','-frames:v',1,'-q:v',2,work/'intro-proof.jpg')

@@ -1,0 +1,82 @@
+/* A common baseline and five persistent marks for both directions of travel. */
+.showroom .measures{min-width:0;pointer-events:none}
+.showroom .measures .reel-data{opacity:calc(var(--legend) * var(--appear))}
+.showroom .measures .statistic{font-size:clamp(30px,min(4.6vw,8.1vh),73px)}
+.showroom .measures .measure-year{pointer-events:auto;align-self:flex-start;gap:.7em}
+.measure-year>span{color:var(--sun);font-size:1.3em}
+.measure-field{
+ position:relative;isolation:isolate;container-type:size;overflow:clip;
+ width:100%;height:min(48vh,530px,92%);min-height:0;min-width:0;
+ opacity:var(--appear);font-variant-numeric:tabular-nums;
+}
+.measure-space{
+ position:absolute;inset:clamp(24px,10cqh,54px) 0 clamp(28px,15cqh,78px);
+}
+.measure-origin,.measure-limit{
+ position:absolute;left:0;right:0;height:0;border-top:1px solid #eff8ff4d;
+}
+.measure-limit{bottom:50%;z-index:2;border-top:1px dashed var(--sun);color:var(--sun)}
+.measure-limit span{
+ display:block;position:absolute;left:50%;top:0;transform:translate(-50%,-115%);
+ white-space:nowrap;font-size:clamp(12px,2.2cqw,18px);
+}
+.showroom .reel-body .measure-post{
+ position:absolute;top:0;bottom:0;transform:translateX(-50%);display:block;
+ overflow:visible;pointer-events:auto;touch-action:manipulation;
+ font-size:clamp(12px,2.85cqw,25px);font-weight:500;font-variant-numeric:tabular-nums;
+ background:none;border:0;text-align:center;line-height:1.24;cursor:pointer;
+}
+.showroom .reel-body .measure-post:disabled{pointer-events:none}
+.measure-post .reel-axis{
+ display:block;position:absolute;left:50%;transform:translateX(-50%);
+ background:none;color:inherit;pointer-events:none;opacity:var(--tone);
+}
+.measure-post .reel-axis i{
+ position:absolute;display:block;inset:0;transition:none;
+ background:linear-gradient(0deg,transparent,currentColor 145%);
+ border-top:clamp(1.5px,.42cqh,3px) solid currentColor;
+ box-shadow:inset 0 0 0 1px #f8fcff0a;
+}
+.measure-post .reel-axis[data-negative=true] i{transform:scaleY(-1)}
+.measure-post b,.measure-post .measure-label{
+ position:absolute;left:50%;white-space:nowrap;opacity:var(--mark-text);pointer-events:none;
+}
+.measure-post b{
+ transform:translate(-50%,-.31em);
+ font:520 clamp(13px,min(3.55cqw,7.2cqh),34px)/1.18 Outfit,Pretendard,sans-serif;
+ letter-spacing:-.025em;
+}
+.measure-post b.measure-loss,.measure-post b.measure-buffer{transform:translate(-50%,calc(100% + .3em))}
+.measure-post b.measure-buffer{color:#fff;text-shadow:0 1px 3px #020607,0 2px 7px #020607}
+.measure-post .measure-label{
+ top:100%;transform:translate(-50%,clamp(5px,2.65cqh,15px));color:#e1e8eb;
+ font-size:clamp(12px,min(2.95cqw,6.5cqh),22px);
+}
+.measure-label small{display:block;font-size:.84em;margin-top:.15em;color:#adbcc7}
+.measure-post .measure-old{
+ position:absolute;left:calc(50% - 9cqw);width:18cqw;border-top:1px dashed currentColor;opacity:.62;
+}
+.measure-post:is(:hover,:focus-visible,[aria-pressed=true]) .reel-axis i{
+ background:linear-gradient(0deg,transparent,currentColor 115%);
+}
+.measure-post[aria-pressed=true] .measure-label{color:inherit}
+@media(max-width:710px),(orientation:portrait) and (max-width:1000px){
+ .showroom .measures .reel-data{gap:4vw}
+ .showroom .measures .statistic{font-size:clamp(25px,7.2vw,48px)}
+ .measure-field{height:min(44vh,94%)}
+ .measure-post b{font-size:clamp(13px,min(4.14cqw,7cqh),29px)}
+ .measure-field[data-count="5"] .measure-post b{font-size:clamp(12px,3.8cqw,25px)}
+ .measure-post .measure-label{font-size:clamp(12px,3.5cqw,20px)}
+ .measure-field[data-count="2"] .measure-post .measure-label{font-size:clamp(14px,4cqw,22px)}
+ .measure-field[data-count="2"] .measure-post b{font-size:clamp(17px,5.25cqw,30px)}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .showroom .measures .statistic{font-size:clamp(23px,7.4vh,39px)}
+ .showroom .measures .measure-year{gap:.42em}
+ .measure-field{height:min(47vh,94%)}
+ .measure-space{inset:21px 0 31px}
+ .measure-post b,.measure-field[data-count] .measure-post b{font-size:clamp(12px,3.75vh,17px)}
+ .measure-post .measure-label,.measure-field[data-count] .measure-post .measure-label{font-size:clamp(11px,3.6vh,16px)}
+ .measure-post .measure-label{transform:translate(-50%,4px)}
+ .measure-label small{font-size:11px;margin:0}
+}

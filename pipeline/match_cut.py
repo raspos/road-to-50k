@@ -72,6 +72,13 @@ def yard(frame,i):
     ay=486*(1-t)+CY*t-165*p*(1-p)**3
     z=(YY-ay)*(py/sy)
     sy_map=z/(1-ky*z)
+    # Lens breathing at the tail differs slightly from a pinhole projection.
+    # Correct with observed centres of the final seven aisles in the plate.
+    if i>36:
+        rows=np.arange(-3,4)
+        delta=[229,284,344,409,473,542,616]-(408.5+rows*65.65/(1-.000401*rows*65.65))
+        offsets=np.interp((YY[:,0]-ay)/sy,rows,delta)
+        sy_map+=(offsets*float(ease((i-36)/38))).astype('f')[:,None]
     sx_map=x+(XX-ax)*(px/sx)*(1+kx*sy_map)
     sampled=cv.remap(frame,sx_map,sy_map+y,cv.INTER_CUBIC,borderMode=cv.BORDER_REFLECT_101)
     if i<32:
@@ -310,10 +317,118 @@ def crane():
     cap.release()
 
 
+# Cut 545/546. Street deck in the projected view and the two parapets of
+# Jueon Kim's bridge converge on the same vanishing point. Coordinates refer
+# to the first moving bridge frame, not the final wider title composition.
+LAMPS=[(879,452,54),(1214,406,54),(1556,347,44),(1729,323,42),(1874,301,42)]
+BASE=2.76
+LENS=(230,526)
+BRIDGE_LEFT=(785.,1132.)
+BRIDGE_RIGHT=(407.,568.)
+
+
+def project(n):
+    """Return the forward projection of the elevated roadway at frame n.
+    Interpolate in the camera (focal length, yaw and pitch), not pixels.
+    """
+    p=float(ease((n-12)/52))
+    center=480+45*n/64
+    s=(BRIDGE_RIGHT[0]-BRIDGE_LEFT[0])/W
+    b=(BRIDGE_RIGHT[1]-BRIDGE_LEFT[1])/W
+    # At the handoff the 148px deck is 347px near and 161px far.
+    width=148+p*(BRIDGE_LEFT[1]-BRIDGE_LEFT[0]-148)
+    dw=p*(b-s)
+    middle=center+p*(sum(BRIDGE_LEFT)/2-center)
+    slope=p*(s+b)/2
+    f=148+8*p
+    x0=940-40*p
+    u0=940-80*p
+    # Inverse planar homography. Both visible limits are outside the gate.
+    inv=np.array([[u0*dw+f,0,u0*width-x0*f],
+                  [center*dw-148*slope,148,center*width-148*middle],
+                  [dw,0,width]],float)
+    return np.linalg.inv(inv),p
+
+
+def lift(fr,n):
+    """Pitch up to the road deck. Headlight trails are accelerated here
+    to meet the time-lapse traffic on the incoming bridge shot.
+    """
+    mat,p=project(n)
+    if p==0:
+        return fr
+    out=cv.warpPerspective(fr,mat,(W,H),flags=cv.INTER_CUBIC,borderMode=cv.BORDER_REFLECT_101)
+    relative=mat@np.linalg.inv(project(64)[0])
+    def anchor(x,y):
+        a,b,z=relative@[x,y,1]
+        return (round(a/z),round(b/z))
+    lit=np.zeros_like(out)
+    for x,y,neck in LAMPS:
+        footX=x-neck
+        footY=BRIDGE_LEFT[0]+(BRIDGE_RIGHT[0]-BRIDGE_LEFT[0])*footX/W-14
+        base=anchor(footX,footY)
+        elbow=anchor(footX,footY+(y-footY)*p)
+        bulb=anchor(x,footY+(y-footY)*p)
+        if p>.01:
+            cv.polylines(out,[np.int32([base,elbow,bulb])],False,(13,11,9),max(1,round(p*4)),cv.LINE_AA)
+            cv.circle(lit,bulb,round(1+p*5),tuple(c*p for c in (206,241,255)),-1,cv.LINE_AA)
+    # The vanishing point sets both lamp size and velocity along the deck.
+    # One pair per carriageway is enough to lead the eye into live traffic.
+    for x,y,velocity in [(568,782,-115),(730,733,-96),(1416,563,-83),(1627,490,-69),
+                         (146,1014,114),(1640,621,82),(1875,550,76)]:
+        t=(n-64)*(1-.55*(1-p))-.5
+        x1=x+velocity*t
+        if x1<-100 or x1>2100:
+            continue
+        y1=y-(x1-x)*(.235 if velocity<0 else .28)
+        color=(202,237,249) if velocity<0 else (41,53,227)
+        for dist in [-4,4]:
+            a=anchor(x1,y1+dist)
+            z=anchor(x1-velocity*.4,y1+dist+velocity*.105)
+            cv.line(lit,a,z,color,4,cv.LINE_AA)
+    # Broad, cool reflection above the viaduct, lit by the opening sky.
+    sky=(1-ease((YY[::4,::4]+.19*XX[::4,::4]-553)/230))*p**3
+    mist=cv.resize(cv.merge([sky*39,sky*33,sky*28]),(W,H))
+    out=cv.addWeighted(out,1-.22*p,mist,1,0,dtype=cv.CV_8U)
+    lit=cv.GaussianBlur(lit,(7,7),1.3)
+    halo=cv.resize(cv.GaussianBlur(cv.resize(lit,(480,270)),(0,0),3),(W,H))
+    return cv.add(out,cv.addWeighted(lit,1.1,halo,.65,0))
+
+
+def han(fr,n):
+    """Release the near bridge gate to expose the entire moving river shot.
+    The native lamps switch on at 25.5s. The last frame is still a city.
+    """
+    t=float(ease(n/65))
+    # Interpolate the camera frustum so no blank edge enters the gate.
+    zoom=1/(1/BASE+(1-1/BASE)*t)
+    x,y=LENS
+    if t<1:
+        mat=np.array([[zoom,0,-x*(1-t)*zoom],[0,zoom,-y*(1-t)*zoom]],float)
+        fr=cv.warpAffine(fr,mat,(W,H),flags=cv.INTER_CUBIC,borderMode=cv.BORDER_REPLICATE)
+    # Graduated optical ND over the sky. Hold highlights on the bridge.
+    # The title itself is drawn by the page, not burned into the video.
+    y=np.arange(H,dtype='f')
+    horizon=(463-526*(1-t))*zoom
+    grade=1-.30*(1-ease((y-horizon+126)/155))
+    gain=np.repeat(grade.astype('f')[:,None],W,axis=1)
+    return cv.multiply(fr,cv.merge([gain,gain,gain]),dtype=cv.CV_8U)
+
+
+def city(index):
+    cap=cv.VideoCapture(str(work/('time-7.mp4' if index==7 else 'river.mp4')))
+    with encoder(work/f'axis-{index}.mp4') as write:
+        for n in range(65 if index==7 else 174):
+            ok,frame=cap.read()
+            assert ok
+            write(lift(frame,n) if index==7 else han(frame,n))
+    cap.release()
+
+
 def contact_sheet(film):
     """Inspect encoded frames, not raw buffers sent to the encoder."""
     cuts=[72,111,150,228,325,400,481,546]
-    frames=[i for cut in cuts for i in (cut-1,cut)]
+    frames=[i for cut in cuts for i in (cut-1,cut)]+[610,611,719]
     def extract(path):
         cap=cv.VideoCapture(str(path))
         selected={}
@@ -341,6 +456,12 @@ def contact_sheet(film):
         rows.append(np.hstack(cells))
     cv.imwrite(str(art/'intro-match.jpg'),np.vstack(rows),[cv.IMWRITE_JPEG_QUALITY,94])
     shots=clips[-1][1]
+    # Include the light coming on in the native river footage and the exact
+    # last exposure delivered to the live title. No text is burned into it.
+    contact=[]
+    for a,b in [(545,546),(610,611),(546,719)]:
+        contact.append(cv.resize(np.hstack([shots[a],shots[b]]),(1600,450),interpolation=cv.INTER_AREA))
+    cv.imwrite(str(art/'intro-river.jpg'),np.vstack(contact),[cv.IMWRITE_JPEG_QUALITY,94])
 
     def strongest(profile,guess,span):
         a,b=guess-span,guess+span+1
@@ -378,10 +499,10 @@ def contact_sheet(film):
             rows.append(cy-21+int((bins[lo]+bins[hi])/2))
         return {'x':centers,'y':rows}
 
-    def lamps(im):
+    def lamps(im,positions=((1152,782),(1184,774),(1226,774),(1258,782))):
         gray=cv.cvtColor(im,cv.COLOR_BGR2GRAY).astype('f')
         lamps=[]
-        for gx,gy in [(1152,782),(1184,774),(1226,774),(1258,782)]:
+        for gx,gy in positions:
             patch=gray[gy-19:gy+20,gx-15:gx+16]
             points=np.argwhere(patch>.84*patch.max())
             y,x=points.mean(axis=0)
@@ -409,6 +530,9 @@ def contact_sheet(film):
         'lamps':{n:lamps(shots[n]) for n in (227,228)},
         'lit_corner':{n:lit_corner(shots[n]) for n in (324,325)},
         'pitch':{n:grid_centres(shots[n]) for n in (399,400)},
-        'median':{n:midpoint(shots[n]) for n in (480,481)}
+        'median':{n:midpoint(shots[n]) for n in (480,481)},
+        'bridge_lamps':{n:lamps(shots[n],[(x,y) for x,y,_ in LAMPS]) for n in (545,546)},
+        'river_green_mean':{n:round(float(shots[n][700:750,1130:1300,1].mean()),1) for n in (610,611,719)},
+        'graph_start_lamp':lamps(shots[719],[(1001,625)])[0]
     }
     (art/'intro-match.json').write_text(json.dumps(data,indent=2)+'\n',encoding='utf8')

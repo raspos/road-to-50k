@@ -3,502 +3,1272 @@
     {
       "width": 390,
       "height": 844,
-      "log": [
+      "observations": [
         {
-          "text": "\n0\n1만\n2만\n3만\n4만\n5만\n1970\n1990\n2010\n2027\n\n1970년, 한국의 1인당 국민소득은 287달러였습니다.",
-          "bad": []
+          "name": "lamp",
+          "t": "7.996",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "\n0\n1만\n2만\n3만\n4만\n5만\n1970\n1990\n2010\n2027\n\n4만 달러에서 5만 달러까지는 단 1년일 수도 있습니다.",
-          "bad": []
+          "name": "growth",
+          "t": "15.267",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "5만 달러 기준　약 1,407원\n조건부 추산 · 정부 공식 소득 전망 아님\n\n2027년, 처음 5만 달러를 넘을 수 있습니다.",
-          "bad": []
+          "name": "rise",
+          "t": "22.998",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "36,958\n일본\n$35,951\n$38,305\n아일랜드\n$124,328\n$88,743\n\n거주자에게 돌아가는 국민소득이 됩니다.",
-          "bad": []
+          "name": "rates",
+          "t": "28.782",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "덴마크\n아일랜드\n네덜란드\n호주\n미국\n일본\n싱가포르\n캐나다\n독일\n영국\n\n11개국 중 7개국. 5만 달러는 결승선이 아니었습니다.",
-          "bad": []
+          "name": "income",
+          "t": "43.362",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "7 · 2016\n2021\n독일\n2018\n$48,599 · 2020\n2021\n\n2025년까지 돌아오지 못한 나라는 일본뿐입니다.",
-          "bad": []
+          "name": "join",
+          "t": "47.145",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "014\n일본\n$38,305\n0\n5만\n7.5만\n10만\n2011\n2018\n2025\n\n미국과 일본의 격차는 5만 달러를 넘었습니다.",
-          "bad": []
+          "name": "hit",
+          "t": "52.025",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "02\n5만 달러를 찍고 내려온 나라들\n세계 전체 · 한 번 이상 이탈\n19곳\n\n도달한 32곳 중 19곳이 다시 내려갔습니다.",
-          "bad": []
+          "name": "eleven",
+          "t": "57.997",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "외소득\n+$1,570\n인구\n-$27,753\n환율\n$38,305\n2025\n\n14년 사이 1인당 1만 2,235달러가 줄었습니다.",
-          "bad": []
+          "name": "question",
+          "t": "62.741",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "물가\n+$46\n해외소득\n+$69\n인구\n-$4,439\n환율\n$31,627\n2022\n\n원화 약세가 네 요인의 증가분을 지웠습니다.",
-          "bad": []
+          "name": "seven",
+          "t": "79.064",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "8,743\n1인당 GDP\n$124,328\n0\n5만\n10만\n15만\n2007\n2016\n2025\n\n복귀한 해부터 10년 연속입니다.",
-          "bad": []
+          "name": "split",
+          "t": "94.672",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "4%\nGDP\n100.0%\nGNI\n71.4%\n수정 GNI*\n55.4%\n\n다국적기업의 영향을 더 걷어낸 지표가 수정 GNI입니다.",
-          "bad": []
+          "name": "world",
+          "t": "103.998",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "서 각각 차지한 비중\n2025년\n의료·의약품\n53.2%\n컴퓨터 서비스\n60.0%\n\n서비스 수출은 컴퓨터 서비스가 이끌었습니다.",
-          "bad": []
+          "name": "japan",
+          "t": "121.224",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "선 5만 달러\n2009년\n아일랜드\n$43,552\n노르웨이\n$80,311\n\n노르웨이는 16.7% 줄고도 8만 달러를 지켰습니다.",
-          "bad": []
+          "name": "waterfall",
+          "t": "136.816",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": " 불변 국제달러\n2013–2022\n무이탈\n16.1만\n이탈 경험\n12.0만\n한국\n9.1만\n\n집단별 중앙값과 한국을 비교했습니다.",
-          "bad": []
+          "name": "rich",
+          "t": "161.302",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "151,770\nOECD 평균\n$113,497\n한국\n$78,225\n일본\n$76,762\n\n한국은 OECD 평균의 68.9%입니다.",
-          "bad": []
+          "name": "irish",
+          "t": "174.773",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "년\n기준\n$53,362\n환율 충격\n$48,511\n0\n2.5만\n5만\n2025\n2030\n2035\n\n1년 만에 다시 선을 내줍니다.",
-          "bad": []
+          "name": "star",
+          "t": "181.598",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "5만 달러는 결승선이 아니라 새로운 출발선이다.",
-          "bad": []
+          "name": "pharma",
+          "t": "188.135",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "margin",
+          "t": "195.974",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "sgp",
+          "t": "206.065",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "prod",
+          "t": "213.208",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "capacity",
+          "t": "214.634",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "chips",
+          "t": "228.070",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "service",
+          "t": "237.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "nfi",
+          "t": "246.005",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "pop",
+          "t": "255.652",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "fx",
+          "t": "263.298",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "base",
+          "t": "278.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "sim",
+          "t": "289.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "ending",
+          "t": "303.680",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "last",
+          "t": "318.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         }
-      ],
-      "interactive": {
-        "chase": 0,
-        "outlook": 0,
-        "income": 0,
-        "peers": 0,
-        "japan": 0,
-        "conditions": 0,
-        "club": 0,
-        "paths": 0,
-        "line": 0,
-        "examples": 0,
-        "ireland": 0,
-        "keep": 0,
-        "buffer": 0,
-        "retention": 0,
-        "structure": 0,
-        "decompose": 0,
-        "korea": 0,
-        "simulate": 0
-      },
-      "resume": 165.560446,
-      "simulationResume": 285.8
+      ]
     },
     {
-      "width": 1440,
-      "height": 900,
-      "log": [
+      "width": 1366,
+      "height": 768,
+      "observations": [
         {
-          "text": "\n0\n1만\n2만\n3만\n4만\n5만\n1970\n1990\n2010\n2027\n\n1970년, 한국의 1인당 국민소득은 287달러였습니다.",
-          "bad": []
+          "name": "lamp",
+          "t": "8.003",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "\n0\n1만\n2만\n3만\n4만\n5만\n1970\n1990\n2010\n2027\n\n4만 달러에서 5만 달러까지는 단 1년일 수도 있습니다.",
-          "bad": []
+          "name": "growth",
+          "t": "15.260",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "5만 달러 기준　약 1,407원\n조건부 추산 · 정부 공식 소득 전망 아님\n\n2027년, 처음 5만 달러를 넘을 수 있습니다.",
-          "bad": []
+          "name": "rise",
+          "t": "22.997",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "36,958\n일본\n$35,951\n$38,305\n아일랜드\n$124,328\n$88,743\n\n거주자에게 돌아가는 국민소득이 됩니다.",
-          "bad": []
+          "name": "rates",
+          "t": "28.775",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "덴마크\n아일랜드\n네덜란드\n호주\n미국\n일본\n싱가포르\n캐나다\n독일\n영국\n\n11개국 중 7개국. 5만 달러는 결승선이 아니었습니다.",
-          "bad": []
+          "name": "income",
+          "t": "43.359",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "7 · 2016\n2021\n독일\n2018\n$48,599 · 2020\n2021\n\n2025년까지 돌아오지 못한 나라는 일본뿐입니다.",
-          "bad": []
+          "name": "join",
+          "t": "47.141",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "014\n일본\n$38,305\n0\n5만\n7.5만\n10만\n2011\n2018\n2025\n\n미국과 일본의 격차는 5만 달러를 넘었습니다.",
-          "bad": []
+          "name": "hit",
+          "t": "52.023",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "5만\n10만\n2011\n2018\n2025\n세계 전체 · 한 번 이상 이탈\n19곳\n\n도달한 32곳 중 19곳이 다시 내려갔습니다.",
-          "bad": []
+          "name": "eleven",
+          "t": "58.006",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "외소득\n+$1,570\n인구\n-$27,753\n환율\n$38,305\n2025\n\n14년 사이 1인당 1만 2,235달러가 줄었습니다.",
-          "bad": []
+          "name": "question",
+          "t": "62.743",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "물가\n+$46\n해외소득\n+$69\n인구\n-$4,439\n환율\n$31,627\n2022\n\n원화 약세가 네 요인의 증가분을 지웠습니다.",
-          "bad": []
+          "name": "seven",
+          "t": "79.071",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "8,743\n1인당 GDP\n$124,328\n0\n5만\n10만\n15만\n2007\n2016\n2025\n\n복귀한 해부터 10년 연속입니다.",
-          "bad": []
+          "name": "split",
+          "t": "94.679",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "4%\nGDP\n100.0%\nGNI\n71.4%\n수정 GNI*\n55.4%\n\n다국적기업의 영향을 더 걷어낸 지표가 수정 GNI입니다.",
-          "bad": []
+          "name": "world",
+          "t": "103.995",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "서 각각 차지한 비중\n2025년\n의료·의약품\n53.2%\n컴퓨터 서비스\n60.0%\n\n서비스 수출은 컴퓨터 서비스가 이끌었습니다.",
-          "bad": []
+          "name": "japan",
+          "t": "121.227",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "선 5만 달러\n2009년\n아일랜드\n$43,552\n노르웨이\n$80,311\n\n노르웨이는 16.7% 줄고도 8만 달러를 지켰습니다.",
-          "bad": []
+          "name": "waterfall",
+          "t": "136.814",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": " 불변 국제달러\n2013–2022\n무이탈\n16.1만\n이탈 경험\n12.0만\n한국\n9.1만\n\n집단별 중앙값과 한국을 비교했습니다.",
-          "bad": []
+          "name": "rich",
+          "t": "161.304",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "151,770\nOECD 평균\n$113,497\n한국\n$78,225\n일본\n$76,762\n\n한국은 OECD 평균의 68.9%입니다.",
-          "bad": []
+          "name": "irish",
+          "t": "174.777",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "62\n환율 충격\n$48,511\n0\n2.5만\n5만\n2025\n2028\n2030\n2033\n2035\n\n1년 만에 다시 선을 내줍니다.",
-          "bad": []
+          "name": "star",
+          "t": "181.606",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "5만 달러는 결승선이 아니라 새로운 출발선이다.",
-          "bad": []
+          "name": "pharma",
+          "t": "188.128",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "margin",
+          "t": "195.973",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "sgp",
+          "t": "206.068",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "prod",
+          "t": "213.206",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "capacity",
+          "t": "214.637",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "chips",
+          "t": "228.077",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "service",
+          "t": "237.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "nfi",
+          "t": "245.997",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "pop",
+          "t": "255.655",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "fx",
+          "t": "263.295",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "base",
+          "t": "278.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "sim",
+          "t": "289.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "ending",
+          "t": "303.678",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "last",
+          "t": "318.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         }
-      ],
-      "interactive": {
-        "chase": 0,
-        "outlook": 0,
-        "income": 0,
-        "peers": 0,
-        "japan": 0,
-        "conditions": 0,
-        "club": 0,
-        "paths": 0,
-        "line": 0,
-        "examples": 0,
-        "ireland": 0,
-        "keep": 0,
-        "buffer": 0,
-        "retention": 0,
-        "structure": 0,
-        "decompose": 0,
-        "korea": 0,
-        "simulate": 0
-      },
-      "resume": 165.560667,
-      "simulationResume": 285.8
+      ]
     },
     {
       "width": 320,
-      "height": 680,
-      "log": [
+      "height": 568,
+      "observations": [
         {
-          "text": "\n0\n1만\n2만\n3만\n4만\n5만\n1970\n1990\n2010\n2027\n\n1970년, 한국의 1인당 국민소득은 287달러였습니다.",
-          "bad": []
+          "name": "lamp",
+          "t": "8.005",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "\n0\n1만\n2만\n3만\n4만\n5만\n1970\n1990\n2010\n2027\n\n4만 달러에서 5만 달러까지는 단 1년일 수도 있습니다.",
-          "bad": []
+          "name": "growth",
+          "t": "15.259",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "5만 달러 기준　약 1,407원\n조건부 추산 · 정부 공식 소득 전망 아님\n\n2027년, 처음 5만 달러를 넘을 수 있습니다.",
-          "bad": []
+          "name": "rise",
+          "t": "22.996",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "36,958\n일본\n$35,951\n$38,305\n아일랜드\n$124,328\n$88,743\n\n거주자에게 돌아가는 국민소득이 됩니다.",
-          "bad": []
+          "name": "rates",
+          "t": "28.774",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "덴마크\n아일랜드\n네덜란드\n호주\n미국\n일본\n싱가포르\n캐나다\n독일\n영국\n\n11개국 중 7개국. 5만 달러는 결승선이 아니었습니다.",
-          "bad": []
+          "name": "income",
+          "t": "43.358",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "7 · 2016\n2021\n독일\n2018\n$48,599 · 2020\n2021\n\n2025년까지 돌아오지 못한 나라는 일본뿐입니다.",
-          "bad": []
+          "name": "join",
+          "t": "47.141",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "014\n일본\n$38,305\n0\n5만\n7.5만\n10만\n2011\n2018\n2025\n\n미국과 일본의 격차는 5만 달러를 넘었습니다.",
-          "bad": []
+          "name": "hit",
+          "t": "52.022",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "02\n5만 달러를 찍고 내려온 나라들\n세계 전체 · 한 번 이상 이탈\n19곳\n\n도달한 32곳 중 19곳이 다시 내려갔습니다.",
-          "bad": []
+          "name": "eleven",
+          "t": "58.007",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "외소득\n+$1,570\n인구\n-$27,753\n환율\n$38,305\n2025\n\n14년 사이 1인당 1만 2,235달러가 줄었습니다.",
-          "bad": []
+          "name": "question",
+          "t": "62.744",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "물가\n+$46\n해외소득\n+$69\n인구\n-$4,439\n환율\n$31,627\n2022\n\n원화 약세가 네 요인의 증가분을 지웠습니다.",
-          "bad": []
+          "name": "seven",
+          "t": "79.072",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "8,743\n1인당 GDP\n$124,328\n0\n5만\n10만\n15만\n2007\n2016\n2025\n\n복귀한 해부터 10년 연속입니다.",
-          "bad": []
+          "name": "split",
+          "t": "94.680",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "4%\nGDP\n100.0%\nGNI\n71.4%\n수정 GNI*\n55.4%\n\n다국적기업의 영향을 더 걷어낸 지표가 수정 GNI입니다.",
-          "bad": []
+          "name": "world",
+          "t": "103.993",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "서 각각 차지한 비중\n2025년\n의료·의약품\n53.2%\n컴퓨터 서비스\n60.0%\n\n서비스 수출은 컴퓨터 서비스가 이끌었습니다.",
-          "bad": []
+          "name": "japan",
+          "t": "121.228",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "선 5만 달러\n2009년\n아일랜드\n$43,552\n노르웨이\n$80,311\n\n노르웨이는 16.7% 줄고도 8만 달러를 지켰습니다.",
-          "bad": []
+          "name": "waterfall",
+          "t": "136.813",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": " 불변 국제달러\n2013–2022\n무이탈\n16.1만\n이탈 경험\n12.0만\n한국\n9.1만\n\n집단별 중앙값과 한국을 비교했습니다.",
-          "bad": []
+          "name": "rich",
+          "t": "161.306",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "151,770\nOECD 평균\n$113,497\n한국\n$78,225\n일본\n$76,762\n\n한국은 OECD 평균의 68.9%입니다.",
-          "bad": []
+          "name": "irish",
+          "t": "174.778",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "년\n기준\n$53,362\n환율 충격\n$48,511\n0\n2.5만\n5만\n2025\n2030\n2035\n\n1년 만에 다시 선을 내줍니다.",
-          "bad": []
+          "name": "star",
+          "t": "181.609",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "5만 달러는 결승선이 아니라 새로운 출발선이다.",
-          "bad": []
+          "name": "pharma",
+          "t": "188.127",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "margin",
+          "t": "195.973",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "sgp",
+          "t": "206.068",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "prod",
+          "t": "213.204",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "capacity",
+          "t": "214.638",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "chips",
+          "t": "228.077",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "service",
+          "t": "237.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "nfi",
+          "t": "245.996",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "pop",
+          "t": "255.656",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "fx",
+          "t": "263.294",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "base",
+          "t": "278.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "sim",
+          "t": "289.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "ending",
+          "t": "303.676",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "last",
+          "t": "318.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         }
-      ],
-      "interactive": {
-        "chase": 0,
-        "outlook": 0,
-        "income": 0,
-        "peers": 0,
-        "japan": 0,
-        "conditions": 0,
-        "club": 0,
-        "paths": 0,
-        "line": 0,
-        "examples": 0,
-        "ireland": 0,
-        "keep": 0,
-        "buffer": 0,
-        "retention": 0,
-        "structure": 0,
-        "decompose": 0,
-        "korea": 0,
-        "simulate": 0
-      },
-      "resume": 165.592233,
-      "simulationResume": 285.8
+      ]
     },
     {
       "width": 844,
       "height": 390,
-      "log": [
+      "observations": [
         {
-          "text": "\n0\n1만\n2만\n3만\n4만\n5만\n1970\n1990\n2010\n2027\n\n1970년, 한국의 1인당 국민소득은 287달러였습니다.",
-          "bad": []
+          "name": "lamp",
+          "t": "7.991",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "\n0\n1만\n2만\n3만\n4만\n5만\n1970\n1990\n2010\n2027\n\n4만 달러에서 5만 달러까지는 단 1년일 수도 있습니다.",
-          "bad": []
+          "name": "growth",
+          "t": "15.268",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "5만 달러 기준　약 1,407원\n조건부 추산 · 정부 공식 소득 전망 아님\n\n2027년, 처음 5만 달러를 넘을 수 있습니다.",
-          "bad": []
+          "name": "rise",
+          "t": "23.012",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "36,958\n일본\n$35,951\n$38,305\n아일랜드\n$124,328\n$88,743\n\n거주자에게 돌아가는 국민소득이 됩니다.",
-          "bad": []
+          "name": "rates",
+          "t": "28.790",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "덴마크\n아일랜드\n네덜란드\n호주\n미국\n일본\n싱가포르\n캐나다\n독일\n영국\n\n11개국 중 7개국. 5만 달러는 결승선이 아니었습니다.",
-          "bad": []
+          "name": "income",
+          "t": "43.364",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "7 · 2016\n2021\n독일\n2018\n$48,599 · 2020\n2021\n\n2025년까지 돌아오지 못한 나라는 일본뿐입니다.",
-          "bad": []
+          "name": "join",
+          "t": "47.143",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "014\n일본\n$38,305\n0\n5만\n7.5만\n10만\n2011\n2018\n2025\n\n미국과 일본의 격차는 5만 달러를 넘었습니다.",
-          "bad": []
+          "name": "hit",
+          "t": "52.024",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "02\n5만 달러를 찍고 내려온 나라들\n세계 전체 · 한 번 이상 이탈\n19곳\n\n도달한 32곳 중 19곳이 다시 내려갔습니다.",
-          "bad": []
+          "name": "eleven",
+          "t": "58.005",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "외소득\n+$1,570\n인구\n-$27,753\n환율\n$38,305\n2025\n\n14년 사이 1인당 1만 2,235달러가 줄었습니다.",
-          "bad": []
+          "name": "question",
+          "t": "62.744",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "물가\n+$46\n해외소득\n+$69\n인구\n-$4,439\n환율\n$31,627\n2022\n\n원화 약세가 네 요인의 증가분을 지웠습니다.",
-          "bad": []
+          "name": "seven",
+          "t": "79.068",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "8,743\n1인당 GDP\n$124,328\n0\n5만\n10만\n15만\n2007\n2016\n2025\n\n복귀한 해부터 10년 연속입니다.",
-          "bad": []
+          "name": "split",
+          "t": "94.688",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "4%\nGDP\n100.0%\nGNI\n71.4%\n수정 GNI*\n55.4%\n\n다국적기업의 영향을 더 걷어낸 지표가 수정 GNI입니다.",
-          "bad": []
+          "name": "world",
+          "t": "104.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "서 각각 차지한 비중\n2025년\n의료·의약품\n53.2%\n컴퓨터 서비스\n60.0%\n\n서비스 수출은 컴퓨터 서비스가 이끌었습니다.",
-          "bad": []
+          "name": "japan",
+          "t": "121.222",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "선 5만 달러\n2009년\n아일랜드\n$43,552\n노르웨이\n$80,311\n\n노르웨이는 16.7% 줄고도 8만 달러를 지켰습니다.",
-          "bad": []
+          "name": "waterfall",
+          "t": "136.818",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": " 불변 국제달러\n2013–2022\n무이탈\n16.1만\n이탈 경험\n12.0만\n한국\n9.1만\n\n집단별 중앙값과 한국을 비교했습니다.",
-          "bad": []
+          "name": "rich",
+          "t": "161.300",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "151,770\nOECD 평균\n$113,497\n한국\n$78,225\n일본\n$76,762\n\n한국은 OECD 평균의 68.9%입니다.",
-          "bad": []
+          "name": "irish",
+          "t": "174.784",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "\n2034년\n기준\n$53,362\n환율 충격\n$48,511\n0\n5만\n2025\n2030\n2035\n\n1년 만에 다시 선을 내줍니다.",
-          "bad": []
+          "name": "star",
+          "t": "181.611",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "5만 달러는 결승선이 아니라 새로운 출발선이다.",
-          "bad": []
+          "name": "pharma",
+          "t": "188.125",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "margin",
+          "t": "195.977",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "sgp",
+          "t": "206.064",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "prod",
+          "t": "213.223",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "capacity",
+          "t": "214.632",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "chips",
+          "t": "228.074",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "service",
+          "t": "237.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "nfi",
+          "t": "246.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "pop",
+          "t": "255.662",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "fx",
+          "t": "263.300",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "base",
+          "t": "278.008",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "sim",
+          "t": "289.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "ending",
+          "t": "303.692",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "last",
+          "t": "318.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         }
-      ],
-      "interactive": {
-        "chase": 0,
-        "outlook": 0,
-        "income": 0,
-        "peers": 0,
-        "japan": 0,
-        "conditions": 0,
-        "club": 0,
-        "paths": 0,
-        "line": 0,
-        "examples": 0,
-        "ireland": 0,
-        "keep": 0,
-        "buffer": 0,
-        "retention": 0,
-        "structure": 0,
-        "decompose": 0,
-        "korea": 0,
-        "simulate": 0
-      },
-      "resume": 165.561038,
-      "simulationResume": 285.8
+      ]
     },
     {
       "width": 768,
       "height": 1024,
-      "log": [
+      "observations": [
         {
-          "text": "\n0\n1만\n2만\n3만\n4만\n5만\n1970\n1990\n2010\n2027\n\n1970년, 한국의 1인당 국민소득은 287달러였습니다.",
-          "bad": []
+          "name": "lamp",
+          "t": "7.998",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "\n0\n1만\n2만\n3만\n4만\n5만\n1970\n1990\n2010\n2027\n\n4만 달러에서 5만 달러까지는 단 1년일 수도 있습니다.",
-          "bad": []
+          "name": "growth",
+          "t": "15.264",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "5만 달러 기준　약 1,407원\n조건부 추산 · 정부 공식 소득 전망 아님\n\n2027년, 처음 5만 달러를 넘을 수 있습니다.",
-          "bad": []
+          "name": "rise",
+          "t": "22.999",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "36,958\n일본\n$35,951\n$38,305\n아일랜드\n$124,328\n$88,743\n\n거주자에게 돌아가는 국민소득이 됩니다.",
-          "bad": []
+          "name": "rates",
+          "t": "28.782",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "덴마크\n아일랜드\n네덜란드\n호주\n미국\n일본\n싱가포르\n캐나다\n독일\n영국\n\n11개국 중 7개국. 5만 달러는 결승선이 아니었습니다.",
-          "bad": []
+          "name": "income",
+          "t": "43.362",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "7 · 2016\n2021\n독일\n2018\n$48,599 · 2020\n2021\n\n2025년까지 돌아오지 못한 나라는 일본뿐입니다.",
-          "bad": []
+          "name": "join",
+          "t": "47.145",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "014\n일본\n$38,305\n0\n5만\n7.5만\n10만\n2011\n2018\n2025\n\n미국과 일본의 격차는 5만 달러를 넘었습니다.",
-          "bad": []
+          "name": "hit",
+          "t": "52.021",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "02\n5만 달러를 찍고 내려온 나라들\n세계 전체 · 한 번 이상 이탈\n19곳\n\n도달한 32곳 중 19곳이 다시 내려갔습니다.",
-          "bad": []
+          "name": "eleven",
+          "t": "58.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "외소득\n+$1,570\n인구\n-$27,753\n환율\n$38,305\n2025\n\n14년 사이 1인당 1만 2,235달러가 줄었습니다.",
-          "bad": []
+          "name": "question",
+          "t": "62.743",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "물가\n+$46\n해외소득\n+$69\n인구\n-$4,439\n환율\n$31,627\n2022\n\n원화 약세가 네 요인의 증가분을 지웠습니다.",
-          "bad": []
+          "name": "seven",
+          "t": "79.064",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "8,743\n1인당 GDP\n$124,328\n0\n5만\n10만\n15만\n2007\n2016\n2025\n\n복귀한 해부터 10년 연속입니다.",
-          "bad": []
+          "name": "split",
+          "t": "94.673",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "4%\nGDP\n100.0%\nGNI\n71.4%\n수정 GNI*\n55.4%\n\n다국적기업의 영향을 더 걷어낸 지표가 수정 GNI입니다.",
-          "bad": []
+          "name": "world",
+          "t": "103.998",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "서 각각 차지한 비중\n2025년\n의료·의약품\n53.2%\n컴퓨터 서비스\n60.0%\n\n서비스 수출은 컴퓨터 서비스가 이끌었습니다.",
-          "bad": []
+          "name": "japan",
+          "t": "121.224",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "선 5만 달러\n2009년\n아일랜드\n$43,552\n노르웨이\n$80,311\n\n노르웨이는 16.7% 줄고도 8만 달러를 지켰습니다.",
-          "bad": []
+          "name": "waterfall",
+          "t": "136.817",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": " 불변 국제달러\n2013–2022\n무이탈\n16.1만\n이탈 경험\n12.0만\n한국\n9.1만\n\n집단별 중앙값과 한국을 비교했습니다.",
-          "bad": []
+          "name": "rich",
+          "t": "161.302",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "151,770\nOECD 평균\n$113,497\n한국\n$78,225\n일본\n$76,762\n\n한국은 OECD 평균의 68.9%입니다.",
-          "bad": []
+          "name": "irish",
+          "t": "174.780",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "62\n환율 충격\n$48,511\n0\n2.5만\n5만\n2025\n2028\n2030\n2033\n2035\n\n1년 만에 다시 선을 내줍니다.",
-          "bad": []
+          "name": "star",
+          "t": "181.596",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         },
         {
-          "text": "5만 달러는 결승선이 아니라 새로운 출발선이다.",
-          "bad": []
+          "name": "pharma",
+          "t": "188.128",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "margin",
+          "t": "195.970",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "sgp",
+          "t": "206.071",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "prod",
+          "t": "213.209",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "capacity",
+          "t": "214.633",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "chips",
+          "t": "228.070",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "service",
+          "t": "237.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "nfi",
+          "t": "246.004",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "pop",
+          "t": "255.652",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "fx",
+          "t": "263.298",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "base",
+          "t": "278.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "sim",
+          "t": "289.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "ending",
+          "t": "303.680",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
+        },
+        {
+          "name": "last",
+          "t": "318.000",
+          "mode": "read",
+          "outside": [],
+          "headerOverflow": 0,
+          "blank": false
         }
-      ],
-      "interactive": {
-        "chase": 0,
-        "outlook": 0,
-        "income": 0,
-        "peers": 0,
-        "japan": 0,
-        "conditions": 0,
-        "club": 0,
-        "paths": 0,
-        "line": 0,
-        "examples": 0,
-        "ireland": 0,
-        "keep": 0,
-        "buffer": 0,
-        "retention": 0,
-        "structure": 0,
-        "decompose": 0,
-        "korea": 0,
-        "simulate": 0
-      },
-      "resume": 165.560892,
-      "simulationResume": 285.8
+      ]
     }
   ],
   "errors": []

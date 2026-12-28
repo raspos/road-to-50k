@@ -1,9 +1,10 @@
 import {preview} from 'vite'
 import {createRequire} from 'node:module'
-import {writeFile} from 'node:fs/promises'
+import {mkdir,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const {chromium}=createRequire(import.meta.url)('playwright')
 const dir='../artifacts/director/'
+await mkdir(dir+'work',{recursive:true})
 const server=await preview({preview:{host:'127.0.0.1',port:5242}})
 const root=server.resolvedUrls.local[0]
 const browser=await chromium.launch({channel:'chrome'})
@@ -26,29 +27,32 @@ try {
   const video=loc('.opening video')
   assert(await video.evaluate(v=>v.muted&&v.duration===30))
   assert.equal(await video.evaluate(v=>v.videoWidth),width<=height&&width<=900?960:1920)
-  assert.equal(await loc('.opening .controls').evaluate(e=>getComputedStyle(e).opacity),'0')
+  assert.equal(await loc('.lead-tools').evaluate(e=>getComputedStyle(e).opacity),'0')
   assert.equal(await loc('.opening').innerText(),'')
   if(width===390||width===1440)await shot('open')
   console.log(width,'autoplay')
   if(width===390){
    await p.touchscreen.tap(120,200)
-   await loc('.opening [aria-label="일시정지"]').tap()
+   await loc('.lead-tools [aria-label="오프닝 일시정지"]').tap()
    assert(await video.evaluate(v=>v.paused))
-   await loc('.opening [aria-label="소리 켜기"]').tap()
-   assert(await video.evaluate(v=>!v.muted))
-   await loc('.opening [aria-label="소리 끄기"]').tap()
-   await loc('.opening [aria-label="처음부터 다시 재생"]').tap()
-   assert(await video.evaluate(v=>v.currentTime<1.5))
-   await p.waitForTimeout(2100)
-   for(const [t,focus,name] of [[3.62,58,'salvage'],[5.35,51,'dust'],[8.95,51,'steel'],[12.2,61,'harbor'],[19.6,50,'wafer'],[25.5,60,'han']]){
+   await loc('.lead-tools [aria-label="오프닝 재생"]').tap()
+   await loc('.lead-tools [aria-label="소리 켜기"]').tap()
+   await p.waitForFunction(()=>!document.querySelector('audio[src$="score.m4a"]').paused)
+   assert(await video.evaluate(v=>v.muted))
+   await loc('.lead-tools [aria-label="소리 끄기"]').tap()
+   assert(await loc('audio').evaluate(a=>a.paused))
+   for(const [t,focus,name] of [[3.62,58,'salvage'],[5.35,51,'dust'],[8.95,51,'steel'],[12.2,50,'harbor'],[19.6,50,'wafer'],[25.5,50,'han']]){
     await video.evaluate((v,t)=>{v.currentTime=t},t)
-    await p.waitForFunction(x=>getComputedStyle(document.querySelector('.opening video')).objectPosition===x+'% 50%',focus)
+    await p.waitForFunction(([t,x])=>+document.querySelector('.journey').dataset.time>=t-30&&
+     getComputedStyle(document.querySelector('.opening video')).objectPosition===x+'% 50%',[t,focus])
     await shot(name)
    }
+   assert(await loc('.city-title').isVisible())
    await video.evaluate(v=>{v.currentTime=29.4})
   } else {await p.keyboard.press('Escape')}
-  await p.waitForSelector('.opening',{state:'detached'})
-  await p.waitForSelector('.title-black')
+  await p.waitForSelector('.cover-actions')
+  assert.match(await loc('.city-title h1').innerText(),/5만 달러/)
+  await p.waitForFunction(()=>document.querySelector('.opening img[src$="-last.jpg"]')?.naturalWidth>0)
   await p.evaluate(()=>document.fonts.ready)
   const overflow=async()=>p.evaluate(()=>document.documentElement.scrollWidth-innerWidth)
   assert.equal(await overflow(),0,'overflow '+width)
@@ -57,7 +61,8 @@ try {
    await shot('title')
   }
   const go=async id=>{await p.evaluate(x=>{location.hash=x},id);await p.waitForSelector('#'+id,{state:'visible'})}
-  await loc('.show-modes button:last-child').click()
+  await loc('.cover-actions button:last-child').click()
+  await p.waitForSelector('.journey[data-mode="read"] .world-chart')
   await go('credits')
   assert.match(await loc('#film-sources').innerText(),/AI 재현/)
   await go('chase')
@@ -155,6 +160,7 @@ try {
   await p.waitForSelector('.reel-finish')
   await loc('.reel-finish button:first-child').click()
   await p.waitForFunction(()=>document.querySelector('.opening video')?.currentTime>.1)
+  assert(await video.evaluate(v=>v.currentTime<1.5))
   await p.goto(root+'#simulator',{waitUntil:'commit'})
   await p.waitForURL('**/analysis.html#simulator')
   await p.waitForSelector('#simulator input[type=range]')
@@ -167,10 +173,11 @@ try {
  }
  const p=await browser.newPage({reducedMotion:'reduce'})
  await p.goto(root)
- await p.waitForSelector('.opening [aria-label="재생"]')
+ await p.waitForSelector('.lead-tools [aria-label="오프닝 재생"]')
  assert(await p.locator('.opening video').evaluate(v=>v.paused))
- await p.locator('.opening [aria-label="인트로 건너뛰기"]').click()
- await p.waitForSelector('.title-black')
+ await p.locator('.lead-tools [aria-label="제목으로 이동"]').click()
+ await p.waitForSelector('.cover-actions')
+ assert(await p.locator('.city-title').isVisible())
  assert.equal(errors.length,0)
  await writeFile(dir+'checks.json',JSON.stringify({browser:browser.version(),checks,errors,reducedMotion:true},null,2))
 }finally{await browser.close();server.httpServer.close()}

@@ -43,7 +43,7 @@ export function Incomes({data,t}:Props){
      const amount=gdp+(gni-gdp)*k
      return <button key={id} style={{opacity:selected?.key&&selected.key!==id?.46:1}} onClick={e=>{e.stopPropagation();select({key:id,year})}}>
        <span>{data.db.countries[id].name}</span>
-       <div>{[gdp,amount].map((num,j)=><div key={j} style={{color:j?aqua:gold}}><i style={{width:num/1350+'%'}}/><b>{money(num)}</b></div>)}</div>
+       <div>{[gdp,amount].map((num,j)=><div key={j} style={{color:j?aqua:gold}}><i style={{width:num/1350+'%'}}/><b>{money(j?gni:gdp)}</b></div>)}</div>
      </button>
     })}
     {active&&<input type="range" min="2007" max="2025" value={year} onClick={e=>e.stopPropagation()} onChange={e=>select({...selected,year:+e.currentTarget.value})} aria-label="GDP와 GNI 비교 연도"/>}
