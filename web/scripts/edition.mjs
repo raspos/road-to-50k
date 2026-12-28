@@ -24,8 +24,8 @@ for(const doc of ['verification','verification-paths','archive','places','clips'
   .replace(/\[([^\]]+)\]\(\.\/clips\/[^)]+\)/g,'$1')
  await writeFile(prefix+doc+'.md',body)
 }
-const notes=['5만 달러, 그 이후  |  databrew','음악　Sound 오리지널 연주곡', '자동재생 본편은 영상과 통계 그래프가 함께 재생됩니다. 도시·산업 영상은 자료화면입니다.',
- '인트로는 1950년 서울 기록영화와 합성 먼지, AI 재현, 한강 실사으로 구성했습니다. 엔딩 마지막 장면에는 사진을 사용했습니다.',
+const notes=['5만 달러, 그 이후  |  databrew','음악　Sound 오리지널 연주곡', '독자가 조작하는 그래프를 자동재생에서도 그대로 사용합니다. 도시와 산업 현장은 자료화면입니다. 일본과 아일랜드의 불빛과 전자 기판은 해당 국가에서 촬영한 장면을 뜻하지 않습니다.',
+ '인트로는 1950년 서울 기록영화, 합성한 먼지와 불빛, AI 재현 영상, 회로 그래픽, 한강 실사로 구성했습니다. 엔딩 마지막 장면에는 사진을 사용했습니다.',
  await readFile(prefix+'intro.md','utf8')]
 for(const [film,ids] of [['엔딩',['together']],['본문',['seoul84','port','digital','ship','exports','river']]]){
  notes.push('\n'+film)

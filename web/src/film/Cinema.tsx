@@ -10,9 +10,9 @@ export function Icon({name}:{name:keyof typeof icons}){
  return <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden><path d={icons[name]}/></svg>
 }
 // Fixed portrait framing per cut. Boundaries are 24 fps master frames in pipeline/intro.py.
-const focusCuts=[[72,45],[111,58],[150,51],[228,51],[325,61],[400,50],[481,50],[546,50],[720,60]]
+const focusCuts=[[72,45],[111,58],[150,51],[228,51],[325,50],[400,50],[481,50],[546,50],[720,60]]
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-export default function Cinema({intro=false,leave,audible,sound,prepare,explore}:{explore?:()=>void;intro?:boolean;prepare?:()=>void;leave:()=>void;audible:boolean;sound:(enabled:boolean)=>void}){
+export default function Cinema({intro=false,startAt=0,leave,audible,sound,prepare,explore}:{startAt?:number;explore?:()=>void;intro?:boolean;prepare?:()=>void;leave:()=>void;audible:boolean;sound:(enabled:boolean)=>void}){
  const video=useRef<HTMLVideoElement>(null)
  const [show,setShow]=useState(false),[stopped,setStopped]=useState(reduce.matches)
  const [finished,setFinished]=useState(false),[failed,setFailed]=useState(false)
@@ -43,6 +43,7 @@ export default function Cinema({intro=false,leave,audible,sound,prepare,explore}
  function rewind(){video.current!.currentTime=0; play()}
  useEffect(()=>{
    const v=video.current!
+   if(startAt>0)v.currentTime=startAt
    let scheduled=0
    function frame(){
      const t=v.currentTime
@@ -73,7 +74,7 @@ export default function Cinema({intro=false,leave,audible,sound,prepare,explore}
    onPointerMove={e=>{if(e.pointerType==='mouse'&&(e.movementX||e.movementY))reveal()}} onPointerDown={reveal} onFocus={reveal}>
    <video key={file} ref={video} src={stream+'.mp4'} muted={!audible} autoPlay={intro&&!reduce.matches} playsInline
      preload={intro?'auto':'none'} poster={stream+'.jpg'} disablePictureInPicture
-     aria-label={intro?'서울의 폐허에서 한강 야경까지. 제철과 수출항, 반도체와 도로는 AI 재현. 30초, 대사 없음':'서울 거리와 한강의 일상. 18초, 대사 없음'}
+     aria-label={intro?'서울의 폐허에서 한강 야경까지. 제철과 수출항, 반도체와 도로는 AI 재현과 그래픽 합성. 30초, 대사 없음':'서울 거리와 한강의 일상. 18초, 대사 없음'}
      onPlay={()=>{setStopped(false);setFinished(false)}} onPause={()=>setStopped(true)}
      onError={()=>setFailed(true)}
      onTimeUpdate={e=>{

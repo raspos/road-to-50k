@@ -33,6 +33,7 @@ try{
  assert(events.some(e=>e.type==='ended'&&e.t===30))
  await c.send('Network.emulateNetworkConditions',{offline:false,latency:0,downloadThroughput:-1,uploadThroughput:-1})
  await p.locator('.show-modes button:last-child').click()
+ await p.locator('.stage-notes').click()
  await p.locator('.show-source').click()
  await p.waitForSelector('#film-sources')
  for(const width of [390,1440]){

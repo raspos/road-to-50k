@@ -3,7 +3,7 @@ import type {Point} from '../lab/model'
 import type {Library} from './program'
 
 export type Selection={year?:number;key?:string;detail?:string;fx?:number}
-export const Inspector=createContext<{selected?:Selection,select:(v:Selection)=>void}>({select:()=>{}})
+export const Inspector=createContext<{selected?:Selection,active?:boolean,select:(v:Selection)=>void}>({select:()=>{}})
 export const gold='#ffcf83',aqua='#7dded5',coral='#ff987d'
 const clamp=(x:number)=>Math.max(0,Math.min(1,x))
 const ease=(n:number)=>{const x=clamp(n);return x*x*(3-2*x)}
@@ -90,18 +90,18 @@ function Lines({year:progress,traces,caption,unit,...rest}:Parameters<typeof Plo
 function Bars({list,t,duration,unit,headline,caption,limit,positive}:{
  list:[string,number,string][],t:number,duration:number,unit:string,headline:string,caption:string,limit?:number,positive?:boolean
 }){
- const {selected,select}=useContext(Inspector)
+ const {selected,select,active}=useContext(Inspector)
  const max=Math.max(...list.map(([,v])=>Math.abs(v)),limit||0)
  return <><div className="reel-body">
   <div className="reel-data"><small>{unit}</small><strong className="statistic">{headline}</strong></div>
   <div className="reel-bars">
   {list.map(([label,v,num],i)=>{
-   const width=Math.abs(v)/max*(positive?100:50)*(selected?1:ease((t-i*duration)/1.4))
-   return <div key={label} role="button" tabIndex={0} aria-pressed={selected?.key===label} style={{opacity:selected&&selected.key!==label?.36:1}}
-   onClick={e=>{e.stopPropagation();select({key:label,detail:label+'　'+num})}} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.click()}}><span>{label}</span><div className="reel-axis">
+   const width=Math.abs(v)/max*(positive?100:50)*(active?1:ease((t-i*duration)/1.4))
+   return <div key={i} role="button" tabIndex={0} aria-pressed={selected?.key===label} style={{opacity:selected&&selected.key!==label?.36:1}}
+   onClick={e=>{e.stopPropagation();select({key:label,detail:label+'　'+num})}} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.click()}}}><span>{label}</span><div className="reel-axis">
     {!positive&&<em/>}<i style={{left:(positive?0:v<0?50-width:50)+'%',width:width+'%',background:v<0?coral:i%2?aqua:gold}}/>
     {limit&&<em style={{left:limit/max*100+'%',background:gold}}/>}</div>
-    <b style={{opacity:selected?1:ease((t-i*duration)/1.35),color:v<0?coral:undefined}}>{num}</b></div>
+    <b style={{opacity:active?1:ease((t-i*duration)/1.35),color:v<0?coral:undefined}}>{num}</b></div>
   })}
   </div>
  </div><Caption>{selected?.detail??caption}</Caption></>
@@ -117,7 +117,7 @@ function Club({db,t}:Pick<Library,'db'>&{t:number}){
   <small>{t<101?year+'년까지 · 세계 전체':'세계 전체 · 한 번 이상 이탈'}</small>
   <strong style={{color:t<101?gold:coral}}>{t<101?entered:count}<i>곳</i></strong>
  </div><div className="reel-lights" role="img" aria-label={'경제권 하나당 점 하나, 기준선 이탈 '+count+'곳'}>
-  {members.map((c,i)=><div key={c.iso3} title={c.name} role="button" tabIndex={0} aria-label={c.name} onKeyDown={e=>{if(e.key==='Enter')e.currentTarget.click()}} onClick={e=>{e.stopPropagation();select({detail:c.name+'　'+c.first50+'년 진입 · '+(c.exits.length?c.exits[0]+'년 이탈':'이탈 미관측')})}}><i style={{background:i>=entered?'#43505e':fallen.slice(0,count).includes(c)?coral:gold,opacity:i>=entered?.4:1}}/></div>)}
+  {members.map((c,i)=><div key={c.iso3} title={c.name} role="button" tabIndex={0} aria-label={c.name} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.click()}}} onClick={e=>{e.stopPropagation();select({detail:c.name+'　'+c.first50+'년 진입 · '+(c.exits.length?c.exits[0]+'년 이탈':'이탈 미관측')})}}><i style={{background:i>=entered?'#43505e':fallen.slice(0,count).includes(c)?coral:gold,opacity:i>=entered?.4:1}}/></div>)}
  </div></div><Caption>{selected?.detail??(t<101?'세계 217개 경제권으로 시야를 넓히면.':'도달한 32곳 중 19곳이 다시 내려갔습니다.')}</Caption></>
 }
 export {money,clamp,ease,clock,value,Caption,Lines,Bars,Club}

@@ -41,6 +41,12 @@ try{
  await p.waitForFunction(start=>Number(document.querySelector('.live-head')?.getAttribute('cx'))>Number(start)+20,x)
  const rate=Number(process.env.TEST_RATE||1)
  if(rate!==1)await p.locator('.reel-media').evaluate((v,r)=>{v.playbackRate=r},rate)
+ if(rate===1&&process.env.CAPTURE){
+   for(const s of [19,30,42,46,49,51,55,59,68,74,79,84,93,101,109,120,123,126,135,143,151,162,168,174,181,188,196,206,215,226,237,245,254,264,274,283,291,297,309,315]){
+     await p.waitForFunction(t=>document.querySelector('.reel-media').currentTime>=t,s)
+     await p.screenshot({path:'../artifacts/director/work/v4-run'+s+'-1280.jpg',quality:86})
+   }
+ }
  await p.waitForSelector('.reel-finish',{timeout:385000})
  await p.waitForFunction(()=>document.querySelector('.reel-media').ended)
  const {events,chapters,scenes}=await p.evaluate(()=>({events:window.marks,chapters:window.chapters,scenes:window.scenes}))
@@ -57,7 +63,7 @@ try{
  await disabled.goto(root)
  await disabled.waitForSelector('.opening.reveal',{timeout:5000})
  await disabled.locator('[aria-label="인터랙티브 열기"]').click()
- await disabled.waitForSelector('#chase .first-chart')
+ await disabled.waitForSelector('.world-chart')
  assert.deepEqual(errors,[])
- await writeFile('../artifacts/director/'+(process.env.WITH_SOUND?'playback-audible':'playback')+'.json',JSON.stringify({rateAfter12s:rate,events,chapters,scenes,errors,autoplayDenied:'interactive available',deepLinks:['ireland','future']},null,2))
+ await writeFile('../artifacts/director/'+(process.env.SCREEN_LOG||(process.env.WITH_SOUND?'playback-audible':'playback'))+'.json',JSON.stringify({rateAfter12s:rate,events,chapters,scenes,errors,autoplayDenied:'interactive available',deepLinks:['ireland','future']},null,2))
 }finally{await b.close();server.httpServer.close()}

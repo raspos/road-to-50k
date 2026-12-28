@@ -144,9 +144,9 @@ export default function Article({data,page,go,replay,play}:Props){
    <section id="film-sources" className="film-sources">
     <h3>영상과 음악</h3>
     <p><b>기록영상</b>　첫 6.25초는 미 육군 통신대가 촬영한 1950년 10월 전쟁 중 서울입니다. 손에서 흩어지는 먼지는 합성했습니다.</p>
-    <p><b>AI 재현</b>　6.25~22.75초의 제철소, 수출항, 반도체와 교차로는 Runway로 재현했습니다. 실제 사업장이나 도로의 기록은 아닙니다.</p>
+    <p><b>AI 재현</b>　6.25~22.75초의 제철소, 수출항, 웨이퍼 반사광과 교차로는 Runway로 재현했습니다. 16.67~20.04초에는 컨테이너와 도로에 맞춰 그린 회로를 합성했습니다. 실제 사업장이나 도로의 기록은 아닙니다.</p>
     <p><b>자료화면</b>　마지막 장면은 김주언 작가가 촬영한 서울 한강의 저녁입니다.</p>
-    <p><b>본편</b>　서울의 도로와 한강, 항구, 전자기판은 실제 촬영 영상입니다. 특정 과거 연도의 현장을 뜻하지 않습니다. 시간에 맞춰 나타나는 선과 막대는 본문 데이터에서 직접 그립니다. 음악은 Sound로 제작한 연주곡입니다.</p>
+    <p><b>본편</b>　서울의 도로와 한강, 항구, 전자기판은 실제 촬영 영상입니다. 일본과 아일랜드 장면의 도시 불빛과 기판은 산업을 나타내는 자료화면이며 현지나 해당 연도의 기록은 아닙니다. 시간에 맞춰 나타나는 선과 막대는 본문 데이터에서 직접 그립니다. 음악은 Sound로 제작한 연주곡입니다.</p>
     <p lang="en">U.S. Army Signal Corps · 111-ADC-8403<br/>Courtesy: National Archives and Records Administration</p>
     <div className="lab-links"><a href="./edition/intro.md">장면별 출처와 시각</a><a href="./edition/clips.md">본편 자료화면</a><a href="./edition/film-credits.txt">원작자와 이용 조건</a><a href="#title">타이틀로 돌아가기 ↑</a></div>
    </section>

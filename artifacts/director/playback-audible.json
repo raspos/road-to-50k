@@ -1,44 +1,76 @@
 {
-  "rateAfter12s": 2,
+  "rateAfter12s": 1,
   "events": [
     {
       "type": "waiting",
       "track": "intro",
       "t": 0,
       "muted": true,
-      "ms": 986,
+      "ms": 1048,
       "frames": 0
     },
     {
       "type": "playing",
       "track": "intro",
-      "t": 0.000458,
+      "t": 0,
       "muted": true,
-      "ms": 1654,
+      "ms": 1812,
       "frames": 4
+    },
+    {
+      "type": "waiting",
+      "track": "intro",
+      "t": 21.448205,
+      "muted": false,
+      "ms": 24099,
+      "frames": 434
+    },
+    {
+      "type": "playing",
+      "track": "intro",
+      "t": 21.5,
+      "muted": false,
+      "ms": 24178,
+      "frames": 522
     },
     {
       "type": "ended",
       "track": "intro",
       "t": 30,
       "muted": false,
-      "ms": 32522,
+      "ms": 32721,
       "frames": 720
     },
     {
       "type": "playing",
       "track": "reel-media",
-      "t": 0.014937,
+      "t": 0.144461,
       "muted": false,
-      "ms": 32612,
+      "ms": 32916,
       "frames": 4
+    },
+    {
+      "type": "waiting",
+      "track": "reel-media",
+      "t": 317.58018,
+      "muted": false,
+      "ms": 350350,
+      "frames": 7566
+    },
+    {
+      "type": "playing",
+      "track": "reel-media",
+      "t": 317.62,
+      "muted": false,
+      "ms": 352175,
+      "frames": 7628
     },
     {
       "type": "ended",
       "track": "reel-media",
       "t": 318,
       "muted": false,
-      "ms": 197789,
+      "ms": 352623,
       "frames": 7632
     }
   ],

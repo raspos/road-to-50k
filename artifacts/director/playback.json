@@ -6,56 +6,40 @@
       "track": "intro",
       "t": 0,
       "muted": true,
-      "ms": 938,
+      "ms": 1191,
       "frames": 0
     },
     {
       "type": "playing",
       "track": "intro",
-      "t": 0.003042,
+      "t": 0.008587,
       "muted": true,
-      "ms": 1436,
+      "ms": 1639,
       "frames": 4
     },
     {
       "type": "ended",
       "track": "intro",
       "t": 30,
-      "muted": true,
-      "ms": 31475,
+      "muted": false,
+      "ms": 32187,
       "frames": 720
     },
     {
       "type": "playing",
       "track": "reel-media",
-      "t": 0.003171,
-      "muted": true,
-      "ms": 31488,
-      "frames": 4
-    },
-    {
-      "type": "waiting",
-      "track": "reel-media",
-      "t": 160.100212,
-      "muted": true,
-      "ms": 191626,
-      "frames": 3753
-    },
-    {
-      "type": "playing",
-      "track": "reel-media",
-      "t": 160.161178,
-      "muted": true,
-      "ms": 192679,
-      "frames": 3849
+      "t": 0.039697,
+      "muted": false,
+      "ms": 32297,
+      "frames": 8
     },
     {
       "type": "ended",
       "track": "reel-media",
       "t": 318,
-      "muted": true,
-      "ms": 350576,
-      "frames": 7632
+      "muted": false,
+      "ms": 350271,
+      "frames": 7636
     }
   ],
   "chapters": [

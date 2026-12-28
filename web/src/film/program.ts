@@ -12,6 +12,18 @@ export const acts=[
  {at:266,id:'future',label:'미래',title:'2035년의 대한민국'},
  {at:300,id:'end',label:'에필로그',title:'5만 달러 국가에 사는 사람들'}
 ]
+// [first frame of the subject, inspection frame, label]. The same cues drive
+// the scrubber and the scene selector. No alternate chart pages are loaded.
+export const stops:[number,number,string][]=[
+ [6,22.9,'한국의 55년'],[25,29.2,'달성 환율'],[36,43.2,'GDP와 GNI'],[45,58,'11개국의 경로'],
+ [67.6,79,'이탈과 복귀'],[81,94.5,'동시 진입국'],[96,105,'세계 전체'],
+ [107,121,'일본의 궤적'],[123,136.8,'엔화와 소득'],[139,144.8,'원화와 소득'],
+ [146,161.8,'세 나라의 회복'],[163,174.7,'아일랜드'],[176,181,'수정 GNI'],[183,188.5,'수출 산업'],
+ [190,195.5,'소득의 여유 폭'],[197,206.8,'미국·싱가포르'],[208,215,'생산성 격차'],
+ [217,228,'반도체 수출'],[230,237,'서비스업'],[239,246.7,'국외 소득'],[248,255.1,'생산연령인구'],
+ [256,264,'환율 민감도'],[266,289.6,'2035년 실험'],[300,308,'에필로그']
+]
+export const stopAt=(s:number)=>stops.reduce((a,[at],i)=>s>=at?i:a,0)
 export const duration=318
 export const actAt=(s:number)=>acts.reduce((a,b,i)=>s>=b.at?i:a,0)
 export const pages=[

@@ -1,0 +1,698 @@
+[
+  {
+    "width": 1366,
+    "height": 768,
+    "views": [
+      {
+        "sc": "9.6",
+        "label": "한국의 55년",
+        "controls": 3,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "25",
+        "label": "달성 환율",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "36",
+        "label": "GDP와 GNI",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "45",
+        "label": "11개국의 경로",
+        "controls": 12,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "67.6",
+        "label": "이탈과 복귀",
+        "controls": 8,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "81",
+        "label": "동시 진입국",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "96",
+        "label": "세계 전체",
+        "controls": 33,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "110.6",
+        "label": "일본의 궤적",
+        "controls": 3,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "123",
+        "label": "엔화와 소득",
+        "controls": 8,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "139",
+        "label": "원화와 소득",
+        "controls": 8,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "149.6",
+        "label": "세 나라의 회복",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "163",
+        "label": "아일랜드",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "176",
+        "label": "수정 GNI",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "183",
+        "label": "수출 산업",
+        "controls": 3,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "190",
+        "label": "소득의 여유 폭",
+        "controls": 3,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "197",
+        "label": "미국·싱가포르",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "208",
+        "label": "생산성 격차",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "220.6",
+        "label": "반도체 수출",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "230",
+        "label": "서비스업",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "239",
+        "label": "국외 소득",
+        "controls": 6,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "248",
+        "label": "생산연령인구",
+        "controls": 6,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "256",
+        "label": "환율 민감도",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "269.6",
+        "label": "2035년 실험",
+        "controls": 11,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "300",
+        "label": "에필로그",
+        "controls": 1,
+        "overhang": 0,
+        "outside": []
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "views": [
+      {
+        "sc": "9.6",
+        "label": "한국의 55년",
+        "controls": 3,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "25",
+        "label": "달성 환율",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "36",
+        "label": "GDP와 GNI",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "45",
+        "label": "11개국의 경로",
+        "controls": 12,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "67.6",
+        "label": "이탈과 복귀",
+        "controls": 8,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "81",
+        "label": "동시 진입국",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "96",
+        "label": "세계 전체",
+        "controls": 33,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "110.6",
+        "label": "일본의 궤적",
+        "controls": 3,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "123",
+        "label": "엔화와 소득",
+        "controls": 8,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "139",
+        "label": "원화와 소득",
+        "controls": 8,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "149.6",
+        "label": "세 나라의 회복",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "163",
+        "label": "아일랜드",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "176",
+        "label": "수정 GNI",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "183",
+        "label": "수출 산업",
+        "controls": 3,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "190",
+        "label": "소득의 여유 폭",
+        "controls": 3,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "197",
+        "label": "미국·싱가포르",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "208",
+        "label": "생산성 격차",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "220.6",
+        "label": "반도체 수출",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "230",
+        "label": "서비스업",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "239",
+        "label": "국외 소득",
+        "controls": 6,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "248",
+        "label": "생산연령인구",
+        "controls": 6,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "256",
+        "label": "환율 민감도",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "269.6",
+        "label": "2035년 실험",
+        "controls": 11,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "300",
+        "label": "에필로그",
+        "controls": 1,
+        "overhang": 0,
+        "outside": []
+      }
+    ]
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "views": [
+      {
+        "sc": "9.6",
+        "label": "한국의 55년",
+        "controls": 3,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "25",
+        "label": "달성 환율",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "36",
+        "label": "GDP와 GNI",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "45",
+        "label": "11개국의 경로",
+        "controls": 12,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "67.6",
+        "label": "이탈과 복귀",
+        "controls": 8,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "81",
+        "label": "동시 진입국",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "96",
+        "label": "세계 전체",
+        "controls": 33,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "110.6",
+        "label": "일본의 궤적",
+        "controls": 3,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "123",
+        "label": "엔화와 소득",
+        "controls": 8,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "139",
+        "label": "원화와 소득",
+        "controls": 8,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "149.6",
+        "label": "세 나라의 회복",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "163",
+        "label": "아일랜드",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "176",
+        "label": "수정 GNI",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "183",
+        "label": "수출 산업",
+        "controls": 3,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "190",
+        "label": "소득의 여유 폭",
+        "controls": 3,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "197",
+        "label": "미국·싱가포르",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "208",
+        "label": "생산성 격차",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "220.6",
+        "label": "반도체 수출",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "230",
+        "label": "서비스업",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "239",
+        "label": "국외 소득",
+        "controls": 6,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "248",
+        "label": "생산연령인구",
+        "controls": 6,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "256",
+        "label": "환율 민감도",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "269.6",
+        "label": "2035년 실험",
+        "controls": 11,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "300",
+        "label": "에필로그",
+        "controls": 1,
+        "overhang": 0,
+        "outside": []
+      }
+    ]
+  },
+  {
+    "width": 844,
+    "height": 390,
+    "views": [
+      {
+        "sc": "9.6",
+        "label": "한국의 55년",
+        "controls": 3,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "25",
+        "label": "달성 환율",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "36",
+        "label": "GDP와 GNI",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "45",
+        "label": "11개국의 경로",
+        "controls": 12,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "67.6",
+        "label": "이탈과 복귀",
+        "controls": 8,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "81",
+        "label": "동시 진입국",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "96",
+        "label": "세계 전체",
+        "controls": 33,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "110.6",
+        "label": "일본의 궤적",
+        "controls": 3,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "123",
+        "label": "엔화와 소득",
+        "controls": 8,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "139",
+        "label": "원화와 소득",
+        "controls": 8,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "149.6",
+        "label": "세 나라의 회복",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "163",
+        "label": "아일랜드",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "176",
+        "label": "수정 GNI",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "183",
+        "label": "수출 산업",
+        "controls": 3,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "190",
+        "label": "소득의 여유 폭",
+        "controls": 3,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "197",
+        "label": "미국·싱가포르",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "208",
+        "label": "생산성 격차",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "220.6",
+        "label": "반도체 수출",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "230",
+        "label": "서비스업",
+        "controls": 5,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "239",
+        "label": "국외 소득",
+        "controls": 6,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "248",
+        "label": "생산연령인구",
+        "controls": 6,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "256",
+        "label": "환율 민감도",
+        "controls": 4,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "269.6",
+        "label": "2035년 실험",
+        "controls": 11,
+        "overhang": 0,
+        "outside": []
+      },
+      {
+        "sc": "300",
+        "label": "에필로그",
+        "controls": 1,
+        "overhang": 0,
+        "outside": []
+      }
+    ]
+  }
+]

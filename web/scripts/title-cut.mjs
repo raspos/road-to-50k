@@ -31,6 +31,6 @@ ff('-framerate','24','-i','card/%03d.png','-an','-vf','format=yuv420p,setparams=
 await writeFile(dir+'/screen.txt',"file 'threshold.mp4'\nfile 'card.mp4'\n")
 ff('-f','concat','-safe','0','-i','screen.txt','-i','threshold.wav','-map','0:v','-map','1:a',
    '-map_metadata','0','-c:v','copy','-c:a','aac','-b:a','192k','-movflags','+faststart',
-   '-metadata','comment=AI reconstruction 6.25 to 22.75 s. 1950 Seoul US Army Signal Corps 111-ADC-8403 Courtesy: National Archives and Records Administration. Seoul: Jueon Kim via Pexels. Sound score. See docs/intro.md.','../Opening-Title.mp4')
+   '-metadata','comment=AI reconstruction and circuit graphics 6.25 to 22.75 s. 1950 Seoul US Army Signal Corps 111-ADC-8403 Courtesy: National Archives and Records Administration. Seoul: Jueon Kim via Pexels. Sound score. See docs/intro.md.','../Opening-Title.mp4')
 ff('-xerror','-i','../Opening-Title.mp4','-f','null','-')
 console.log('Opening-Title.mp4')
