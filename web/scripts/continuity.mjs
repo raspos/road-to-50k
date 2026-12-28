@@ -200,6 +200,15 @@ async function journey(p,url){
  await p.waitForFunction(()=>document.querySelector('.interlude video')?.readyState>=2)
  await q('.reel-finish').waitFor()
  assert.equal((await at()).time,318)
+ // Manual arrival at the last pixel during playback must not arm a restart.
+ await link(310)
+ await p.keyboard.press('End')
+ await q('.reel-finish').waitFor()
+ await waitForMode('read')
+ const last=await at()
+ await p.waitForTimeout(4200)
+ await same(last)
+ assert.equal(last.time,318)
  assert.deepEqual(errors,[])
  console.log('OK  Ireland 2008/09, income, population, five simulation variables, FX shock, same SVG and end')
 }

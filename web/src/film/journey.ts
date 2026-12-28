@@ -95,7 +95,8 @@ export function useJourney(start:number,initial:Mode){
      if(m==='await'){
        if(touch.current)deadline.current=now+4000
        const seconds=Math.ceil((deadline.current-now)/1000)
-       if(seconds<=0)run()
+       if(head.current>=duration)change('read')
+       else if(seconds<=0)run()
        else setCount(seconds)
        return
      }
@@ -124,6 +125,8 @@ export function useJourney(start:number,initial:Mode){
      // The browser rounds the scroll extent to CSS pixels. Snap the two
      // edges so all viewport heights can reach the final controls.
      const atEnd=scrollY>=document.documentElement.scrollHeight-height.current-1
+     // At the end there is nothing to resume. Replaying needs a deliberate click.
+     if(atEnd)change('read')
      place(atEnd?duration:translate(scrollY/height.current,1),false)
    }
    const input=(e:Event)=>{
