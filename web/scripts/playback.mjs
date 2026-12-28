@@ -30,6 +30,10 @@ try{
  await p.waitForSelector('.st-structure select')
  await p.waitForTimeout(550)
  console.log('keep',await p.locator('#keep').evaluate(e=>e.getBoundingClientRect().top))
+ await p.goto(root+'?read#ireland')
+ await p.waitForSelector('#ireland .ie-streak')
+ await p.evaluate(()=>document.fonts.ready)
+ await p.waitForFunction(()=>Math.abs(document.getElementById('ireland').getBoundingClientRect().top)<120)
  await p.goto(root+'?read#future')
  await p.waitForTimeout(300)
  assert(await p.locator('#future').evaluate(e=>e.getBoundingClientRect().top<100))
@@ -40,5 +44,5 @@ try{
  assert(await disabled.locator('.opening video').evaluate(v=>v.paused))
  await disabled.locator('[aria-label="인트로 건너뛰기"]').click()
  await disabled.waitForSelector('.reading')
- await writeFile('../artifacts/director/playback.json',JSON.stringify({events,errors,autoplayDenied:'skip',deepLinks:['keep','future']},null,2))
+ await writeFile('../artifacts/director/playback.json',JSON.stringify({events,errors,autoplayDenied:'skip',deepLinks:['keep','ireland','future']},null,2))
 }finally{await b.close();server.httpServer.close()}

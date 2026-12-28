@@ -59,17 +59,17 @@
 .cushion label{display:block;margin-top:22px}
 .cushion strong{font:500 26px Outfit;color:var(--gold)}
 .fall-bars{position:relative}
-.limit{height:28px;position:relative;left:71.43%;width:fit-content}
+.limit{height:28px;position:relative;left:50%;width:fit-content}
 .limit span{position:relative;left:-50%;font-size:14px;color:var(--gold)}
 .fall-row{padding:15px 0}
 .fall-row>div{position:relative;height:25px;margin:15px 0}
-.fall-row>div:after{content:'';position:absolute;inset:-10px auto -10px 71.43%;border-left:1px dashed var(--paper)}
+.fall-row>div:after{content:'';position:absolute;inset:-10px auto -10px 50%;border-left:1px dashed var(--paper)}
 .fall-row>div i{position:absolute;inset:0 auto 0 0;background:#344353}
 .journal .postcard{background:#060b12}
 .journal .postcard .casebar{margin:0}
 .panorama{position:relative;isolation:isolate;display:grid;min-height:clamp(320px,60svh,740px);overflow:hidden}
 .panorama:after{background:linear-gradient(0deg,#060b12,transparent 65%)}
-.postcard.in-frame .panorama img{animation:travel 7s ease-out both}
+.panorama.in-frame img{animation:travel 7s ease-out both}
 @keyframes travel{from{transform:scale(1.09) translateX(-1.5%)}to{transform:scale(1)}}
 .journal .panorama .lab-wrap{margin-top:auto;margin-bottom:12px}
 .journal .panorama h2,.journal .interlude h2{font-size:clamp(36px,4.2vw,66px)}
@@ -123,3 +123,8 @@
  .journal .subtitle{bottom:22%}
 }
 @media(max-height:480px){.journal .chapter-heading{padding-block:55px 32px}.journal .subtitle{bottom:26%}}
+.film-sources{margin:64px auto 24px;max-width:760px;border-top:1px solid #3b4857;padding-top:32px;scroll-margin-top:86px;word-break:keep-all;overflow-wrap:anywhere}
+.film-sources h3{font-size:22px;color:#f1f4f7}
+.film-sources p{font-size:15px;color:#bdc7d2;line-height:1.85;margin:16px 0}
+.film-sources p[lang]{font-size:13px}
+.film-sources b{color:var(--gold)}

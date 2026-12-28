@@ -139,8 +139,8 @@ function Annual({report,metric,peer}:{report:Report;metric:Metric;peer:Economy})
 
 function Dashboard({report}:{report:Report}) {
   const {metrics,countries,meta}=report;
-  const [key,setKey]=useState("fxVolatility");
-  const [selected,select]=useState("DNK");
+  const [key,setKey]=useState("nfi");
+  const [selected,select]=useState("IRL");
   const metric=metrics.find(m=>m.key===key) ?? metrics[0];
   const peer=countries[selected];
   const list=Object.values(countries).sort((a,b)=>a.name.localeCompare(b.name,"ko"));
@@ -209,7 +209,7 @@ export default function Structure() {
       if(!response.ok) throw Error();
       return response.json();
     }).then((data:Report)=>{
-      if (!data.metrics?.length || !data.countries?.KOR || !data.countries.DNK) throw Error();
+      if (!data.metrics?.length || !data.countries?.KOR || !data.countries.IRL) throw Error();
       setReport(data);
     }).catch(()=>{ if(!request.signal.aborted) setError(true) });
     return ()=>request.abort();

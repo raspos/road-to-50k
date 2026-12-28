@@ -2,28 +2,36 @@
 
 음악　Sound 오리지널 연주곡
 
-영상은 아래 사진과 실사 영상의 일부를 확대·이동하고 색과 시간을 조정해 편집했습니다.
+인트로는 서울 기록영화·산업 자료화면·서울 실사·AI 재현 두 장면으로 구성했습니다. 엔딩 마지막 장면에는 사진을 사용했습니다.
 
+# 5만 달러, 그 이후　|　인트로의 열한 장면
 
-인트로
+30초 · 1920×1080 · 24fps · 720프레임. 세로 화면에는 같은 영상을 피사체 위치에 맞춰 자른 960×960 전송본을 사용한다. 장면 전환 시각은 초 단위로 반올림했다. 각 구간은 해당 첫 프레임부터 다음 컷 직전까지다.
 
-잔해를 뒤지는 시민들 · 1950-11-01 · Capt. F. L. Scheiber, U.S. Army · NARA 111-SC-351697 · https://commons.wikimedia.org/wiki/File:SeoulWarDamage1.jpg · 미 육군 · 미국 퍼블릭 도메인 · https://commons.wikimedia.org/wiki/Template:PD-USGov-Military-Army
+**방직공장과 웨이퍼 이송은 Runway로 생성한 AI 재현이다.** 그 시대의 산업을 보여주기 위해 가상의 장면을 연출했다. 특정 인물이나 기업, 실제 공정의 세부 동작을 기록한 자료로 쓸 수 없다. 재현 두 컷은 총 160프레임이다. 글자와 설명은 재생 뒤 웹페이지에만 나온다.
 
-한강대교 복구공사 준공식 · 1958-05-15 · 서울특별시청 · 서울사진아카이브 · https://commons.wikimedia.org/wiki/File:%ED%95%9C%EA%B0%95%EB%8C%80%EA%B5%90_%EC%A4%80%EA%B3%B5%EC%8B%9D.jpg · 한국 보호기간 만료 표기 · https://commons.wikimedia.org/wiki/Template:PD-South_Korea
+|초|시작 프레임|구분|화면 및 출처|
+|---|---:|---|---|
+|0.00–2.50|0|기록영상|1950년 10월 전쟁 중 서울. 무너진 집들 사이를 걷는 사람들. [NARA 111-ADC-8403](https://catalog.archives.gov/id/22168)|
+|2.50–4.08|60|기록영상|같은 촬영분. 폐허 속 벽돌을 가려내는 사람.|
+|4.08–5.42|98|기록영상|같은 촬영분. 벽돌에 붙은 잔해를 떼는 손.|
+|5.42–7.00|130|기록영상|1960년 8월 서울 주택단지 공사장. 벽돌 위에 모르타르를 바르는 손. [NARA 111-LC-44092](https://catalog.archives.gov/id/28210)|
+|7.00–10.42|168|**AI 재현**|1960년대 방직공장을 상상해 연출했다. 직물의 결을 따라 움직이며 색이 돌아온다.|
+|10.42–11.67|250|산업 자료화면|용광로의 불꽃. [Mike Sangma](https://www.pexels.com/video/furnace-sparks-6997856/)|
+|11.67–13.33|280|산업 자료화면|자동차 생산설비의 움직임. [Engin Altundağ](https://www.pexels.com/video/automated-car-factory-6450803/)|
+|13.33–15.67|320|산업 자료화면|항구의 크레인과 화물선. [Glenn Langhorst](https://www.pexels.com/video/container-ship-in-harbor-10452360/)|
+|15.67–17.58|376|서울 실사|구름이 지나가는 서울 도심을 빠르게 재생했다. [Jong Ho CHA](https://www.pexels.com/video/scenic-aerial-view-of-seoul-cityscape-30605452/)|
+|17.58–20.83|422|**AI 재현**|반도체 장비가 웨이퍼를 옮긴다. 표면에 빛이 가로로 번진다.|
+|20.83–30.00|500|서울 실사|한강 교량에 조명이 켜진다. 25초에 음악이 멎고 29.42초 무렵 암전한다. [Jueon Kim 김주언](https://www.pexels.com/video/scenic-seoul-cityscape-at-twilight-37522118/)|
 
-금성 라디오공장 작업광경 · 1962 · 대한민국정부 · 국가기록원 0014399968 · https://commons.wikimedia.org/wiki/File:LG_Radio_Factory_1962-1.JPG · 한국 보호기간 만료 표기 · https://commons.wikimedia.org/wiki/Template:PD-South_Korea
+촬영 U.S. Army Signal Corps · 소장 미국 국립기록원, Record Group 111
+Courtesy: National Archives and Records Administration
 
-경부고속도로 수원~오산 구간 개통 · 1968-12-30 · 경기도청 · 경기도 멀티미디어 · https://commons.wikimedia.org/wiki/File:%EA%B2%BD%EB%B6%80%EA%B3%A0%EC%86%8D%EB%8F%84%EB%A1%9C-%EC%88%98%EC%9B%90-%EC%98%A4%EC%82%B0%EA%B0%84_%EA%B0%9C%ED%86%B54-1968.jpg · 한국 보호기간 만료 표기 · https://commons.wikimedia.org/wiki/Template:PD-South_Korea
+- [기록영화 대조 및 이용 근거](history.md)에서 원본 식별자와 촬영 시점을 확인할 수 있다. 1950년 10월은 전쟁 중이고 1960년 8월은 정전 이후다. 흑백 기록 네 컷은 화면 비율을 맞추고 밝기와 대비를 조정했다. 사진 확대나 AI 보간을 하지 않았다.
+- [산업 영상 편집 내역](industry.md)의 세 장면은 제작국이나 연도를 특정하지 않는다. 한국의 특정 공장 또는 당시의 수출항으로 인용할 수 없다. 산업과 서울 실사는 [Pexels 이용 조건](https://www.pexels.com/license/)을 따르며 원음은 쓰지 않았다. 서울 영상 두 편의 게시일은 각각 2025년 2월 7일, 2026년 5월 10일이다.
+- 음악은 Sound로 제작한 오리지널 연주곡을 편집했다. 영상에 내레이션, 로고, 숫자, 자막을 합성하지 않았다. [원고](script.md)는 별도다. 10초 검토본에서도 7초부터 AI 재현이 나온다. 별도 17.5초 홍보편의 AI 재현은 2.88~3.96초와 5.63~6.25초다.
+- 본편 밖에서 영상을 제공할 때 이 출처와 재현 구분을 함께 제시한다. 작품 내 영상의 원작자와 출처는 [통합 크레디트](./film-credits.txt)에서도 확인할 수 있다.
 
-한국수출산업단지공단 본부(1990년대) · 1990년대 · 서울역사박물관 · 서울역사아카이브 · https://museum.seoul.go.kr/archive/archiveNew/NR_archiveView.do?ctgryId=CTGRY439&type=A&upperNodeId=CTGRY440&fileSn=300&fileId=H-TRNS-53217-440 · 공공누리 제1유형 · https://www.kogl.or.kr/info/licenseType1.do
-
-서울 구로구 전경 · Guro District, Seoul (2005) · 2005년 자료, 촬영일 미상 · Kokys73 · English Wikipedia · https://commons.wikimedia.org/wiki/File:Guro_District,_Seoul_(2005).jpg · CC BY 2.5 · https://creativecommons.org/licenses/by/2.5/
-
-현대중공업 조선소 · Hyundai Heavy Industries ship yard, South Korea · 2014-09-13 · SarahTz · https://commons.wikimedia.org/wiki/File:Hyundai_Heavy_Industries_ship_yard,_South_Korea_(15037403187).jpg · CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/
-
-부산항대교와 선박 · Port of Busan and bridge Busan Korea · 2014-08-21 · amanderson2 · https://commons.wikimedia.org/wiki/File:Busan_Port_Bridge_and_Ships.png · CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/
-
-당산철교의 야경 · Dangsan Railway Bridge Night View · 2020-06-28 · Tony · https://commons.wikimedia.org/wiki/File:Dangsan_Railway_Bridge_Night_View.jpg · CC BY 2.0 · https://creativecommons.org/licenses/by/2.0/
 
 
 엔딩
@@ -48,31 +56,19 @@
 
 Pexels (https://www.pexels.com/license/)
 
-| `traffic.mp4` | [서울 가을 도로 타임랩스](https://www.pexels.com/video/time-lapse-video-of-traffic-1860079/) | Alexander Lutkov | 2019-02-01 | 자동차와 버스가 오가는 서울 주택가. 특정 연도의 출근길로 단정하지 않는다. |
-
 | `sunset.mp4` | [서울 해질녘 거리](https://www.pexels.com/video/seoul-sunset-18484628/) | ONE LEE | 2023-09-24 | 노을이 비친 하늘에서 버스와 도로로 시선이 내려온다. |
-
-| `chips.mp4` | [전자 기판과 메모리 칩의 접사](https://www.pexels.com/video/close-up-view-of-a-motherboard-6754818/) | Tima Miroshnichenko | 2021-02-08 | 전자산업을 설명하는 자료 화면이다. 촬영 국가는 확인되지 않았다. 웨이퍼 생산이나 특정 한국 공장의 실제 공정으로 소개하지 않는다. |
 
 | `alley.mp4` | [홍대 상점가의 보행자들](https://www.pexels.com/ko-kr/video/8275531/) | 거열 박 | 2021-06-09 | 상점 사이로 젊은이들이 걷는다. 인물의 경제 사정이나 직업을 특정하지 않는다. |
 
 | `walk.mp4` | [서울 상점가와 오가는 시민들](https://www.pexels.com/video/people-walking-in-the-street-8275581/) | 거열 박 | 날짜 미확인 | 촬영 위치는 출처에 기재된 서울까지만 특정한다. |
 
-| traffic.mp4 | 1860079 | 0–6초 | 1배 | 1920×1080 · 25fps · 6초 | 채도 0.90 |
-
 | sunset.mp4 | 18484628 | 0.5–8.5초 | 1배 | 1920×1080 · 24fps · 8초 | 감마 1.08 |
-
-| chips.mp4 | 6754818 | 2–14초 | 2배 | 1920×1080 · 25fps · 6초 | 감마 1.22, 채도 0.92 |
 
 | alley.mp4 | 8275531 | 26–30초 | 1배 | 1280×720 · 24fps · 4초 | 감마 1.05, 채도 0.90 |
 
 | walk.mp4 | 8275581 | 43.25–48.25초 | 1배 | 1280×720 · 24fps · 5초 | 감마 1.03, 채도 0.90 |
 
-cc7560ecbff93d55f2ce537558434e4c05e7b353ec0c75be7cbffb201fb91954  traffic.mp4
-
 610bd2ac14302a387ba4d0dfe57996387c5c143c81e637db8c68e4bfe9e7ce72  sunset.mp4
-
-c856fdd68d113c4765435e952b375e8db6bcbb587605901cc4971dce6e17ec94  chips.mp4
 
 5965b948448b3cbcce9e8c47423b186eb166c05b55984215c1387743cd0dee71  alley.mp4
 
@@ -83,7 +79,7 @@ e276666722d02279099fff389a3638b7c9efa55d65c1e09b7e252333e33041f3  walk.mp4
 
 # ROAD TO $50K 해외 도시 사진 출처
 
-2026년 12월 28일 대조. 4장의 코펜하겐·스타방에르·싱가포르와 3장의 도쿄·토론토·헬싱키를 소개하는 사진이다. 아래 날짜는 사진별 출처에 기재된 촬영일을 따랐다. 도시 전경은 국가를 소개하기 위한 자료이며 해당 국가가 소득 기준을 넘거나 다시 밑돈 시기를 의미하지 않는다.
+2026년 12월 28일 대조. 4장의 더블린·스타방에르·싱가포르와 3장의 도쿄·토론토·헬싱키를 소개하는 사진이다. 덴마크 코펜하겐은 예비 후보로 남겨 두었다. 아래 날짜는 사진별 출처에 기재된 촬영일을 따랐다. 도시 전경은 국가를 소개하기 위한 자료이며 해당 국가가 소득 기준을 넘거나 다시 밑돈 시기를 의미하지 않는다.
 
 ## 사진별 기록
 
@@ -91,7 +87,8 @@ e276666722d02279099fff389a3638b7c9efa55d65c1e09b7e252333e33041f3  walk.mp4
 
 | 로컬 파일 | 장소 · 장면 | 촬영일 | 원제와 출처 · 사진가 | 이용 조건 | 원본 → WebP 픽셀 |
 | --- | --- | --- | --- | --- | --- |
-| [DNK.webp](./places/DNK.webp) | 덴마크 코펜하겐 · 뉘하운 운하의 노을 | 2014-08-06 | [Nyhavn Copenhagen 2014 02](https://commons.wikimedia.org/wiki/File:Nyhavn_Copenhagen_2014_02.jpg) · Julian Herzog | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 3400×2258 → 2048×1360 |
+| [IRL.webp](./places/IRL.webp) | 아일랜드 더블린 · 리피강과 도심 야경 | 2013-03-10 | [Dublin at Night](https://commons.wikimedia.org/wiki/File:Dublin_at_Night.jpg) · Corey Leopold | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | 4876×2105 → 2048×884 |
+| [DNK.webp](./places/DNK.webp) | 후보 · 덴마크 코펜하겐 · 뉘하운 운하의 노을 | 2014-08-06 | [Nyhavn Copenhagen 2014 02](https://commons.wikimedia.org/wiki/File:Nyhavn_Copenhagen_2014_02.jpg) · Julian Herzog | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) | 3400×2258 → 2048×1360 |
 | [NOR.webp](./places/NOR.webp) | 노르웨이 스타방에르 · 항구와 정박한 선박 | 2011-07-14 | [Stavanger harbour 01](https://commons.wikimedia.org/wiki/File:Stavanger_harbour_01.jpg) · Guillaume Baviere | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) | 4752×3168 → 2048×1366 |
 | [SGP.webp](./places/SGP.webp) | 싱가포르 · 금융가의 수변 야경 | 2009-10-13 | [Singapore Skyline at Night with Blue Sky](https://commons.wikimedia.org/wiki/File:Singapore_Skyline_at_Night_with_Blue_Sky.JPG) · Merlion444 | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 3872×2176 → 2048×1150 |
 | [JPN.webp](./places/JPN.webp) | 일본 도쿄 · 아자부다이 힐스와 도쿄타워 | 2024-02-08 | [Azabudai Hills and Tokyo Tower at night](https://commons.wikimedia.org/wiki/File:Azabudai_Hills_and_Tokyo_Tower_at_night.jpg) · Syced | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | 4080×3072 → 2048×1542 |
@@ -102,7 +99,8 @@ e276666722d02279099fff389a3638b7c9efa55d65c1e09b7e252333e33041f3  walk.mp4
 
 [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)과 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)은 상업적 이용과 편집을 허용한다. 사진과 연결되는 지면이나 크레디트에서 원제, 저작자, 원문과 라이선스 링크, 변경 사항을 함께 제공한다. 아래 표기에 실제로 적용한 추가 보정이 있으면 반영한다.
 
-- 덴마크 코펜하겐 · [Nyhavn Copenhagen 2014 02](https://commons.wikimedia.org/wiki/File:Nyhavn_Copenhagen_2014_02.jpg) · Julian Herzog · Wikimedia Commons · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 크기 조정, WebP 변환, 화면 일부 사용
+- 아일랜드 더블린 · [Dublin at Night](https://commons.wikimedia.org/wiki/File:Dublin_at_Night.jpg) · Corey Leopold · Wikimedia Commons · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · 크기 조정, WebP 변환, 화면 일부 사용
+- 후보 사용 시 덴마크 코펜하겐 · [Nyhavn Copenhagen 2014 02](https://commons.wikimedia.org/wiki/File:Nyhavn_Copenhagen_2014_02.jpg) · Julian Herzog · Wikimedia Commons · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) · 크기 조정, WebP 변환, 화면 일부 사용
 - 노르웨이 스타방에르 · [Stavanger harbour 01](https://commons.wikimedia.org/wiki/File:Stavanger_harbour_01.jpg) · Guillaume Baviere · Wikimedia Commons · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · 크기 조정, WebP 변환, 화면 일부 사용
 - 핀란드 헬싱키 · [Helsinki Harbour Sunset](https://commons.wikimedia.org/wiki/File:Helsinki_Harbour_Sunset_(54272516537).jpg) · Tony Webster · Wikimedia Commons · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) · 크기 조정, WebP 변환, 화면 일부 사용
 
@@ -110,6 +108,7 @@ e276666722d02279099fff389a3638b7c9efa55d65c1e09b7e252333e33041f3  walk.mp4
 
 ## 원자료 대조 메모
 
+- 아일랜드 사진의 [Flickr 원문](https://www.flickr.com/photos/cleopold73/51878458130/)과 위키미디어 공용 파일 페이지를 연결해 두었다. 공용에 CC BY 2.0 검토 기록이 있다.
 - 덴마크 원작자가 제시한 GFDL과 CC BY 4.0 중 CC BY 4.0을 선택했다.
 - 노르웨이 [사진가의 Flickr 원문](https://www.flickr.com/photos/84554176@N00/6124435955/)과 핀란드 [사진가의 Flickr 원문](https://www.flickr.com/photos/diversey/54272516537/)은 공용에 CC BY 2.0 검토 기록이 있다.
 - 싱가포르 사진의 원작자가 PD-self와 CC0을 함께 표시해 CC0을 적용했다.
@@ -122,6 +121,7 @@ e276666722d02279099fff389a3638b7c9efa55d65c1e09b7e252333e33041f3  walk.mp4
 709ba1c04a0a3f0f0dedf2be64f13f35faba8c6d312c039d1034cd4989d6d7c2  CAN.webp
 ff8a801636f1fe5e81f1fc5545dd25896d291ecaa1c2c5fc7aec221200c9a247  DNK.webp
 04fa90bc3118f7260a44767d6355f9cdc05211202ac38ccf51ed881823d51380  FIN.webp
+92eea46697def58c6a5d2061488ff954f8007fefeee50a302a58af64faf38fb2  IRL.webp
 3a3075cf83ac830bce5300de5ce3de96b6a417ee4b800914277cd5a06dfc47f8  JPN.webp
 e185ab03890bc4a6daee7b37ed0221b624a969b89185cefbcbf6320c27a53a14  NOR.webp
 5d3c5202025cc83256b0a290ea2e297f225014917445d01d34c92f421ae58b10  SGP.webp

@@ -9,14 +9,20 @@ const icons={
 export function Icon({name}:{name:keyof typeof icons}){
  return <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden><path d={icons[name]}/></svg>
 }
+// Fixed portrait framing per cut. Boundaries are 24 fps master frames in pipeline/intro.py.
+const focusCuts=[[60,43],[98,58],[130,50],[168,37],[250,42],[280,63],
+                 [320,48],[376,43],[422,50],[500,50],[720,60]]
 const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-export default function Cinema({intro=false,leave,audible,sound}:{intro?:boolean;leave:()=>void;audible:boolean;sound:(enabled:boolean)=>void}){
+export default function Cinema({intro=false,leave,audible,sound,prepare}:{intro?:boolean;prepare?:()=>void;leave:()=>void;audible:boolean;sound:(enabled:boolean)=>void}){
  const video=useRef<HTMLVideoElement>(null)
  const [show,setShow]=useState(false),[stopped,setStopped]=useState(reduce.matches)
  const [finished,setFinished]=useState(false),[failed,setFailed]=useState(false)
  const [cue,setCue]=useState(-1)
  const timer=useRef<number>(0)
  const file='./edition/'+(intro?'intro':'ending')
+ // Keep the same source during playback, including on orientation changes.
+ const [portrait]=useState(()=>intro&&matchMedia('(max-aspect-ratio:1/1) and (max-width:900px)').matches)
+ const stream=portrait?'./edition/intro-portrait':file
  function reveal(){
    setShow(true)
    clearTimeout(timer.current)
@@ -38,12 +44,10 @@ export default function Cinema({intro=false,leave,audible,sound}:{intro?:boolean
  function rewind(){video.current!.currentTime=0; play()}
  useEffect(()=>{
    const v=video.current!
-   // At a portrait crop the focus moves from the people in the rubble to
-   // the assembler, and later to the towers on the right of the river.
    let scheduled=0
    function frame(){
      const t=v.currentTime
-     const position=intro?(t<3?46:t<5?48:t<7.667?39:t<19?50:t<20.667?40:t<22.5?55:73):(t<13?50:67)
+     const position=intro?(focusCuts.find(([end])=>t*24<end)?.[1]??60):(t<13?50:67)
      if(v.style.getPropertyValue('--focus')!==position+'%')v.style.setProperty('--focus',position+'%')
      if(!v.paused)scheduled=requestAnimationFrame(frame)
    }
@@ -68,12 +72,17 @@ export default function Cinema({intro=false,leave,audible,sound}:{intro?:boolean
  },[])
  return <div className={'cinema '+(intro?'opening':'finale')+(show||stopped||failed||finished?' reveal':'')}
    onPointerMove={e=>{if(e.pointerType==='mouse'&&(e.movementX||e.movementY))reveal()}} onPointerDown={reveal} onFocus={reveal}>
-   <video key={file} ref={video} src={file+'.mp4'} muted={!audible} autoPlay={intro&&!reduce.matches} playsInline
-     preload={intro?'auto':'none'} poster={file+'.jpg'} disablePictureInPicture
-     aria-label={intro?'한국의 전쟁과 복구, 산업화에서 서울의 야경까지. 30초, 대사 없음':'서울 거리와 한강의 일상. 18초, 대사 없음'}
+   <video key={file} ref={video} src={stream+'.mp4'} muted={!audible} autoPlay={intro&&!reduce.matches} playsInline
+     preload={intro?'auto':'none'} poster={stream+'.jpg'} disablePictureInPicture
+     aria-label={intro?'서울의 폐허와 재건 기록, 산업화와 한강 야경. 방직공장과 웨이퍼 이송은 AI 재현. 30초, 대사 없음':'서울 거리와 한강의 일상. 18초, 대사 없음'}
      onPlay={()=>{setStopped(false);setFinished(false)}} onPause={()=>setStopped(true)}
      onError={()=>setFailed(true)}
-     onTimeUpdate={e=>{if(!intro){const t=e.currentTarget.currentTime;setCue(t<.35||t>17.1?-1:t<4?0:t<7.5?1:t<13?2:3)}}}
+     onTimeUpdate={e=>{
+       const v=e.currentTarget,t=v.currentTime
+       if(intro){
+         if(prepare&&t>4&&(t>=20||(v.buffered.length&&v.buffered.end(v.buffered.length-1)>29.9)))prepare()
+       }else setCue(t<.35||t>17.1?-1:t<4?0:t<7.5?1:t<13?2:3)
+     }}
      onEnded={()=>{if(intro)leave();else setFinished(true)}}/>
    {!intro&&cue>=0&&<p className="subtitle">{['5만 달러.','우리가 오랫동안 바라본 숫자입니다.','그 선을 넘은 뒤,','우리는 더 잘살게 될까요?'][cue]}</p>}
    <div className="controls">

@@ -51,14 +51,14 @@ function Change({country:c, max}:{country:Country;max:number}) {
 
 function Explore({data,initial,onTry}:Props & {data:Report}) {
   const [years,setYears] = useState(initial && !data.countries[initial] && data.extra["5"].countries[initial] ? 5 : 10);
-  const [codes,setCodes] = useState([initial || "DNK",initial==="FIN" ? "DNK" : "FIN"]);
+  const [codes,setCodes] = useState([initial || "IRL",!initial||initial==="IRL" ? "NOR" : "IRL"]);
   const [view,setView] = useState<"year"|"total"|"median">("year");
   const report = years===10 ? data : data.extra[years];
   const {meta,countries,groups} = report;
   const list = Object.values(countries).sort((a,b)=>a.name.localeCompare(b.name,"ko"));
-  const primary = countries[codes[0]] ?? countries.DNK;
+  const primary = countries[codes[0]] ?? countries.IRL;
   const secondary = countries[codes[1]] && codes[1]!==primary.iso3 ?
-    countries[codes[1]] : primary.iso3==="FIN" ? countries.DNK : countries.FIN;
+    countries[codes[1]] : primary.iso3==="IRL" ? countries.NOR : countries.IRL;
   const pair = [primary,secondary];
   const max = Math.ceil(Math.max(60000,...pair.flatMap(c=>[c.worst.before,c.worst.after]))/10000)*10000;
   const annual = view==="year", median = view==="median";
@@ -155,7 +155,7 @@ export default function Retention(props:Props) {
       if(!response.ok) throw Error();
       return response.json();
     }).then((source:Report)=>{
-      if(!source.countries?.DNK || !source.extra?.[5] || !source.extra?.[15]) throw Error();
+      if(!source.countries?.IRL || !source.extra?.[5] || !source.extra?.[15]) throw Error();
       setData(source);
     }).catch(()=>{if(!controller.signal.aborted)setFailed(true)});
     return ()=>controller.abort();

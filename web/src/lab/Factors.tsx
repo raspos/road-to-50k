@@ -19,14 +19,17 @@ export default function Factors({list, countries, selected, choose}: {
   const latest = years.at(-1)!;
   const peak = name.peakYear;
   const startYear = peak != null && peak < latest && years.includes(peak) ? peak : years[Math.max(0,years.length-6)];
-  const [[start,end], setPeriod] = useState(selected==="KOR" && years.includes(2021) && years.includes(2022) ?
-    [2021,2022] : [startYear,latest]);
+  const [[start,end], setPeriod] = useState(
+    selected==="KOR" && years.includes(2021) && years.includes(2022) ? [2021,2022] :
+    selected==="IRL" && years.includes(2015) && years.includes(2016) ? [2015,2016] :
+    [startYear,latest]);
   const base = country.series[start], final = country.series[end];
   const result = decomposeGniChange(base,final);
   const bars = result.factors;
   const max = Math.max(...bars.map(f=>Math.abs(f.usd_change)), 1);
   const fixedFx = result.end_gni_pc * final.fx_lcu_per_usd / base.fx_lcu_per_usd;
   const periods = selected === "KOR" ? [[2014,2021],[2021,2022],[2021,latest]] :
+    selected === "IRL" ? [[2008,2009],[2014,2015],[2015,2016],[2016,latest]] :
     [[years[0],latest],[years[Math.max(0,years.length-11)],latest],[startYear,latest]];
   const pctFx = (final.fx_lcu_per_usd/base.fx_lcu_per_usd - 1) * 100;
   const fx = (value:number) => value.toLocaleString("ko-KR",{maximumSignificantDigits:6});

@@ -1,5 +1,5 @@
 """Render the two standalone films. python -m pipeline.score from repository root.
-Local masters are private. Obtain the clips in docs/clips.md, then store the
+Local masters are private. See docs/intro.md for the opening. Obtain the ending clips in docs/clips.md, then store the
 prepared silent sources in artifacts/director/work/clips. FFmpeg 7+ required.
 """
 from pathlib import Path
@@ -43,14 +43,10 @@ def film(name, plan, audio, filters):
             vf = (f"scale=5760:3240:force_original_aspect_ratio=increase:force_divisible_by=2,"
                   f"crop=5760:3240:(iw-ow)*{x}:(ih-oh)*{y},format=yuv444p,"
                   f"zoompan=z='{a}+({b-a})*({t})':x='(iw-iw/zoom)*{x}':y='(ih-ih/zoom)*{y}':d={count}:fps=24:s=1920x1080")
-            if last<=10 and name=='intro':
-                vf += ',eq=contrast=1.065:brightness=-0.014:saturation=0,noise=c0s=3:c0f=t+u'
         else:
             source = clips / (src + '.mp4')
             vf = 'fps=24,scale=1920:1080,eq=saturation=0.9:contrast=1.035'
             notes.append('Pexels / '+src+' (see clips.md)')
-        if name=='intro' and last==30:
-            vf += ',fade=t=out:st=2.5:d=4.45'
         if name=='ending' and last==18:
             vf += ',fade=t=out:st=3.65:d=1.3'
         ff('-threads',3,'-i',source,'-an','-vf',vf+',setsar=1,format=yuv420p','-frames:v',count,
@@ -68,13 +64,8 @@ def film(name, plan, audio, filters):
 
 if __name__=='__main__':
     if 'ending' not in sys.argv:
-        film('intro', [
-            ('war',3,1.235,1.025,.455,.898), ('rebuild',5,1.053,1.212,.476,.454),
-            ('radio',7.65,1.12,1.317,.316,.37), ('road',9.95,1.007,1.21,.521,.573),
-            ('exports',12,1.16,1.01,.53,.61), ('digital',13.75,1.035,1.17,.5,.54),
-            ('ship',15.65,1.18,1.04,.5,.55), ('traffic',19), ('chips',20.65),
-            ('port',22.5,1.05,1.2,.57,.51), ('metro',30,1.195,1.002,.71,.56)
-        ],45,'atrim=end=23,asetpts=PTS-STARTPTS,atempo=0.92,apad,atrim=duration=25,afade=t=out:st=24.98:d=0.02,apad,atrim=duration=30')
+        from .intro import render
+        render()
     if 'intro' not in sys.argv:
         film('ending', [('walk',4),('alley',7.5),('sunset',13),('together',18,1.2,1.015,.53,.64)],
              120,'atrim=start=102:end=120,asetpts=PTS-STARTPTS,afade=t=in:d=0.55,afade=t=out:st=16:d=1.9')

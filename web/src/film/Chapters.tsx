@@ -1,3 +1,4 @@
+import Ireland,{type IrelandData} from './Ireland'
 import {useState} from 'react'
 import type {PathCountry,PathData} from '../lab/model'
 import {alignSeries} from '../lab/model'
@@ -78,37 +79,37 @@ export function Line({db,factors}:{db:PathData;factors:(id:string)=>void}){
    <div aria-live="polite"><span className="folio">{city}　·　{c.first50}년 진입</span><h2>{title}</h2>
    <p>{text} <a href={url}>{source}</a></p>
    <p className="lab-note">최고 {fmtUsd(c.peak)} ({c.peakYear}년)　·　2025년 {fmtUsd(c.latest)}<br/>진입 후 고점 대비 최대 하락률 {c.drawdownPct?.toFixed(1)}% ({c.drawdownFrom}~{c.drawdownTo}년)</p>
-   <button className="lab-link" onClick={()=>factors(id)}>{c.name}의 성장과 환율 기여액 비교 →</button>　<a href="./edition/places.md">{({DNK:"Julian Herzog",SGP:"Merlion444",NOR:"Guillaume Baviere",JPN:"Syced",FIN:"Tony Webster",CAN:"Mitul Shah"} as Record<string,string>)[id]} · 사진 출처</a>
+   <button className="lab-link" onClick={()=>factors(id)}>{c.name}의 성장과 환율 기여액 비교 →</button>　<a href="./edition/places.md">{({IRL:"Corey Leopold",SGP:"Merlion444",NOR:"Guillaume Baviere",JPN:"Syced",FIN:"Tony Webster",CAN:"Mitul Shah"} as Record<string,string>)[id]} · 사진 출처</a>
    </div>
   </div>
  </div>
 }
 
 export function Buffer({db}:{db:PathData}){
- const [fall,change]=useState(15)
+ const [fall,change]=useState(18)
  return <div className="cushion">
-  <div><span className="folio">2014 — 2015</span><h1>같은 충격을 견딜 수 있을까</h1>
-   <p>처음 5만 달러를 넘었을 때는 핀란드가 덴마크보다 약 1110달러 앞섰다. 하지만 2014년에는 덴마크가 약 1만4000달러 앞섰다. 두 나라가 이듬해 똑같은 비율로 하락한다고 가정해 보자.</p>
-   <label>2014년 대비 가상 하락률　<strong>{fall.toFixed(1)}%</strong><input aria-label="두 나라 소득 하락률" type="range" min="0" max="30" step=".1" value={fall} onChange={e=>change(+e.target.value)}/></label>
+  <div><span className="folio">2008 — 2009</span><h1>같은 비율로 줄었다면</h1>
+   <p>2008년 아일랜드는 5만 달러보다 3109달러, 노르웨이는 4만6443달러 높았다. 두 나라에 똑같은 하락률을 적용해 보자. 아일랜드가 견딜 수 있었던 하락폭은 5.85%, 노르웨이는 48.16%였다.</p>
+   <label>2008년 대비 가상 하락률　<strong>{fall.toFixed(1)}%</strong><input aria-label="두 나라 소득 하락률" type="range" min="0" max="55" step=".1" value={fall} onChange={e=>change(+e.target.value)}/></label>
   </div>
   <div className="fall-bars">
    <div className="limit"><span>5만 달러</span></div>
-   {['DNK','FIN'].map(iso=>{
-     const c=db.countries[iso],base=at(c,2014)!,result=base*(1-fall/100)
+   {['IRL','NOR'].map(iso=>{
+     const c=db.countries[iso],base=at(c,2008)!,result=base*(1-fall/100)
      return <div key={iso} className="fall-row"><h3>{c.name}<b style={{color:result>=50000?colors.aqua:colors.coral}}>{fmtUsd(result)} · {result>=50000?'유지':'이탈'}</b></h3>
-      <div><i style={{width:base/700+'%'}}/><i style={{width:result/700+'%',background:result>=50000?colors.aqua:colors.coral}}/></div>
-      <small>실제 {fmtUsd(base)} → {fmtUsd(at(c,2015))} ({iso==='DNK'?'−15.53':'−15.18'}%)</small>
+      <div><i style={{width:base/1000+'%'}}/><i style={{width:result/1000+'%',background:result>=50000?colors.aqua:colors.coral}}/></div>
+      <small>실제 {fmtUsd(base)} → {fmtUsd(at(c,2009))} ({iso==='IRL'?'−17.99':'−16.73'}%)</small>
      </div>
    })}
   </div>
  </div>
 }
 const kept=[
- ['DNK','코펜하겐','해외에서 만드는 의약품','덴마크 기업은 해외 공장에서도 의약품을 생산한다. 해외에서 만든 상품 일부가 덴마크의 수출과 GDP에 잡힌다. 이 생산액 전부를 해외에서 받은 투자소득으로 볼 수는 없다.','첫 10년간 자국통화로 1인당 소득이 19.89% 늘었다. 달러로 환산한 증가율은 5.91%였다.','덴마크 중앙은행','https://www.nationalbanken.dk/en/news-and-knowledge/publications-and-speeches/analysis/2023/persistently-high-inflationary-pressures-call-for-tight-economic-policy'],
+ ['IRL','더블린','7년 만에 돌아온 아일랜드','2007년 처음 5만 달러를 넘었다. 부동산 거품이 꺼지고 은행이 흔들리던 2009년에 이탈했다. 2012년에는 4만 달러도 밑돌았다.','2016년부터 2025년까지는 해마다 5만 달러를 지켰다. 그사이 아일랜드에서 이뤄진 생산과 거주자에게 돌아간 소득은 얼마나 달라졌을까.','IMF','https://www.elibrary.imf.org/view/journals/002/2010/209/article-A003-en.xml'],
  ['SGP','싱가포르','설계에서 장비까지, 반도체의 도시','생산시설 주위로 설계·연구개발과 장비 공급업체가 모였다. 2013~2022년 제조업 부가가치는 GDP의 평균 18.95%, 서비스업은 70.69%였다.','첫 10년간 1인당 실질 GDP는 33.78% 늘었고, 해외 순수취 본원소득의 GDP 대비 비중은 오히려 11.67%포인트 낮아졌다.','싱가포르 경제개발청','https://www.edb.gov.sg/en/business-insights/insights/diverse-capabilities-infrastructure-help-drive-chips-industry-in-singapore.html'],
- ['NOR','스타방에르','석유를 팔아 해외에 투자하다','정부가 거둬들인 석유 관련 수입 일부를 해외 자산에 장기 투자한다. 보유 자산의 가격 상승분은 그해 국민소득에 그대로 더해지지 않는다.','2003년 5만396달러로 출발했다. 2008년 9만6443달러까지 오른 뒤 이듬해 8만311달러로 급락했지만 기준선과는 여전히 멀었다.','노르웨이 중앙은행 투자운용부문','https://www.nbim.no/globalassets/reports/2009/nbim_annualreport09.pdf#page=66']
+ ['NOR','스타방에르','석유를 팔아 해외에 투자하다','정부가 거둬들인 석유 관련 수입 일부를 해외 자산에 장기 투자한다. 보유 자산의 가격 상승분은 그해 국민소득에 그대로 더해지지 않는다.','2003년 5만396달러로 출발했다. 2008년 9만6443달러까지 오른 뒤 이듬해 8만310달러로 급락했지만 기준선과는 여전히 멀었다.','노르웨이 중앙은행 투자운용부문','https://www.nbim.no/globalassets/reports/2009/nbim_annualreport09.pdf#page=66']
 ]
-export function Portraits({db,choose}:{db:PathData;choose:(iso:string)=>void}){
+export function Portraits({db,choose,report,factors}:{db:PathData;choose:(iso:string)=>void;report:IrelandData;factors:()=>void}){
  const [index,select]=useState(0)
  const [id,city,title,text,caption,by,url]=kept[index],c=db.countries[id]
  return <div className="postcard">
@@ -119,10 +120,11 @@ export function Portraits({db,choose}:{db:PathData;choose:(iso:string)=>void}){
    </div>
    <div className="lab-wrap case-copy">
     <div><p>{text} <a href={url}>{by}</a></p><p>{caption}</p>
-     <button className="lab-link" onClick={()=>choose(id)}>{c.name}의 첫 10년과 핀란드 비교 →</button>　<a href="./edition/places.md">{({DNK:"Julian Herzog",SGP:"Merlion444",NOR:"Guillaume Baviere",JPN:"Syced",FIN:"Tony Webster",CAN:"Mitul Shah"} as Record<string,string>)[id]} · 사진 출처</a>
+     <button className="lab-link" onClick={()=>choose(id)}>{c.name}의 첫 10년과 {id==="IRL"?"노르웨이":"아일랜드"} 비교 →</button>　<a href="./edition/places.md">{({IRL:"Corey Leopold",SGP:"Merlion444",NOR:"Guillaume Baviere",JPN:"Syced",FIN:"Tony Webster",CAN:"Mitul Shah"} as Record<string,string>)[id]} · 사진 출처</a>
     </div>
     <div><div className="steps">{[5,6,7,8].map(n=><div key={n}><small>첫 {n}만 달러</small><b>{c.series.find(p=>p.value>=n*10000)?.year}</b></div>)}</div>
-     <p className="lab-note">2025년 1인당 명목 GNI　{fmtUsd(c.latest)}<br/>진입 후 10년간 매년 5만 달러 이상인 경제권에서 산업과 대외소득 구조가 다른 세 곳을 골랐습니다.</p></div>
+     <p className="lab-note">2025년 1인당 명목 GNI　{fmtUsd(c.latest)}<br/>{id==="IRL"?"첫 진입 뒤 이탈을 겪고 다시 5만 달러를 유지한 사례입니다.":"첫 진입 이후 10년 동안 한 해도 이탈하지 않은 사례입니다."}</p></div>
    </div>
+   {id==='IRL'&&<Ireland report={report} country={c} factors={factors}/>}
  </div>
 }

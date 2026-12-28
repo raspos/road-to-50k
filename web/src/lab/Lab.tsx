@@ -89,7 +89,7 @@ export default function Lab({ initial, onBack, paths, example, onContinue }:Prop
           <Paths list={data.list} eligible={data.eligible} chooseFactors={value=>{setIso(value);go("factors")}}/>
           <Cases list={data.list} dataset={data.dataset} select={value=>{setIso(value);go("factors")}}/>
         </section>}
-        {visible.includes("retention") && <section hidden={tab!=="retention"}><Retention initial="DNK" onTry={rate=>{setTestRate(rate);go("future")}}/></section>}
+        {visible.includes("retention") && <section hidden={tab!=="retention"}><Retention initial="IRL" onTry={rate=>{setTestRate(rate);go("future")}}/></section>}
         {visible.includes("factors") && <section hidden={tab!=="factors"}>
           <Factors key={iso} list={data.eligible} countries={data.dataset.formula.countries} selected={iso} choose={setIso}/>
         </section>}

@@ -6,6 +6,7 @@ intro is a read-only source for the montage and the original score.
 from __future__ import annotations
 
 import json
+import shutil
 from pathlib import Path
 import subprocess
 import tempfile
@@ -24,12 +25,12 @@ SIZE = (1920, 1080)
 # Inclusive first frame, duration in frames. All cuts come from the master.
 SHOTS = [
     (10, 39),   # Seoul, 1950
-    (130, 30),  # radio assembly, 1962
-    (197, 26),  # road opening, 1968
-    (345, 21),  # shipyard
-    (464, 19),  # electronics
-    (507, 15),  # port
-    (550, 30),  # Seoul at night
+    (133, 30),  # Seoul, 1960
+    (185, 26),  # loom, AI reenactment
+    (287, 21),  # car body
+    (347, 19),  # port
+    (483, 15),  # wafer, AI reenactment
+    (580, 30),  # Seoul, bridge lights
 ]
 BREAK_FRAMES, PLOT_FRAMES, END_FRAMES = 33, 117, 90
 MONTAGE = sum(length for _, length in SHOTS)
@@ -83,7 +84,7 @@ def assemble(folder: Path):
     # Standardize frame properties before joining the mixed footage.
     filters = ";".join([
         f"[0:v]select='{choose}',setpts=N/({FPS}*TB),setsar=1,format=yuv420p,"
-        "setparams=colorspace=bt470bg,fade=in:nb_frames=7[history]",
+        "setparams=colorspace=bt709,fade=in:nb_frames=7[history]",
         f"[1:v]trim=end_frame={BREAK_FRAMES},setpts=PTS-STARTPTS,format=yuv420p,"
         "fade=in:start_frame=2:nb_frames=5,fade=out:start_frame=26:nb_frames=5[break]",
         "[2:v]format=yuv444p,split=2[left][right]",
@@ -113,19 +114,21 @@ def assemble(folder: Path):
         driver += ["-framerate", str(FPS), "-loop", "1", "-threads", "1", "-i", str(still)]
     subprocess.run(driver + [
         "-filter_complex", filters, "-map", "[v]", "-map", "[a]", "-t", str(TOTAL/FPS),
-        "-map_metadata", "0", "-metadata", "title=5만 달러, 그 이후 | ROAD TO $50K · databrew",
+        "-map_metadata", "0", "-metadata",
+        "comment=Trailer. AI reenactments at 2.88–3.96 s and 5.63–6.25 s. Source film credits: "
+        + metadata(INTRO)["format"]["tags"]["comment"], "-metadata", "title=5만 달러, 그 이후 | ROAD TO $50K · databrew",
         "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-threads", "4",
-        "-pix_fmt", "yuv420p", "-colorspace", "bt470bg", "-color_range", "tv",
+        "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_range", "tv",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(movie),
     ], check=True)
     source = metadata(INTRO)
     proof = metadata(movie)
-    assert proof["format"]["tags"]["comment"] == source["format"]["tags"]["comment"]
+    assert proof["format"]["tags"]["comment"].endswith(source["format"]["tags"]["comment"])
     video, audio = proof["streams"]
     assert int(video["nb_frames"]) == TOTAL and (video["width"], video["height"]) == SIZE
     assert video["r_frame_rate"] == "24/1" and audio["channels"] == 2
     assert all(abs(float(s["duration"]) - TOTAL/FPS) < 0.03 for s in (video, audio))
-    movie.replace(OUT)
+    shutil.copyfile(movie, OUT)
     print(OUT, TOTAL, "frames", TOTAL/FPS, "seconds", OUT.stat().st_size, "bytes")
 
 

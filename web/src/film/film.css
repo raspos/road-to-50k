@@ -29,6 +29,8 @@ a{color:inherit}
 .enter a span{color:var(--gold);font-size:22px}
 .enter button{color:#bcc2c9;font-size:14px}
 .enter svg{width:16px}
+.enter .scene-note{display:block;padding:7px 9px;color:#acb7c3;font-size:13px;line-height:1.5;letter-spacing:-.02em;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#445567}
+@media(max-height:490px){.enter{display:flex;flex-wrap:wrap;justify-content:center;gap:0}.enter .scene-note{width:100%;font-size:12px;padding:4px}}
 .loading{padding:35px;text-align:center}
-@media(max-aspect-ratio:1/1){.opening video{object-position:var(--focus,46%) 50%}.front h1{font-size:10.1vw}.finale video{object-position:var(--focus,50%) 50%}}
+@media(max-aspect-ratio:1/1){.opening video{object-position:var(--focus,43%) 50%}.front h1{font-size:10.1vw}.finale video{object-position:var(--focus,50%) 50%}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
