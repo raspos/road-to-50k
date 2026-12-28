@@ -1,109 +1,24 @@
 <!doctype html>
 <html lang="ko">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>한국 1인당 국민소득, 5만 달러는 언제인가 | ROAD TO $50K · databrew</title>
-    <meta name="description" content="한국의 1인당 국민소득은 왜 3만 달러대에 오래 머물렀을까. 세계은행 자료로 실질 성장과 환율의 기여를 분해하고, 5만 달러 도달 조건과 가계의 구매력을 살펴본다." />
-    <meta name="robots" content="max-image-preview:large" />
-    <meta name="theme-color" content="#f6f3ec" />
-    <meta name="naver-site-verification" content="04fc3488142cb5d7a0526d210dd1671686b4c5e2" />
-    <link rel="canonical" href="https://50k.databrew.co.kr/" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta property="og:type" content="article" />
-    <meta property="og:url" content="https://50k.databrew.co.kr/" />
-    <meta property="og:title" content="ROAD TO $50K | 대한민국 5만 달러의 조건" />
-    <meta property="og:description" content="한국은 무엇으로 다음 1만 달러를 벌 것인가. 글로벌 소득 레이스, 7개국 성장 DNA와 조건부 성장 시뮬레이터." />
-    <meta property="og:image" content="https://50k.databrew.co.kr/images/og-thumbnail.jpg" />
-    <meta property="og:image:secure_url" content="https://50k.databrew.co.kr/images/og-thumbnail.jpg" />
-    <meta property="og:image:type" content="image/jpeg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="한국의 1인당 국민소득 추이와 5만 달러 목표선" />
-    <meta property="og:site_name" content="databrew" />
-    <meta property="og:locale" content="ko_KR" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:url" content="https://50k.databrew.co.kr/" />
-    <meta name="twitter:title" content="ROAD TO $50K | 대한민국 5만 달러의 조건" />
-    <meta name="twitter:description" content="한국은 무엇으로 다음 1만 달러를 벌 것인가. 글로벌 소득 레이스, 7개국 성장 DNA와 조건부 성장 시뮬레이터." />
-    <meta name="twitter:image" content="https://50k.databrew.co.kr/images/og-thumbnail.jpg" />
-    <meta name="twitter:image:alt" content="한국의 1인당 국민소득 추이와 5만 달러 목표선" />
-    <script type="application/ld+json">
-      {"@context":"https://schema.org","@type":"Article","headline":"ROAD TO $50K | 대한민국 5만 달러의 조건","inLanguage":"ko","author":{"@type":"Organization","name":"databrew","url":"https://databrew.co.kr/"},"image":"https://50k.databrew.co.kr/images/og-thumbnail.jpg","mainEntityOfPage":"https://50k.databrew.co.kr/"}
-    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <title>5만 달러, 그 이후 | ROAD TO $50K · databrew</title>
+    <meta name="description" content="5만 달러에 도달한 나라들은 그곳에 머물렀을까. 시장환율로 본 1인당 국민소득의 궤적을 따라가는 인터랙티브 데이터 다큐멘터리.">
+    <meta name="robots" content="noindex,nofollow">
+    <meta name="theme-color" content="#080e15">
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+    <link rel="preload" href="./fonts/pretendard.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./fonts/serif.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./edition/intro.jpg" as="image">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="5만 달러, 그 이후 | ROAD TO $50K">
+    <meta property="og:description" content="먼저 5만 달러를 넘은 나라들은 어떻게 됐을까. databrew 데이터 다큐멘터리">
+    <meta property="og:image" content="./edition/social.jpg">
   </head>
-  <body>
+  <body style="margin:0;background:#080e15;color:#f5f2ea">
     <div id="root"></div>
-    <noscript><p class="container">차트의 조건을 바꾸려면 자바스크립트를 켜 주세요. <a href="./data/road_to_50k_data.json">전체 데이터 (JSON)</a></p></noscript>
-    <script type="module" src="/src/main.tsx"></script>
-  <script>
-/* databrew public project counter v1 — one browser per KST day. */
-(() => {
-  'use strict';
-  const host = location.hostname;
-  const project = host.endsWith('.databrew.co.kr') ? host.slice(0,-15) : '';
-  if (!/^[a-z0-9-]+$/.test(project) || project === 'www' ||
-      /^\/(?:admin|control|studio|api)(?:\/|$)/i.test(location.pathname) ||
-      window.top !== window || document.querySelector('[data-databrew-project-counter]')) return;
-  const query = new URLSearchParams(location.search);
-  if (query.has('preview') || query.has('debug')) return;
-  const prefix = 'raspos_databrew_project_' + project.replace(/-/g,'_');
-  const totalKey = project === 'governor' ? 'raspos_bok_governor_total_v1' : prefix + '_total_v1';
-  const api = 'https://countapi.mileshilliard.com/api/v1/';
-  const cookieDenied = () => /(?:^|;\s*)databrew_analytics_(?:admin=1|consent=denied)(?:;|$)/.test(document.cookie);
-  const canCount = () => !cookieDenied() && !navigator.webdriver && !navigator.globalPrivacyControl &&
-    navigator.doNotTrack !== '1' && window.doNotTrack !== '1' &&
-    !/bot|spider|crawler|preview|headless|lighthouse|prerender/i.test(navigator.userAgent);
-  const row = document.createElement('div');
-  row.dataset.databrewProjectCounter = 'v1';
-  row.hidden = true;
-  row.setAttribute('aria-label','프로젝트 방문 수');
-  row.title = '한국 시간 기준 브라우저당 하루 한 번 · 누적은 카운터 집계 시작 이후';
-  row.style.cssText = 'box-sizing:border-box;max-width:100%;padding:8px 16px;text-align:center;font:500 12px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums;opacity:.8;color:inherit;overflow-wrap:anywhere';
-  document.body.appendChild(row);
-  const day = () => new Date(Date.now()+9*3600000).toISOString().slice(0,10).replace(/-/g,'');
-  let busy=false,last=0;
-  async function read(key, hit) {
-    const controller = new AbortController();
-    const timer = setTimeout(()=>controller.abort(),7000);
-    try {
-      const r = await fetch(api+(hit?'hit/':'get/')+encodeURIComponent(key),{cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer',signal:controller.signal});
-      if(!r.ok) return null;
-      const data=await r.json();
-      return Number.isSafeInteger(data.value)&&data.value>=0 ? data.value : null;
-    } catch { return null; } finally {clearTimeout(timer);}
-  }
-  async function update(){
-    if(busy || document.visibilityState!=='visible' || Date.now()-last<30000 || cookieDenied()) return;
-    busy=true;
-    const d=day();
-    const localKey=prefix+'_counted_v1';
-    const run=async()=>{
-      let hit=false;
-      if(canCount()) try {
-        if(localStorage.getItem(localKey)!==d){
-          localStorage.setItem(localKey,d);
-          hit=true;
-        }
-      } catch {}
-      const [today,total]=await Promise.all([read(prefix+'_d_'+d,hit),read(totalKey,hit)]);
-      if(today!==null && total!==null && total>=today){
-        row.textContent='오늘 방문 '+today.toLocaleString('ko-KR')+' · 누적 방문 '+total.toLocaleString('ko-KR');
-        row.hidden=false;
-      } else if(total!==null){
-        row.textContent='누적 방문 '+total.toLocaleString('ko-KR');
-        row.hidden=false;
-      }
-      last=Date.now();
-    };
-    try { if(navigator.locks) await navigator.locks.request(localKey,run); else await run(); }
-    catch {} finally {busy=false;}
-  }
-  document.addEventListener('visibilitychange',update);
-  window.addEventListener('pageshow',update);
-  window.addEventListener('online',update);
-  update();
-})();
-</script>
-</body>
+    <noscript>5만 달러, 그 이후 · 자바스크립트를 켜거나 <a style="color:inherit" href="./edition/script.md">대본</a>과 <a style="color:inherit" href="./analysis.html">심화 분석</a>을 읽어보세요.</noscript>
+    <script type="module" src="/src/film/entry.tsx"></script>
+  </body>
 </html>

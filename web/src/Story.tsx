@@ -26,7 +26,7 @@ export function loadArticle() {
 export default function Story({ initialArticle }: { initialArticle?: Article }) {
   const [article, setArticle] = useState<Article | undefined>(initialArticle);
   useEffect(() => {
-    if (document.querySelector('script[data-databrew-loader]')) return;
+    if (location.hostname !== '50k.databrew.co.kr' || document.querySelector('script[data-databrew-loader]')) return;
     const analytics = document.createElement("script");
     analytics.dataset.databrewLoader = "true";
     analytics.src = "/databrew-analytics.js?v=61f3b92d539c";

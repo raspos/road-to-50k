@@ -1,0 +1,39 @@
+.lab .retention .lab-lead b { color:var(--gold) }
+.lab .retention .lab-two select { min-width:165px }
+.lab .retention .lab-layout { grid-template-columns:minmax(0,1.2fr) minmax(386px,1fr) }
+.lab .retention .lab-switch button { padding-inline:10px }
+.lab .retention .lab-metrics { margin:10px 0 }
+.lab .retention .lab-metrics th:first-child { width:31% }
+.lab .retention .lab-metrics small { font-size:13px }
+.lab .retention .lab-insight { padding-top:18px; border-top:1px solid var(--line) }
+.lab .retention .lab-links { margin-bottom:8px }
+.lab .retention .lab-links button { text-align:left }
+.lab .ret-legend { text-align:right; color:var(--muted); font-size:14px; display:flex; justify-content:flex-end; gap:18px }
+.lab .ret-track { margin:18px 10px 24px; --tone:var(--aqua) }
+.lab .ret-track+.ret-track { --tone:var(--gold); margin-bottom:12px }
+.lab .ret-name { display:flex; align-items:baseline; gap:10px; line-height:1.4; flex-wrap:wrap }
+.lab .ret-name b { font-size:20px }
+.lab .ret-name span { color:var(--muted); font-size:14px }
+.lab .ret-name strong { color:var(--tone); font:550 clamp(23px,2vw,28px)/1.3 Outfit,sans-serif; margin-left:auto }
+.lab .ret-axis { position:relative; height:2px; margin:20px 0; background:var(--line) }
+.lab .ret-axis i { display:block; position:absolute; top:50%; transform:translate(0,-50%) }
+.lab .ret-axis .ret-limit { height:34px; border-left:1px dashed var(--paper) }
+.lab .ret-axis .ret-stroke { background:var(--tone); height:4px }
+.lab .ret-axis .ret-dot { width:13px; height:13px; transform:translate(-50%,-50%); border:2px solid var(--tone); border-radius:50%; background:var(--ink) }
+.lab .ret-axis .ret-end { background:var(--tone) }
+.lab .ret-track p { font-size:16px }
+.lab .ret-track p b { color:var(--tone) }
+.lab .ret-track small { display:block; margin-top:3px }
+.lab .ret-ticks { display:flex; justify-content:space-between; position:relative; margin:0 10px 24px; border-top:1px solid var(--line); padding-top:6px; color:var(--muted); font-size:13px }
+.lab .ret-ticks b { position:absolute; transform:translateX(-50%); color:var(--paper) }
+@media(max-width:930px) {
+  .lab .retention .lab-layout { grid-template-columns:minmax(0,1fr); gap:8px }
+}
+@media(max-width:720px) {
+  .lab .retention .lab-two select { min-width:0; width:100% }
+  .lab .retention .lab-switch { display:grid; width:100%; grid-template-columns:repeat(3,1fr); gap:2px }
+  .lab .retention .lab-switch button { padding-inline:2px; font-size:clamp(13px,3.6vw,15px) }
+  .lab .ret-name b { font-size:18px }
+  .lab .ret-track p { font-size:15px }
+  .lab .ret-ticks span:last-child { padding-top:13px }
+}

@@ -31,6 +31,7 @@ export default defineConfig({
     },
   ],
   build: {
+    rollupOptions: { input: { film: "index.html", analysis: "analysis.html" } },
     manifest: true,
     chunkSizeWarningLimit: 1200,
   },

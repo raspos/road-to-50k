@@ -16,6 +16,7 @@ export default function Chapters({ data }: { data: ArticleDataset }) {
       <EpilogueSection data={data} />
     </div>
     <footer className="footer"><div className="container">
+      <a href="./" style={{color:"inherit"}}>다큐멘터리 〈5만 달러, 그 이후〉 보기</a>
       <div className="footer-bar"><div><a className="wordmark" href="https://databrew.co.kr/">databrew</a><p>ROAD TO $50K</p></div><a href="#cover">표지로 돌아가기 ↑</a></div>
       <details className="ed-drawer"><summary>데이터 출처 · 기준 시점 · 산출 방법</summary>
         <div className="ed-drawer-content"><p>{data.metadata.methodology_note}</p>

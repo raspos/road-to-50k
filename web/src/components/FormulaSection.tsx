@@ -20,7 +20,7 @@ const sourceSeries = [
 ];
 
 function formatResidual(value: number) {
-  if (value === 0) return "$0";
+  if (Math.abs(value) < 1e-8) return "절댓값 0.00000001달러 미만";
   if (Math.abs(value) < 0.01) return `${value < 0 ? "−" : "+"}${Math.abs(value).toExponential(2)}달러`;
   return fmtSignedUsd(value, 2);
 }
@@ -138,7 +138,7 @@ export default function FormulaSection({ data }: { data: ArticleDataset }) {
           {d.factors.map((f) => <tr key={f.key}><th scope="row">{f.label_ko}</th><td>{fmtSignedUsd(f.usd_change, 2)}</td><td>{fmtPct(f.share_of_change_pct, 1, true)}</td></tr>)}
         </tbody></table>
         <p>기여율은 기여액을 부호가 있는 실제 순변화로 나눈 값이다. 소득이 감소한 기간에는 감소에 기여한 요인의 기여율이 양수다. 반대 방향 요인이 상쇄하면 100%를 넘을 수 있다. 순변화의 절댓값이 1센트 미만이면 기여율을 표시하지 않는다.</p>
-        <p><strong>검산 잔차 {formatResidual(d.residual_usd)}</strong> · 실제 변화 {fmtSignedUsd(d.actual_diff_usd, 2)}에서 다섯 기여액 합계 {fmtSignedUsd(d.sum_factors_usd, 2)}를 뺀 값이다. 원자료 정밀도와 계산 오차를 그대로 표시한다.</p>
+        <p><strong>검산 잔차 {formatResidual(d.residual_usd)}</strong> · 실제 변화 {fmtSignedUsd(d.actual_diff_usd, 2)}에서 다섯 기여액 합계 {fmtSignedUsd(d.sum_factors_usd, 2)}를 뺀 값이다. 계산기마다 차이가 나는 미세한 오차는 같은 범위로 표시한다.</p>
         <ul className="formula-sources">{sourceSeries.map(([label, code]) => <li key={code}><a href={`https://data.worldbank.org/indicator/${code}`}>{label}</a></li>)}</ul>
       </div>
     </details>

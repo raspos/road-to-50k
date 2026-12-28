@@ -1,0 +1,113 @@
+.lab .kr-conditions h2 {
+  margin: 12px 0 30px;
+  font-size: clamp(28px, 3.4vw, 48px);
+  line-height: 1.23;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
+.lab .kr-topics {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0,1fr));
+  border-top: 1px solid var(--line);
+}
+.lab .kr-topics button {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+  padding: 17px 3px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-weight: 650;
+}
+.lab .kr-topics button span { font-size: 12px; font-weight: 500; letter-spacing: .04em }
+.lab .kr-topics button[aria-pressed="true"] {
+  color: var(--gold);
+  border-bottom-color: var(--gold);
+  box-shadow: inset 0 -2px var(--gold);
+  background-color: #e6b9750b;
+}
+.lab .kr-detail {
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  gap: clamp(38px, 6.4vw, 96px);
+  min-height: 410px;
+  align-items: center;
+  padding: clamp(30px, 4vw, 54px) 1%;
+}
+.lab .kr-graphic strong {
+  display: block;
+  font-size: clamp(68px, 8.5vw, 124px);
+  font-weight: 500;
+  color: var(--gold);
+  letter-spacing: -.065em;
+  line-height: 1;
+  font-variant-numeric: proportional-nums;
+}
+.lab .kr-graphic strong span {
+  font-size: .45em;
+  letter-spacing: -.04em;
+  margin-left: .11em;
+}
+.lab .kr-graphic p { margin: 12px 0 28px; font-size: 17px; line-height: 1.55 }
+.lab .kr-bars small { display: block; margin-bottom: 10px; line-height: 1.5 }
+.lab .kr-row {
+  display: grid;
+  grid-template-columns: 6em minmax(0,1fr) 6em;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+  font-size: 14px;
+}
+.lab .kr-row b { font-size: 15px; text-align: right; font-weight: 550 }
+.lab .kr-track { height: 7px; background: var(--line) }
+.lab .kr-track span { display: block; height: 100% }
+.lab .kr-copy h3 {
+  font-size: clamp(23px, 2.3vw, 33px);
+  line-height: 1.35;
+  letter-spacing: -.05em;
+  text-wrap: balance;
+}
+.lab .kr-copy p {
+  margin-top: 18px;
+  font-size: clamp(17px, 1.4vw, 20px);
+  line-height: 1.8;
+  color: var(--paper);
+}
+.lab .kr-links { display: flex; flex-wrap: wrap; column-gap: 20px; margin-top: 18px }
+.lab .kr-links a { padding: 8px 0; color: var(--muted); text-underline-offset: 4px; font-size: 14px }
+.lab .kr-state { padding: 70px 0 }
+.lab .kr-state button { color: var(--gold); text-decoration: underline }
+.lab a.kr-next {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  border-top: 1px solid var(--line);
+  padding: 20px 1%;
+  color: var(--gold);
+  text-decoration: none;
+  font-size: clamp(16px, 1.5vw, 20px);
+  font-weight: 650;
+}
+.lab .kr-next span { font-size: 1.6em; line-height: 1 }
+@media (max-width: 800px) {
+  .lab .kr-detail { grid-template-columns: minmax(0,1fr); gap: 30px; padding: 26px 0 }
+  .lab .kr-topics { grid-template-columns: repeat(3, minmax(0,1fr)) }
+  .lab .kr-topics button { gap: 6px; padding: 13px 1px; font-size: 15px }
+  .lab .kr-conditions h2 { margin: 8px 0 20px }
+  .lab .kr-graphic p { margin: 8px 0 18px; font-size: 16px }
+  .lab .kr-graphic strong { font-size: clamp(68px, 17vw, 94px) }
+  .lab .kr-copy p { margin-top: 12px }
+  .lab .kr-links { margin-top: 10px }
+}
+@media (max-width: 380px) {
+  .lab .kr-topics button span { display: none }
+  .lab .kr-row { grid-template-columns: 5.6em minmax(0,1fr) 5.6em; gap: 6px }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lab .kr-detail { animation: kr-reveal .2s ease-out }
+  .lab .kr-track span { animation: kr-scale .4s ease-out; transform-origin: left }
+  @keyframes kr-reveal { from { opacity: .4 } }
+  @keyframes kr-scale { from { transform: scaleX(0) } }
+}

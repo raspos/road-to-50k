@@ -1,0 +1,31 @@
+{
+  "events": [
+    {
+      "type": "waiting",
+      "t": 0,
+      "muted": true,
+      "ms": 175,
+      "frames": 0
+    },
+    {
+      "type": "playing",
+      "t": 0.00031,
+      "muted": true,
+      "ms": 784,
+      "frames": 4
+    },
+    {
+      "type": "ended",
+      "t": 30,
+      "muted": true,
+      "ms": 30825,
+      "frames": 720
+    }
+  ],
+  "errors": [],
+  "autoplayDenied": "skip",
+  "deepLinks": [
+    "keep",
+    "future"
+  ]
+}

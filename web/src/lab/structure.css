@@ -1,0 +1,66 @@
+.lab .st-structure {
+  margin:clamp(44px,7vw,90px) 0 0;
+  padding:clamp(25px,4vw,48px) 0 0;
+  border-top:1px solid #677483;
+  --peer:#abc4f0;
+}
+.lab .st-structure h2 { font-weight:680; font-size:clamp(26px,3vw,38px); line-height:1.28; letter-spacing:-.045em }
+.lab .st-structure .lab-lead { max-width:54em }
+.lab .st-structure .st-controls,.lab .st-structure .st-grid {
+  display:grid; grid-template-columns:minmax(0,1.14fr) minmax(0,1fr); align-items:start;
+  column-gap:clamp(40px,6vw,88px); row-gap:28px;
+}
+.lab .st-structure .st-controls { margin:24px 0 26px; padding:16px 0 20px; border-block:1px solid var(--line) }
+.lab .st-controls label { display:flex; align-items:center; justify-content:space-between; gap:10px; color:var(--muted); font-size:15px }
+.lab .st-controls select { flex:1; max-width:75%; width:100%; padding:8px 12px; font-size:17px; color:var(--paper) }
+.lab .st-structure .st-korea { --tone:var(--gold) }
+.lab .st-structure .st-kept { --tone:var(--aqua) }
+.lab .st-structure .st-exited { --tone:var(--coral) }
+.lab .st-structure .st-peer { --tone:var(--peer) }
+.lab .st-item { margin:15px 0 18px }
+.lab .st-item>div:first-child { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 8px }
+.lab .st-item small { color:var(--muted); font-size:13px }
+.lab .st-item b { font-size:16px; font-weight:550 }
+.lab .st-item strong,.lab .st-legend strong { font-weight:550; font-size:clamp(19px,1.7vw,24px); letter-spacing:-.02em; color:var(--tone); margin-left:auto; line-height:1.25 }
+.lab .st-track { position:relative; background:#3e4c5a; height:1px; margin:13px 8px 22px }
+.lab .st-track i { position:absolute; top:50%; transform:translate(-50%,-50%) }
+.lab .st-track .st-zero { border-left:1px solid #97aaba; height:18px }
+.lab .st-track .st-mark { border-radius:50%; width:7px; height:7px; opacity:.72; background:var(--tone) }
+.lab .st-track .st-focus { border-radius:50%; width:14px; height:14px; background:var(--tone); border:2px solid var(--ink); outline:1px solid var(--tone) }
+.lab .st-ticks { display:flex; align-items:center; justify-content:space-between; gap:16px; font-size:13px; color:var(--muted) }
+.lab .st-legend { display:flex; justify-content:space-between; gap:8px; align-items:flex-end; margin:20px 0 }
+.lab .st-legend>b { font-size:17px; font-weight:500 }
+.lab .st-legend>span { display:flex; flex-direction:column; text-align:right; max-width:40% }
+.lab .st-legend strong { font-size:clamp(16px,1.6vw,21px) }
+.lab .st-year-chart { margin-inline:6px }
+.lab .st-year-chart>small { font-size:13px }
+.lab .st-year-chart svg { display:block; margin-block:6px; cursor:crosshair; overflow:visible; touch-action:pan-y }
+.lab .st-year-chart svg * { vector-effect:non-scaling-stroke }
+.lab .st-structure .lab-cursor { margin-bottom:6px }
+.lab .st-structure details { margin-top:12px }
+.lab .st-structure .st-grid { margin-bottom:18px }
+.lab .st-structure .st-verify { table-layout:fixed; margin-bottom:22px }
+.lab .st-structure .st-verify th:first-child { width:30% }
+.lab .st-structure .st-verify small { display:inline-block; font-size:13px; margin-left:5px }
+.lab .st-structure .st-verify .st-current { background-color:#e6b97512 }
+.lab .st-structure .st-verify .st-current th { color:var(--gold) }
+.lab .st-structure .st-source { display:block; width:fit-content; padding:9px 0; line-height:1.65; font-size:15px }
+@media(max-width:930px) {
+  .lab .st-structure .st-grid { grid-template-columns:minmax(0,1fr) }
+  .lab .st-structure .st-controls { grid-template-columns:minmax(0,1.4fr) minmax(0,1fr); gap:14px }
+  .lab .st-controls label { flex-direction:column; align-items:stretch; gap:6px }
+  .lab .st-controls select { max-width:100%; font-size:16px }
+}
+@media(max-width:540px) {
+  .lab .st-structure .st-controls { grid-template-columns:minmax(0,1fr); margin:18px 0 22px }
+  .lab .st-controls label { font-size:14px }
+  .lab .st-structure .st-verify { font-size:13px }
+  .lab .st-structure .st-verify :is(th,td) { padding:8px 3px }
+  .lab .st-structure .st-verify small { display:block; margin:0; font-size:12px }
+  .lab .st-structure .st-verify th:first-child { width:28% }
+  .lab .st-legend { display:grid; grid-template-columns:1fr 1fr }
+  .lab .st-legend>b { grid-column:1/-1 }
+  .lab .st-legend>span { max-width:none }
+  .lab .st-legend>span:first-of-type { text-align:left }
+  .lab .st-legend>span:first-of-type strong { margin-left:0 }
+}

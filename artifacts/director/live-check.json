@@ -1,0 +1,20 @@
+{
+  "status": 200,
+  "dataStatus": 200,
+  "localDataIdentical": true,
+  "processedAt": "2026-12-25T11:08:47Z",
+  "sections": [
+    "cover",
+    "race",
+    "dna",
+    "formula",
+    "simulator",
+    "illusion",
+    "epilogue"
+  ],
+  "sliders": 5,
+  "location": "https://50k.databrew.co.kr/?preview=1#simulator",
+  "errors": [
+    "Minified React error #418; visit https://react.dev/errors/418?args[]=text&args[]= for the full message or use the non-minified dev environment for full errors and additional helpful warnings."
+  ]
+}

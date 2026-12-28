@@ -3,7 +3,9 @@ import { readFile } from "node:fs/promises";
 
 const dist = new URL("../dist/", import.meta.url);
 const read = name => readFile(new URL(name, dist), "utf8");
-const html = await read("index.html");
+const film = await read("index.html");
+assert.ok(film.includes("5만 달러, 그 이후"));
+const html = await read("analysis.html");
 const data = JSON.parse(await read("data/road_to_50k_data.json"));
 const canonical = "https://50k.databrew.co.kr/";
 const sections = ["cover", "race", "dna", "formula", "simulator", "illusion", "epilogue"];
