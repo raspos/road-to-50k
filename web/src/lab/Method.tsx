@@ -52,9 +52,8 @@ export default function Method({meta}: {meta: PathData["meta"]}) {
           <li><a href="./edition/paths.json" download>전 국가 시계열 내려받기 (JSON)</a></li>
           <li><a href="./data/road_to_50k_data.json" download>분해·시뮬레이션 데이터 (JSON)</a></li>
           <li><a href="./edition/verification.md">검증 보고서</a></li><li><a href="./edition/retention.md">유지 조건과 기간별 분석</a></li>
-          <li><a href="./edition/ireland.md">아일랜드의 재진입과 가계소득</a></li><li><a href="./edition/script.md">내레이션 원고</a></li>
-          <li><a href="./edition/archive.md">사진 출처와 이용 조건</a></li>
-          <li><a href="./edition/places.md">국가별 사진과 이용 조건</a></li><li><a href="./edition/clips.md">실사 영상과 이용 조건</a></li><li><a href="./edition/photos/credits.json">사진별 크레디트 (JSON)</a></li>
+          <li><a href="./edition/ireland.md">아일랜드의 재진입과 가계소득</a></li>
+          <li><a href="./">다큐멘터리와 영상 출처</a></li>
         </ul>
       </div>
     </div>

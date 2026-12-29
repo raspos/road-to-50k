@@ -4,7 +4,21 @@ import { readFile } from "node:fs/promises";
 const dist = new URL("../dist/", import.meta.url);
 const read = name => readFile(new URL(name, dist), "utf8");
 const film = await read("index.html");
-assert.ok(film.includes("5만 달러, 그 이후"));
+assert.ok(film.includes("5만 달러의 자격"));
+assert.ok(film.includes("const lengthSec=468;"));
+assert.ok(film.includes("우리는 이 소득을 지켜낼 힘을 갖췄을까."));
+assert.ok(film.includes('id="sExperiment"'));
+assert.ok(film.includes('id="sEnding"'));
+assert.ok(film.includes("BREWMENTARY-003-0748.mp4"));
+assert.doesNotMatch(film,/시사용|시사본|비공개|noindex|data-endline|마지막 문구 비교|5만 달러, 그 이후/);
+assert.equal((film.match(/<video\s[^>]*\bsrc="[^"]+\.mp4"/g) ?? []).length, 21);
+const media = new Set(Array.from(film.matchAll(/(?:\.\/|\/)?media\/[\w.-]+\.(?:mp4|m4a|jpg|woff2)\b/g), m=>m[0].replace(/^\.?\//,"")));
+assert.equal(media.size, 39);
+const { stat, readdir } = await import("node:fs/promises");
+for (const file of media) assert.ok((await stat(new URL(file, dist))).size > 0, file);
+for (const name of await readdir(new URL("edition/", dist))) {
+  assert.doesNotMatch(name,/\.(?:m4a|mp4|vtt|jpg|webp)$|^(?:places|photos|script\.md)$/);
+}
 const html = await read("analysis.html");
 const data = JSON.parse(await read("data/road_to_50k_data.json"));
 const canonical = "https://50k.databrew.co.kr/";
@@ -15,7 +29,9 @@ for (const id of sections) {
 }
 assert.match(html, /<html lang="ko">/);
 assert.match(html, /<script type="application\/ld\+json">/);
-assert.ok(html.includes('<link rel="canonical" href="' + canonical + '"'));
+assert.ok(film.includes('<link rel="canonical" href="' + canonical + '"'));
+assert.ok(html.includes('<link rel="canonical" href="' + canonical + 'analysis.html"'));
+assert.ok(html.includes('다큐멘터리 〈5만 달러의 자격〉 보기'));
 assert.ok(html.includes("나라의 평균과 가계의 지갑"));
 assert.ok(html.includes("반도체 수출 다음에 볼 숫자"));
 assert.ok(html.includes(Math.round(data.hero.gni_per_capita_usd).toLocaleString("en-US")));

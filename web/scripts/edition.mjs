@@ -11,31 +11,22 @@ assert.equal((await read(prefix+'structure.json')).metrics.length,13)
 const ireland=await read(prefix+'ireland.json')
 assert.equal(ireland.meta.first50,2007)
 assert.equal(ireland.meta.latestYear,db.meta.endYear)
-for(const ext of ['mp4','jpg'])await access(prefix+'intro-portrait.'+ext)
-for(const name of ['score.m4a','explore.m4a','intro-last.jpg','intro-portrait-last.jpg', ...[1,2,3,4,5].map(i=>'bridge-'+i+'.mp4')])await access(prefix+name)
 assert.equal(primary.default_peers.filter(c=>db.countries[c].first50).length,11)
 assert.equal(primary.default_peers.filter(c=>db.countries[c].exits.length).length,7)
-const photos=await read(prefix+'photos/credits.json')
-for(const c of photos)await access(prefix+'photos/'+c.file)
-for(const iso of ['JPN','CAN','FIN','SGP','IRL','NOR'])await access(prefix+'places/'+iso+'.webp')
-for(const f of ['intro','ending'])for(const ext of ['jpg','mp4'])await access(prefix+f+'.'+ext)
-for(const doc of ['verification','verification-paths','archive','places','clips','intro','history','industry','retention','ireland','script','cohort','outlook','conditions']){
+for(const doc of ['verification','verification-paths','retention','ireland','cohort','outlook','conditions']){
  const body=(await readFile('../docs/'+doc+'.md','utf8')).replaceAll('../web/public/edition/','./')
   .replace(/\[([^\]]+)\]\(\.\/clips\/[^)]+\)/g,'$1')
- await writeFile(prefix+doc+'.md',body)
+ // Keep the cross-country methodology. The former edition's scenario and
+ // shot list do not describe the 2027 experiment in the published cut.
+ const page = doc !== 'verification' ? body : [
+   body.split('## 6. 한국의 조건부 경로')[0].trimEnd().replace('5만 달러, 그 이후','5만 달러의 자격'),
+   '## 6. 2027년 조건부 추산과 환율 실험',
+   '2027년 수치는 정부의 명목 GDP 성장률 전망 등을 활용한 데이터브루의 조건부 추산이다. 5만 달러 달성은 정부의 공식 전망이 아니다. 1인당 명목 GNI 70,349,151.96원을 1,400원으로 환산하면 50,249.39달러다. 5만 달러와의 차이를 출발 금액으로 나눈 하락 여력은 0.4963%다. 국가의 위기 대응력이나 하락 확률을 나타내지 않는다.',
+   '2028년과 2029년은 실험을 위한 가정이다. 실질 GDP와 GDP 디플레이터가 각각 연 2% 오르고 총인구는 연 0.1% 줄며 국외순수취본원소득은 명목 GDP 대비 약 1.315%로 고정했다. 원·달러 환율은 지정한 해에 1,400원에서 1,484원으로 오른 뒤 유지한다. 2028년에 환율이 바뀌면 그해 49,370달러, 2029년에 바뀌면 2028년에는 52,332달러다. 두 경우 모두 2029년에는 51,416달러다.',
+   '[비교 대상과 관측 기간](cohort.md) · [2027년 계산 근거](outlook.md) · [전체 경제권 기록](verification-paths.md)\n'
+ ].join('\n\n')
+ await writeFile(prefix+doc+'.md',page)
 }
-const notes=['5만 달러, 그 이후  |  databrew','음악　Sound 오리지널 연주곡', '독자가 조작하는 그래프를 자동재생에서도 그대로 사용합니다. 도시와 산업 현장은 자료화면입니다. 일본 편의 교차로와 유럽 편의 해안은 한국에서 촬영했습니다.',
- '인트로는 1950년 서울 기록영화, 합성한 먼지와 불빛, AI 재현 영상, 회로 그래픽, 한강 실사로 구성했습니다. 엔딩 마지막 장면에는 사진을 사용했습니다.',
- await readFile(prefix+'intro.md','utf8')]
-for(const [film,ids] of [['엔딩',['together']],['본문',['seoul84','port','digital','ship','exports','river']]]){
- notes.push('\n'+film)
- for(const id of ids){
-  const c=photos.find(c=>c.file===id+'.webp')
-  notes.push([c.title,c.date,c.author,c.source,c.license,c.licenseUrl].join(' · '))
- }
+for (const name of ['road-intro.mp4','wafer.mp4','eaves.mp4','alley7.mp4','score.m4a','serif.woff2','pretendard.woff2']) {
+ await access('public/media/'+name)
 }
-const clips=await readFile(prefix+'clips.md','utf8')
-notes.push('\nPexels (https://www.pexels.com/license/)')
-for(const line of clips.split('\n'))if(/\b(sunset|walk|alley|harbor|han-dawn|night|hill|traffic|crossing|chips)\.mp4/.test(line))notes.push(line)
-notes.push('\n도시 사진',await readFile(prefix+'places.md','utf8'))
-await writeFile(prefix+'film-credits.txt',notes.join('\n\n'))
