@@ -13,9 +13,19 @@ assert.ok(film.includes("BREWMENTARY-003-0748.mp4"));
 assert.doesNotMatch(film,/시사용|시사본|비공개|noindex|data-endline|마지막 문구 비교|5만 달러, 그 이후/);
 assert.equal((film.match(/<video\s[^>]*\bsrc="[^"]+\.mp4"/g) ?? []).length, 21);
 const media = new Set(Array.from(film.matchAll(/(?:\.\/|\/)?media\/[\w.-]+\.(?:mp4|m4a|jpg|woff2)\b/g), m=>m[0].replace(/^\.?\//,"")));
-assert.equal(media.size, 39);
+assert.equal(media.size, 40);
 const { stat, readdir } = await import("node:fs/promises");
 for (const file of media) assert.ok((await stat(new URL(file, dist))).size > 0, file);
+assert.match(film, /poster="(?:\.\/|\/)?media\/intro-start\.jpg"/);
+assert.doesNotMatch(film, /<img\s[^>]*\ssrc="media\/[^"]+\.jpg"/);
+for (const src of media) {
+  if (!/\.(mp4|m4a)$/.test(src)) continue;
+  const small = await stat(new URL(src.replace("media/", "media/mobile/"), dist));
+  assert.ok(small.size > 0 && small.size < (await stat(new URL(src, dist))).size, src);
+}
+for (const name of ["road-sans", "road-serif"]) {
+  assert.ok((await stat(new URL("media/mobile/" + name + ".woff2", dist))).size > 0);
+}
 for (const name of await readdir(new URL("edition/", dist))) {
   assert.doesNotMatch(name,/\.(?:m4a|mp4|vtt|jpg|webp)$|^(?:places|photos|script\.md)$/);
 }

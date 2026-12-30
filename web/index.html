@@ -12,9 +12,17 @@
 <meta property="og:image" content="https://50k.databrew.co.kr/images/brewmentary-003.jpg">
 <meta property="og:description" content="먼저 5만 달러에 도달한 나라들은 그 선을 지켰을까. 한국 경제의 내일을 묻는 7분 48초의 데이터 다큐멘터리.">
 <meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="media/intro-start.jpg" fetchpriority="high">
 <script>if(/^#(cover|race|dna|formula|simulator|illusion|epilogue|story)$/.test(location.hash))location.replace('./analysis.html'+location.search+location.hash)</script>
-<title>5만 달러의 자격 · ROAD TO $50K | databrew BREWMENTARY 003</title><style>@font-face{font-family:K;src:url(media/pretendard.woff2) format("woff2");font-weight:45 930;font-display:swap}
+<title>5만 달러의 자격 · ROAD TO $50K | databrew BREWMENTARY 003</title><style>
+@media (pointer:fine) and (min-width:761px){
+@font-face{font-family:K;src:url(media/pretendard.woff2) format("woff2");font-weight:45 930;font-display:swap}
 @font-face{font-family:M;src:url(media/serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
+}
+@media not all and (pointer:fine) and (min-width:761px){
+@font-face{font-family:K;src:url(media/mobile/road-sans.woff2) format("woff2");font-weight:45 930;font-display:swap}
+@font-face{font-family:M;src:url(media/mobile/road-serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
+}
 *{margin:0;padding:0;box-sizing:border-box}html{background:#0d1a23;scrollbar-width:none;overscroll-behavior:none}::-webkit-scrollbar{display:none}body{color:#fff9ed;font:500 16px/1.5 K,sans-serif;letter-spacing:-.025em;word-break:keep-all;--cream:#fff9ed;--gold:#ffbf86;--navy:#102537;--edge:clamp(18px,4vw,90px);--big:min(5.3vw,9vh,110px);--med:min(3.15vw,5.4vh,72px);--small:clamp(13px,1.22vw,23px);--base:49%;--ui:#fbf7ed;--ink:#122638}
 button,input,select{color:inherit;font:inherit;letter-spacing:inherit}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5em;background:none;border:0}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #da7e41;outline-offset:3px}button:hover{opacity:.82}button svg{width:1.3em;height:1.3em;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
 #runway{height:12000px}#stage,.film,.footage,.layer,#wash,#wall{position:fixed;inset:0;overflow:hidden;isolation:isolate}#stage{width:100%;height:100dvh;background:#0c1923;user-select:none}#stage>*{position:absolute}button[hidden]{display:none}.film,.layer,#wall{visibility:hidden;opacity:0}.film img,.film video,#wall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.film video{opacity:0}.film.loaded video{opacity:1}.film img{z-index:-1}.film video,.film img{object-position:var(--focus,50%) center}
@@ -66,7 +74,8 @@ header{top:max(env(safe-area-inset-top),2.9vh);font-size:clamp(14px,1.1vw,20px);
 #shock{position:absolute;inset:0;text-align:center;font:660 min(5.6vw,9vh)/1.12 M;letter-spacing:-.055em;pointer-events:none}
 #shock>div{position:absolute;left:0;right:0;bottom:54%}#shock>div+div{bottom:auto;top:52%}#shock strong{color:#934524;font-size:1.29em}#shock span{display:block;font-size:.48em;letter-spacing:-.05em;margin-top:.42em}
 #worldNote{position:absolute;bottom:11.7%;left:0;right:0;margin:auto;font-size:clamp(12px,1.06vw,22px);width:max-content;max-width:94%}#ray{position:absolute;top:61%;height:3px;background:var(--gold)}
-#state{left:50%;bottom:9%;transform:translateX(-50%);font-size:12px;color:var(--ui);pointer-events:none}
+#state{z-index:12;left:50%;bottom:max(13%,72px);transform:translateX(-50%);font:500 13px/1.55 system-ui,sans-serif;color:#fff9ed;text-align:center;width:max-content;max-width:85%;text-shadow:0 1px 4px #000;pointer-events:none}
+#state:not(:empty){background:rgba(5,14,20,.8);padding:.45em 1em;border-radius:.4em}
 #drawer{position:fixed;inset:0 0 0 auto;height:100dvh;max-height:none;max-width:none;margin:0;width:min(595px,100%);padding:0 clamp(22px,3vw,48px) 60px;border:0;background:#f7f4ec;color:#152a39;letter-spacing:-.026em;overscroll-behavior:contain;user-select:text}
 #drawer::backdrop{background:#040e1996}html:has(dialog[open]){overflow:hidden}.closebar{display:flex;justify-content:space-between;align-items:center;padding:12px 0;position:sticky;top:0;z-index:2;background:#f7f4ec;border-bottom:1px solid #bbc2c2;font-weight:650;font-size:15px}
 #details h2{font:710 30px/1.32 M;letter-spacing:-.05em;margin:32px 0 20px}#details h3{font-size:19px;margin-top:29px}#details p,#details summary{margin-top:13px;font-size:16px;line-height:1.7}#details p.sub{font-size:14px;color:#49616d}#details summary{cursor:pointer;font-weight:620}
@@ -688,7 +697,7 @@ body.ready #stage #front:before{display:none}
 </defs></svg>
 <div id="runway" aria-hidden="true"></div>
 <main id="stage" aria-label="5만 달러의 자격, 인트로부터 에필로그까지 · 7분 48초">
-<div class="footage" aria-hidden="true"><div class="film" id="film-people"><img alt="" src="media/people.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/people.mp4"></video></div><div class="film" id="film-after"><img alt="" src="media/after.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/after.mp4"></video></div><div class="film" id="film-dawn"><img alt="" src="media/dawn.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/dawn.mp4"></video></div><div class="film" id="film-wafer"><img alt="" src="media/wafer.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/wafer.mp4"></video></div><div class="film" id="film-ship"><img alt="" src="media/ship.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/ship.mp4"></video></div><div class="film" id="film-street"><img alt="" src="media/street.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/street.mp4"></video></div><div class="film" id="film-train"><img alt="" src="media/train.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/train.mp4"></video></div><div class="film" id="film-dublin"><img alt="" src="media/dublin.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/dublin.mp4"></video></div><div class="film" id="film-office"><img alt="" src="media/office.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/office.mp4"></video></div><div class="film" id="film-swiss"><img alt="" src="media/swiss.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/swiss.mp4"></video></div><div class="film" id="film-us"><img alt="" src="media/us.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/us.mp4"></video></div><div class="film" id="film-singapore"><img alt="" src="media/singapore.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/singapore.mp4"></video></div><div class="film" id="film-han"><img alt="" src="media/dawn.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/dawn.mp4"></video></div><div class="film" id="film-chip6"><img src="media/wafer.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/wafer.mp4"></video></div><div class="film" id="film-flow"><img src="media/flow.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/flow.mp4"></video></div><div class="film" id="film-freight"><img src="media/ship.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/ship.mp4"></video></div><div class="film" id="film-morning"><img src="media/morning.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/morning.mp4"></video></div><div class="film" id="film-people7"><img src="media/people7.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/people7.mp4"></video></div><div class="film" id="film-eaves"><img src="media/eaves.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/eaves.mp4"></video></div><div class="film" id="film-alley7"><img src="media/alley7.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/alley7.mp4"></video></div></div>
+<div class="footage" aria-hidden="true"><div class="film" id="film-people"><img alt="" data-src="media/people.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/people.mp4"></video></div><div class="film" id="film-after"><img alt="" data-src="media/after.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/after.mp4"></video></div><div class="film" id="film-dawn"><img alt="" data-src="media/dawn.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/dawn.mp4"></video></div><div class="film" id="film-wafer"><img alt="" data-src="media/wafer.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/wafer.mp4"></video></div><div class="film" id="film-ship"><img alt="" data-src="media/ship.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/ship.mp4"></video></div><div class="film" id="film-street"><img alt="" data-src="media/street.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/street.mp4"></video></div><div class="film" id="film-train"><img alt="" data-src="media/train.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/train.mp4"></video></div><div class="film" id="film-dublin"><img alt="" data-src="media/dublin.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/dublin.mp4"></video></div><div class="film" id="film-office"><img alt="" data-src="media/office.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/office.mp4"></video></div><div class="film" id="film-swiss"><img alt="" data-src="media/swiss.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/swiss.mp4"></video></div><div class="film" id="film-us"><img alt="" data-src="media/us.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/us.mp4"></video></div><div class="film" id="film-singapore"><img alt="" data-src="media/singapore.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/singapore.mp4"></video></div><div class="film" id="film-han"><img alt="" data-src="media/dawn.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/dawn.mp4"></video></div><div class="film" id="film-chip6"><img data-src="media/wafer.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/wafer.mp4"></video></div><div class="film" id="film-flow"><img data-src="media/flow.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/flow.mp4"></video></div><div class="film" id="film-freight"><img data-src="media/ship.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/ship.mp4"></video></div><div class="film" id="film-morning"><img data-src="media/morning.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/morning.mp4"></video></div><div class="film" id="film-people7"><img data-src="media/people7.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/people7.mp4"></video></div><div class="film" id="film-eaves"><img data-src="media/eaves.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/eaves.mp4"></video></div><div class="film" id="film-alley7"><img data-src="media/alley7.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/alley7.mp4"></video></div></div>
 <div id="wash"></div>
 <section id="opening" class="layer">
  <div id="headline">
@@ -919,8 +928,8 @@ body.ready #stage #front:before{display:none}
 <section class="layer sixth sMovie" id="sEnding"><h2 id="sLine"></h2></section>
 
 <div id="cinema" aria-hidden="true">
- <video id="intro" preload="auto" playsinline muted disablepictureinpicture src="media/road-intro.mp4"></video>
- <img src="media/last.jpg" id="last" alt="">
+ <video id="intro" preload="auto" playsinline webkit-playsinline muted disablepictureinpicture poster="media/intro-start.jpg" data-src="media/road-intro.mp4"></video>
+ <img data-src="media/last.jpg" id="last" alt="">
  <div id="alleyBrand"><strong>databrew</strong><span>BREWMENTARY</span></div>
 </div>
 <section id="front">
@@ -939,7 +948,7 @@ body.ready #stage #front:before{display:none}
 <div id="state" role="status"></div>
 </main>
 <dialog id="drawer" aria-labelledby="dTitle"><div class="closebar"><span>databrew &nbsp; / &nbsp; 5만 달러의 자격</span><button id="close" class="icon" aria-label="닫기"><svg><use href="#i-x"/></svg></button></div><div id="details"></div></dialog>
-<audio id="music" src="media/score.m4a" preload="auto"></audio>
+<audio id="music" data-src="media/score.m4a" preload="none"></audio>
 <script>
 'use strict';
 const DATA={"o":{"country":"KOR","asOf":"2026-12-25","kind":"conditional","unit":"1인당 명목 미 달러, 연평균 원/달러","note":"정부의 명목 GDP 성장률 전망을 적용한 조건부 추산입니다. 두 환율은 각각 1인당 5만 달러가 되는 경계값입니다. 정부가 발표한 환율이나 GNI 전망치는 아닙니다.","first30":2014,"gni2014":30809,"lastActual":2025,"gni2025":36958,"gdpKrw2025":2676674800000000,"growth2026":23.8,"growth2027":8.7,"population2026":51846054,"population2027":51875174,"fx2026":1432.47,"fx2026Through":"2026-12-21","fx2026Basis":"기사의 오후 3시 30분 종가 평균을 연간 환율로 가정","fx2026CrossCheck":{"source":"한국은행 ECOS 731Y003 · 0000003","through":"2026-12-21","rows":244,"meanOfReportedObservations":1431.2684426229505,"gdpPerCapita":44656,"gniPerCapita":45243,"note":"조회된 일별 관측값의 단순평균입니다. 기사와의 차이는 원인을 확인하지 못했습니다. 2027년 기준환율 계산에는 2026년 환율이 들어가지 않습니다."},"premiumYears":[2021,2022,2023,2024,2025],"premiumPct":1.31473992564782,"premiumMethod":"한국의 각 연도 원화 명목 (GNI ÷ GDP − 1) × 100의 산술평균","gdp2026":44619,"gni2026":45205,"gni2027":50000,"gni2027Basis":"연평균 환율을 gniFxExact로 두었을 때 도달하는 목표값","gdpFx":1388.7,"gniFx":1407,"gdpFxExact":1388.7249181694506,"gniFxExact":1406.9830391260443,"sources":[{"label":"재정경제부 · 2027년 경제정책방향 상세브리핑, 2026.12.22","url":"https://www.korea.kr/briefing/policyBriefingView.do?newsId=156794974"},{"label":"국가데이터처 KOSIS · 전국 장래인구추계","url":"https://kosis.kr/visual/nsportalStats/detailContents.do?listId=A&statJipyoId=3640&vStatJipyoId=5072"},{"label":"한국은행 ECOS · 연간 국민계정 200Y101, 일별 원/달러 환율 731Y003","url":"https://ecos.bok.or.kr/"},{"label":"세계은행 WDI · 한국 명목 GDP, 원화","url":"https://data.worldbank.org/indicator/NY.GDP.MKTP.CN?locations=KR"},{"label":"세계은행 WDI · 한국 명목 GNI, 원화","url":"https://data.worldbank.org/indicator/NY.GNP.MKTP.CN?locations=KR"},{"label":"연합뉴스 · 2026년 12월 21일까지의 평균 환율과 GDP 계산, 2026.12.23","url":"https://www.hankyung.com/article/202612236566Y"}]},"countries":[{"id":"CHE","name":"스위스","first50":1995,"entry":51977.09,"firstExit":1997,"lowYear":2001,"low":41631.38,"reentry":2003,"latestYear":2025,"latest":110628.71,"consecutiveYears":23,"series":[{"year":1993,"value":40688.39},{"year":1994,"value":44318.12},{"year":1995,"value":51977.09},{"year":1996,"value":50020.44},{"year":1997,"value":43900.38},{"year":1998,"value":45129.43},{"year":1999,"value":44487.52},{"year":2000,"value":41784.75},{"year":2001,"value":41631.38},{"year":2002,"value":44158.89},{"year":2003,"value":53072.97},{"year":2004,"value":58619.16},{"year":2005,"value":61620.89},{"year":2006,"value":64122.21},{"year":2007,"value":66350.15},{"year":2008,"value":70266.3},{"year":2009,"value":73834.59},{"year":2010,"value":81974.25},{"year":2011,"value":92487.63},{"year":2012,"value":88754.44},{"year":2013,"value":90330.28},{"year":2014,"value":90460.45},{"year":2015,"value":85922.34},{"year":2016,"value":82511.43},{"year":2017,"value":82151.53},{"year":2018,"value":84422.05},{"year":2019,"value":82174.84},{"year":2020,"value":84368.5},{"year":2021,"value":93480.68},{"year":2022,"value":94243.24},{"year":2023,"value":100045.77},{"year":2024,"value":104337.69},{"year":2025,"value":110628.71}]},{"id":"DNK","name":"덴마크","first50":2006,"entry":52749.32,"firstExit":null,"lowYear":2015,"low":54731.66,"reentry":null,"latestYear":2025,"latest":80347.65,"consecutiveYears":20,"series":[{"year":2004,"value":46682.21},{"year":2005,"value":49319.15},{"year":2006,"value":52749.32},{"year":2007,"value":58921.21},{"year":2008,"value":65333.99},{"year":2009,"value":58992.61},{"year":2010,"value":59053.92},{"year":2011,"value":63111.95},{"year":2012,"value":59764.96},{"year":2013,"value":63315.14},{"year":2014,"value":64790.81},{"year":2015,"value":54731.66},{"year":2016,"value":55869.43},{"year":2017,"value":58785.81},{"year":2018,"value":63041.06},{"year":2019,"value":61131.37},{"year":2020,"value":62958.46},{"year":2021,"value":72093.59},{"year":2022,"value":69624.19},{"year":2023,"value":69703.26},{"year":2024,"value":74486.5},{"year":2025,"value":80347.65}]},{"id":"IRL","name":"아일랜드","first50":2007,"entry":53080.12,"firstExit":2009,"lowYear":2012,"low":39955.49,"reentry":2016,"latestYear":2025,"latest":88743.17,"consecutiveYears":10,"series":[{"year":2005,"value":44110.25},{"year":2006,"value":47637.5},{"year":2007,"value":53080.12},{"year":2008,"value":53108.65},{"year":2009,"value":43551.87},{"year":2010,"value":40865.73},{"year":2011,"value":42909.51},{"year":2012,"value":39955.49},{"year":2013,"value":44259.74},{"year":2014,"value":48296.93},{"year":2015,"value":49915.42},{"year":2016,"value":52235.45},{"year":2017,"value":56606.92},{"year":2018,"value":61225.5},{"year":2019,"value":61659.12},{"year":2020,"value":63165.78},{"year":2021,"value":74043.74},{"year":2022,"value":71898.97},{"year":2023,"value":79594.88},{"year":2024,"value":84814.99},{"year":2025,"value":88743.17}]},{"id":"NLD","name":"네덜란드","first50":2007,"entry":51461.48,"firstExit":2015,"lowYear":2015,"low":45138.78,"reentry":2018,"latestYear":2025,"latest":71953.72,"consecutiveYears":8,"series":[{"year":2005,"value":41591.22},{"year":2006,"value":44815.83},{"year":2007,"value":51461.48},{"year":2008,"value":55404.75},{"year":2009,"value":51290.17},{"year":2010,"value":51065.97},{"year":2011,"value":54661.33},{"year":2012,"value":50047.37},{"year":2013,"value":52337.6},{"year":2014,"value":53017.44},{"year":2015,"value":45138.78},{"year":2016,"value":45459.73},{"year":2017,"value":48686.7},{"year":2018,"value":53725.56},{"year":2019,"value":52458.2},{"year":2020,"value":51922.17},{"year":2021,"value":61209.04},{"year":2022,"value":58602.89},{"year":2023,"value":63782.21},{"year":2024,"value":66391.15},{"year":2025,"value":71953.72}]},{"id":"AUS","name":"호주","first50":2010,"entry":50365.55,"firstExit":2016,"lowYear":2016,"low":49121.36,"reentry":2017,"latestYear":2025,"latest":63551.47,"consecutiveYears":9,"series":[{"year":2008,"value":47821.56},{"year":2009,"value":41499.22},{"year":2010,"value":50365.55},{"year":2011,"value":60423.79},{"year":2012,"value":66429.72},{"year":2013,"value":66914.96},{"year":2014,"value":61300.31},{"year":2015,"value":56048.93},{"year":2016,"value":49121.36},{"year":2017,"value":52856.4},{"year":2018,"value":55865.54},{"year":2019,"value":53510.84},{"year":2020,"value":51012.73},{"year":2021,"value":60209.32},{"year":2022,"value":62817.68},{"year":2023,"value":62384.81},{"year":2024,"value":62556.69},{"year":2025,"value":63551.47}]},{"id":"USA","name":"미국","first50":2011,"entry":50865.78,"firstExit":null,"lowYear":2012,"low":52937.42,"reentry":null,"latestYear":2025,"latest":89887.28,"consecutiveYears":15,"series":[{"year":2009,"value":47059.75},{"year":2010,"value":49082.83},{"year":2011,"value":50865.78},{"year":2012,"value":52937.42},{"year":2013,"value":54118.36},{"year":2014,"value":56331.44},{"year":2015,"value":57822.45},{"year":2016,"value":58526.82},{"year":2017,"value":60736.76},{"year":2018,"value":63566.22},{"year":2019,"value":65908.87},{"year":2020,"value":64739.78},{"year":2021,"value":71781.53},{"year":2022,"value":78465.06},{"year":2023,"value":81873.52},{"year":2024,"value":85273.88},{"year":2025,"value":89887.28}]},{"id":"JPN","name":"일본","first50":2011,"entry":50540.45,"firstExit":2013,"lowYear":2024,"low":35854.22,"reentry":null,"latestYear":2025,"latest":38305.12,"consecutiveYears":0,"series":[{"year":2009,"value":42716.85},{"year":2010,"value":46576.41},{"year":2011,"value":50540.45},{"year":2012,"value":50984.05},{"year":2013,"value":42776.28},{"year":2014,"value":40603.28},{"year":2015,"value":37039.97},{"year":2016,"value":41585.28},{"year":2017,"value":41116.77},{"year":2018,"value":42166.14},{"year":2019,"value":43008.34},{"year":2020,"value":42567.52},{"year":2021,"value":43494.28},{"year":2022,"value":37650.94},{"year":2023,"value":37240.84},{"year":2024,"value":35854.22},{"year":2025,"value":38305.12}]},{"id":"SGP","name":"싱가포르","first50":2011,"entry":52039.67,"firstExit":null,"lowYear":2015,"low":51848.75,"reentry":null,"latestYear":2025,"latest":82117.99,"consecutiveYears":15,"series":[{"year":2009,"value":36907.69},{"year":2010,"value":46726.31},{"year":2011,"value":52039.67},{"year":2012,"value":53077.48},{"year":2013,"value":53899.04},{"year":2014,"value":55562.34},{"year":2015,"value":51848.75},{"year":2016,"value":53823.34},{"year":2017,"value":57454.15},{"year":2018,"value":58634.64},{"year":2019,"value":58111.31},{"year":2020,"value":54115.09},{"year":2021,"value":68666.93},{"year":2022,"value":73558.41},{"year":2023,"value":69614.77},{"year":2024,"value":78455.68},{"year":2025,"value":82117.99}]},{"id":"CAN","name":"캐나다","first50":2011,"entry":51237.44,"firstExit":2015,"lowYear":2016,"low":41797.13,"reentry":2021,"latestYear":2025,"latest":55013.74,"consecutiveYears":5,"series":[{"year":2009,"value":40171.08},{"year":2010,"value":46620.73},{"year":2011,"value":51237.44},{"year":2012,"value":51735.64},{"year":2013,"value":51836.36},{"year":2014,"value":50137.41},{"year":2015,"value":42926.34},{"year":2016,"value":41797.13},{"year":2017,"value":44555.7},{"year":2018,"value":45747.96},{"year":2019,"value":45800.5},{"year":2020,"value":43222.38},{"year":2021,"value":52400.57},{"year":2022,"value":55681.55},{"year":2023,"value":53994.25},{"year":2024,"value":54154.42},{"year":2025,"value":55013.74}]},{"id":"DEU","name":"독일","first50":2018,"entry":50840.21,"firstExit":2019,"lowYear":2020,"low":48598.95,"reentry":2021,"latestYear":2025,"latest":62661.81,"consecutiveYears":5,"series":[{"year":2016,"value":44181.18},{"year":2017,"value":46712.08},{"year":2018,"value":50840.21},{"year":2019,"value":49420.28},{"year":2020,"value":48598.95},{"year":2021,"value":54099.73},{"year":2022,"value":52016.1},{"year":2023,"value":56551.15},{"year":2024,"value":58036.48},{"year":2025,"value":62661.81}]},{"id":"GBR","name":"영국","first50":2024,"entry":52750.22,"firstExit":null,"lowYear":2025,"low":57009.71,"reentry":null,"latestYear":2025,"latest":57009.71,"consecutiveYears":2,"series":[{"year":2022,"value":47238.27},{"year":2023,"value":49635.19},{"year":2024,"value":52750.22},{"year":2025,"value":57009.71}]}],"trade":[1734,3403]};
@@ -953,6 +962,14 @@ const state={t:0,ready:true,play:false,rate:null,choice:null,years:{},muted:fals
 const stage=id('stage'),drawer=id('drawer'),rate=id('rate'),seek=id('seek'),world=id('world'),opening=id('opening'),timeline=id('timeline');
 const color=(a,b,n)=>'rgb('+a.map((v,i)=>Math.round(lerp(v,b[i],n))).join(',')+')';
 const mobile=matchMedia('(max-aspect-ratio:4/5)');
+// Choose one rendition before assigning a src. Rotation must not reload a playing clip.
+const compactMedia=matchMedia('(pointer:coarse), (max-width: 760px)').matches ||
+  navigator.maxTouchPoints>0 && Math.min(screen.width,screen.height)<1024 ||
+  !!navigator.connection?.saveData;
+function mediaSource(node) {
+ const src=node.dataset.src;
+ return compactMedia ? src.replace('media/','media/mobile/') : src;
+}
 function visible(el,v){
  const on=v>.001;
  el.style.visibility=on?'visible':'hidden';el.style.opacity=on?v:0;
@@ -1176,7 +1193,7 @@ const films=[['dawn',0,10],['wafer',10,15],['ship',21,25],['street',42,50],['tra
  const ready=()=>{if(video.readyState>=2)el.classList.add('loaded')};
  video.addEventListener('loadeddata',ready);video.addEventListener('seeked',ready);
  video.onerror=()=>el.classList.remove('loaded');ready();
- return {el,video,a,b,key,last:-1};
+ return {el,video,still:el.querySelector('img'),a,b,key,last:-1};
 });
 let music=id('music');const body=document.body;
 const lengthSec=468;
@@ -1536,10 +1553,68 @@ function jpNotes(){
 
 const intro=id('intro'),cinema=id('cinema'),hold=id('last');
 let masterWaiting=false,armedAt=0,prior=0;
+let introAttempt=0,waitingSince=0,heldScore=false;
+const statusLine=id('state');
+function clearWaiting() {
+ waitingSince=0;
+ if(statusLine.textContent)statusLine.textContent='';
+}
+function retryIntro(reason) {
+ if(!state.play||state.t>=30)return;
+ pause();
+ if(state.t<.1){
+   state.ready=true;state.t=0;syncButtons();render();
+ }
+ statusLine.textContent=reason+' 재생 버튼을 다시 눌러 주세요.';
+}
+function startIntro(){
+ const attempt=++introAttempt;
+ if(intro.error)intro.load();
+ if(Math.abs(intro.currentTime-state.t)>.08){
+   try{intro.currentTime=state.t}catch{}
+ }
+ // Both play() calls must run in the original tap, before any media events.
+ intro.play().catch(()=>{
+   if(attempt===introAttempt&&state.play&&intro.paused)
+     retryIntro('영상 재생이 중단됐습니다.');
+ });
+}
+function introTime(){
+ const t=intro.currentTime;
+ if(intro.readyState<2||intro.seeking||intro.paused||t===state.t){
+   const stamp=performance.now();
+   if(!waitingSince)waitingSince=stamp;
+   if(stamp-waitingSince>450){
+     if(!statusLine.textContent)statusLine.textContent='영상을 불러오는 중입니다.';
+     if(!state.muted&&!music.paused&&music.currentTime>state.t+.25){
+       heldScore=true;++scoreAction;music.pause();
+     }
+   }
+   if(stamp-waitingSince>18000)retryIntro('영상 연결이 지연되고 있습니다.');
+   return state.t;
+ }
+ if(waitingSince)clearWaiting();
+ // Let the visible frames drive the opening. Never advance through unseen footage.
+ autoEpoch=now()-t;
+ if(heldScore){
+   heldScore=false;
+   if(!state.muted)musicStart();
+ }
+ if(!state.muted&&!music.paused&&music.readyState>=2&&!music.seeking){
+   masterWaiting=false;
+   if(Math.abs(music.currentTime-t)>.38)music.currentTime=t;
+ }
+ return t;
+}
 function resetMaster(){
  masterWaiting=true;armedAt=performance.now();prior=state.t;
 }
 function masterTime(){
+ if(state.t<30){
+   if(!intro.ended)return introTime();
+   autoEpoch=now()-30;
+   return 30;
+ }
  const wall=now()-autoEpoch;
  if(state.muted||music.error)return wall;
  if(music.ended&&state.t>lengthSec-1.5)return lengthSec;
@@ -1548,13 +1623,13 @@ function masterTime(){
    if(Math.abs(a-prior)<.85||!masterWaiting){
      masterWaiting=false;
      autoEpoch=now()-a;
-     return a;
+     return Math.max(30,a);
    }
  }
  if(!masterWaiting&&!music.paused&&music.readyState<2)return Math.max(state.t,music.currentTime);
   if(masterWaiting){
-   if(performance.now()-armedAt<1450)return prior;
-   if(!music.paused&&music.readyState>=2&&!music.seeking){masterWaiting=false;autoEpoch=now()-music.currentTime;return music.currentTime}
+   if(performance.now()-armedAt<15000)return Math.max(state.t,prior);
+   if(!music.paused&&music.readyState>=2&&!music.seeking){masterWaiting=false;autoEpoch=now()-music.currentTime;return Math.max(30,music.currentTime)}
    state.muted=true;music.muted=true;music.pause();masterWaiting=false;autoEpoch=now()-prior;syncButtons();return prior;
  }
  return wall;
@@ -1571,17 +1646,16 @@ function renderIntro(){
  }
  // The title has completely dissolved on frame 719. Crossfade that frame once over moving water.
  const after=t>=30;
+  if(t>=23&&!hold.hasAttribute('src'))hold.src=hold.dataset.src;
  cinema.style.visibility='visible';
  cinema.style.opacity=1-ramp(30,31.15,t);
  hold.style.opacity=after?1:0;
  const desired=Math.min(29.977,t);
- if(!state.play||after||(masterWaiting&&!state.muted&&!music.error)){
+ if(!state.play||after){
    if(!intro.paused)intro.pause();
    if(!after&&intro.readyState>=1&&Math.abs(intro.currentTime-desired)>.013)intro.currentTime=desired;
    return;
  }
- if(intro.readyState>=1&&!intro.seeking&&Math.abs(intro.currentTime-desired)>.145)intro.currentTime=desired;
- if(intro.paused&&(!intro.ended||t<29.8))intro.play().catch(()=>{});
 }
 function fromJoin(){
  if(drawer.open)drawer.close();
@@ -1592,7 +1666,8 @@ function initIntro(){
  id('jp-start').onclick=jpBegin;
  id('splice').onclick=fromJoin;
  intro.addEventListener('loadedmetadata',()=>{if(!state.ready)renderIntro()});
- intro.addEventListener('error',()=>{id('state').textContent='인트로를 불러오지 못했습니다. 동영상 파일과 브라우저를 확인해 주세요.'});
+ intro.addEventListener('error',()=>retryIntro('영상을 불러오지 못했습니다.'));
+ intro.src=mediaSource(intro);
  document.addEventListener('keydown',()=>{lastPointer=now();stage.classList.remove('idle')});
 }
 
@@ -1610,7 +1685,7 @@ function resize(){
 // The active element alone drives masterTime. Neither deck follows the wheel.
 let reserve = music.cloneNode(false), scoreAction = 0;
 reserve.removeAttribute('id');
-reserve.preload = 'metadata';
+reserve.preload = 'none';
 reserve.volume = 0;
 music.after(reserve);
 const scoreMoves = new WeakMap();
@@ -1643,8 +1718,16 @@ function musicStart(manual = false, loop = false) {
   if (seek) {
     // If someone keeps alternating modes during the fade, reuse the quieter deck.
     if (!music.paused && (reserve.paused || music.volume >= reserve.volume)) scoreSwap();
+    if (!music.hasAttribute('src') || music.error) music.src = mediaSource(music);
     scoreRamp(music, 0, 0);
-    try { music.currentTime = at } catch {}
+    const deck = music;
+    const cue = () => {
+      if (key === scoreAction && deck === music && Math.abs(deck.currentTime - at) > .08) {
+        try { deck.currentTime = at } catch {}
+      }
+    };
+    if (!deck.readyState && at > 0) deck.addEventListener('loadedmetadata',cue,{once:true});
+    cue();
   } else cancelAnimationFrame(scoreMoves.get(music));
   const active = music;
   const overlap = !reserve.paused && reserve.volume > .0001;
@@ -1692,7 +1775,10 @@ document.addEventListener('visibilitychange', () => {
 function paintFilm(f,t){
  const {el,video,a,b,key}=f,begin=a===0?0:a-.52,end=b===90?91:b===150?150.34:b+.35;
  const live=t>=begin&&t<=(a>=400?b+.24:end);
- if(t>=begin-6&&t<end+2&&!video.hasAttribute('src')){video.preload='auto';video.src=video.dataset.src}
+ if(t>=begin-6&&t<end+2&&!video.hasAttribute('src')){
+   if(!f.still.hasAttribute('src'))f.still.src=f.still.dataset.src;
+   video.preload='auto';video.src=mediaSource(video);
+ }
  if((t<begin-9||t>end+5)&&video.hasAttribute('src')){video.pause();el.classList.remove('loaded');video.removeAttribute('src');video.load()}
  if(!live){if(f.last!==-1){video.pause();visible(el,0);f.last=-1}return}
  const opacity=(a?ramp(a-.52,a+.22,t):1)*(b===90||b===150||key==='us'||a>=400?1:1-ramp(b-.34,b+.35,t));
@@ -1701,7 +1787,7 @@ function paintFilm(f,t){
  const active=state.play&&(!masterWaiting||state.muted||music.error)&&t>=a&&t<b-.03;
  const reset=f.last===-1||Math.abs(video.currentTime-desired)>(active?.32:.018);
  if(!active&&!video.paused)video.pause();
- if(reset&&video.readyState>=1){try{video.currentTime=desired}catch{}}
+ if(reset&&video.readyState>=1&&(!active||!video.seeking&&video.readyState>=2)){try{video.currentTime=desired}catch{}}
  if(active&&video.paused&&!video.ended)video.play().catch(()=>{});
  if(active&&video.ended&&desired<video.duration-.2){video.currentTime=desired;video.play().catch(()=>{})}
  f.last=desired;
@@ -1742,6 +1828,7 @@ function render(){
  stage.classList.toggle('idle',state.play&&now()-lastPointer>1.85&&id('more-items').hidden);
 }
 function pause(explicit=true){
+ ++introAttempt;heldScore=false;clearWaiting();
  cancelAnimationFrame(raf);
  const wasPlaying=state.play;
  state.play=false;state.paused=explicit;
@@ -1751,6 +1838,7 @@ function pause(explicit=true){
 function tick(){
  if(!state.play)return;
  state.t=clamp(masterTime(),0,lengthSec);
+ if(!state.play)return;
  setScroll();render();
  if(state.t>=lengthSec){state.finished=true;pause();return}
  raf=requestAnimationFrame(tick)
@@ -1759,9 +1847,14 @@ function play(){
  if(drawer.open)return;
  if(state.t>=lengthSec-.005){state.t=0;state.rate=null;state.choice=null;state.years={};jpReset();resetFour();resetFive();resetSix()}
  state.ready=false;state.paused=false;state.play=true;state.finished=false;lastPointer=now();
- autoEpoch=now()-state.t;resetMaster();syncButtons();musicStart();cancelAnimationFrame(raf);tick();
+ clearWaiting();autoEpoch=now()-state.t;resetMaster();
+ if(state.t<30)stage.classList.add('cinema');
+ syncButtons();
+ if(state.t<30)startIntro();
+ musicStart();cancelAnimationFrame(raf);tick();
 }
 function move(t,scroll=true){state.finished=false;
+ clearWaiting();
  const playing=state.play;
  if(playing)pause(false);
  state.ready=false;state.t=clamp(t,0,lengthSec);
