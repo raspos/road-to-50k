@@ -13,6 +13,17 @@
 <meta property="og:description" content="먼저 5만 달러에 도달한 나라들은 그 선을 지켰을까. 한국 경제의 내일을 묻는 7분 48초의 데이터 다큐멘터리.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="image" href="media/intro-start.jpg" fetchpriority="high">
+<script>
+// The control is parsed before the player script on a streaming response.
+// Do not present the native fallback as a ready interactive control in that gap.
+(function(){
+  var root=document.documentElement;
+  root.classList.add('preparing');
+  function reveal(){root.classList.remove('preparing')}
+  document.addEventListener('DOMContentLoaded',reveal,{once:true});
+  setTimeout(reveal,12000);
+})();
+</script>
 <script>if(/^#(cover|race|dna|formula|simulator|illusion|epilogue|story)$/.test(location.hash))location.replace('./analysis.html'+location.search+location.hash)</script>
 <title>5만 달러의 자격 · ROAD TO $50K | databrew BREWMENTARY 003</title><style>
 @media (pointer:fine) and (min-width:761px){
@@ -20,9 +31,14 @@
 @font-face{font-family:M;src:url(media/serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
 }
 @media not all and (pointer:fine) and (min-width:761px){
+@font-face{font-family:K;src:url(media/mobile/road-opening.woff2) format("woff2");font-weight:45 930;font-display:swap}
+}
+</style><style id="feature-type" media="not all">
+@media not all and (pointer:fine) and (min-width:761px){
 @font-face{font-family:K;src:url(media/mobile/road-sans.woff2) format("woff2");font-weight:45 930;font-display:swap}
 @font-face{font-family:M;src:url(media/mobile/road-serif.woff2) format("woff2");font-weight:200 900;font-display:swap}
 }
+</style><style>
 *{margin:0;padding:0;box-sizing:border-box}html{background:#0d1a23;scrollbar-width:none;overscroll-behavior:none}::-webkit-scrollbar{display:none}body{color:#fff9ed;font:500 16px/1.5 K,sans-serif;letter-spacing:-.025em;word-break:keep-all;--cream:#fff9ed;--gold:#ffbf86;--navy:#102537;--edge:clamp(18px,4vw,90px);--big:min(5.3vw,9vh,110px);--med:min(3.15vw,5.4vh,72px);--small:clamp(13px,1.22vw,23px);--base:49%;--ui:#fbf7ed;--ink:#122638}
 button,input,select{color:inherit;font:inherit;letter-spacing:inherit}button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:.5em;background:none;border:0}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #da7e41;outline-offset:3px}button:hover{opacity:.82}button svg{width:1.3em;height:1.3em;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;fill:none;flex-shrink:0}
 #runway{height:12000px}#stage,.film,.footage,.layer,#wash,#wall{position:fixed;inset:0;overflow:hidden;isolation:isolate}#stage{width:100%;height:100dvh;background:#0c1923;user-select:none}#stage>*{position:absolute}button[hidden]{display:none}.film,.layer,#wall{visibility:hidden;opacity:0}.film img,.film video,#wall{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.film video{opacity:0}.film.loaded video{opacity:1}.film img{z-index:-1}.film video,.film img{object-position:var(--focus,50%) center}
@@ -246,6 +262,9 @@ header{top:1.4vh;font-size:12px}.brand strong{font-size:20px}#transport{bottom:0
 #stage #front:before{background:linear-gradient(180deg,#03101b08,transparent 56%,#050e183b 84%,#030b167d)}
 #stage #front>img{object-position:50% 50%}
 #stage #front{z-index:6}
+#stage #preparing,.preparing #stage #front #begin{display:none}
+.preparing #stage #front #preparing{display:flex;align-items:center;position:absolute;bottom:max(4.4vh,env(safe-area-inset-bottom));left:max(3.8vw,env(safe-area-inset-left));height:clamp(44px,3.6vw,84px);font:500 13px/1.5 system-ui,sans-serif;color:#fff9ed;text-shadow:0 1px 4px #000;animation:show-wait .35s steps(1)}
+@keyframes show-wait{from{opacity:0}to{opacity:1}}
 #stage #front #begin{display:block;position:absolute;inset:0;padding:0;border:0;border-radius:0;background:transparent;color:#fff;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
 #stage #begin span{display:grid;place-items:center;position:absolute;left:calc(max(3.8vw,env(safe-area-inset-left)) - 10px);bottom:max(4.4vh,env(safe-area-inset-bottom));width:clamp(44px,3.3vw,84px);height:clamp(44px,3.6vw,84px);pointer-events:none}
 #stage #front #begin svg{width:clamp(18px,1.38vw,44px);height:auto;stroke:none;pointer-events:none;filter:drop-shadow(0 1px 3px #030508a3)}
@@ -938,7 +957,7 @@ body.ready #stage #front:before{display:none}
  <div id="alleyBrand"><strong>databrew</strong><span>BREWMENTARY</span></div>
 </div>
 <section id="front">
-
+<span id="preparing" role="status">재생 준비 중…</span>
 <a id="begin" href="./watch-0748.mp4" aria-label="처음부터 재생"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg></span></a>
 </section>
 <footer id="transport"><button id="play"><svg><use href="#i-play"/></svg><span>재생</span></button><span id="clock">00:00</span>
@@ -1815,7 +1834,9 @@ function syncButtons(){
  s.title=state.muted?'소리 켜기':'음소거';s.setAttribute('aria-label',s.title);
  body.classList.toggle('ready',state.ready)
 }
+let featureType=id('feature-type');
 function render(){
+ if(featureType&&state.t>=7){featureType.media='all';featureType=null}
  const t=state.t-30;
  renderIntro();
  films.forEach(f=>paintFilm(f,t));

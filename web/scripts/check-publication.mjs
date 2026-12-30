@@ -34,7 +34,8 @@ for (const src of media) {
   const small = await stat(new URL(src.replace("media/", "media/mobile/"), dist));
   assert.ok(small.size > 0 && small.size < (await stat(new URL(src, dist))).size, src);
 }
-for (const name of ["road-sans", "road-serif"]) {
+assert.match(film, /<style id="feature-type" media="not all">/);
+for (const name of ["road-opening", "road-sans", "road-serif"]) {
   assert.ok((await stat(new URL("media/mobile/" + name + ".woff2", dist))).size > 0);
 }
 for (const name of await readdir(new URL("edition/", dist))) {
