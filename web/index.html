@@ -245,9 +245,14 @@ header{top:1.4vh;font-size:12px}.brand strong{font-size:20px}#transport{bottom:0
 
 #stage #front:before{background:linear-gradient(180deg,#03101b08,transparent 56%,#050e183b 84%,#030b167d)}
 #stage #front>img{object-position:50% 50%}
-#stage #front #begin{position:absolute;left:calc(max(3.8vw,env(safe-area-inset-left)) - 10px);bottom:max(4.4vh,env(safe-area-inset-bottom));width:clamp(44px,3.3vw,84px);height:clamp(44px,3.6vw,84px);min-height:0;padding:0;background:transparent;border:0;color:#fff;filter:drop-shadow(0 1px 3px #030508a3)}
-#stage #front #begin svg{width:clamp(18px,1.38vw,44px);height:auto;stroke:none}
-#stage #front #begin:hover{color:#ffe4c7;opacity:1}
+#stage #front{z-index:6}
+#stage #front #begin{display:block;position:absolute;inset:0;padding:0;border:0;border-radius:0;background:transparent;color:#fff;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#stage #begin span{display:grid;place-items:center;position:absolute;left:calc(max(3.8vw,env(safe-area-inset-left)) - 10px);bottom:max(4.4vh,env(safe-area-inset-bottom));width:clamp(44px,3.3vw,84px);height:clamp(44px,3.6vw,84px);pointer-events:none}
+#stage #front #begin svg{width:clamp(18px,1.38vw,44px);height:auto;stroke:none;pointer-events:none;filter:drop-shadow(0 1px 3px #030508a3)}
+#stage #front #begin:focus-visible span{outline:2px solid #fff;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){#stage #front #begin:hover{color:#ffe4c7}}
+#stage #direct{z-index:13;bottom:max(21%,120px);left:50%;transform:translateX(-50%);white-space:nowrap;background:#0b1526e6;color:#fff9ed;border:1px solid #ffffff70;border-radius:2em;font:500 14px/1.4 system-ui,sans-serif;padding:12px 18px;text-decoration:none}
+#stage #direct[hidden]{display:none}
 #stage #credit{position:absolute;left:auto;bottom:max(1.9dvh,env(safe-area-inset-bottom),9px);right:max(3.8vw,env(safe-area-inset-right));z-index:4;pointer-events:none;font-size:clamp(10px,.78vw,15px);line-height:1.35;color:#ffffffe3;font-weight:460;letter-spacing:.005em;text-shadow:0 1px 5px #000d,0 1px 2px #0009}
 .ready #stage #credit{bottom:max(4.4vh,env(safe-area-inset-bottom));line-height:clamp(44px,3.6vw,84px)}
 #jp-filmcredit,#clock,#stage #play span,#stage #jp-guide svg,.smallnote svg,#worldNote svg,#krw svg,#strips .icon,#ticks{display:none}
@@ -297,7 +302,7 @@ header{top:1.4vh;font-size:12px}.brand strong{font-size:20px}#transport{bottom:0
  #stage #jp-detail{top:75%}
 }
 
-body.ready #stage #cinema{display:block;visibility:visible;opacity:1}
+body.ready #stage #cinema,#stage.cinema #cinema{display:block;visibility:visible;opacity:1}
 body.ready #stage #front{background:none}
 body.ready #stage #front:before{display:none}
 #alleyBrand{font-size:min(3.78vw,6.72dvh);text-align:center;position:absolute;left:50.38%;top:calc(50% - min(3.12vw,5.55dvh));opacity:0;transform:translate(-50%,-50%);color:#f8f6ef;text-shadow:0 .03em .24em #040b12b8;white-space:nowrap;line-height:1;pointer-events:none}
@@ -934,7 +939,7 @@ body.ready #stage #front:before{display:none}
 </div>
 <section id="front">
 
-<button id="begin" aria-label="처음부터 재생"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg></button>
+<a id="begin" href="./watch-0748.mp4" aria-label="처음부터 재생"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg></span></a>
 </section>
 <footer id="transport"><button id="play"><svg><use href="#i-play"/></svg><span>재생</span></button><span id="clock">00:00</span>
 <div id="timeline"><div id="ticks"></div><input class="range" id="seek" type="range" min="0" max="468" step="0.01" value="0" aria-label="전체 재생 위치"><output id="hint"></output></div>
@@ -946,6 +951,7 @@ body.ready #stage #front:before{display:none}
 <details><summary>장면 이동</summary><button id="restart">첫 화면</button><button id="splice">한강의 불꽃 <small>00:20</small></button><button id="jp-start">일본 편 <small>01:52</small></button><button data-go="180">아일랜드와 스위스 <small>03:00</small></button><button data-go="244">10년 뒤, 10년 내내 <small>04:04</small></button><button data-go="283">두 나라의 하락 <small>04:43</small></button><button data-go="301">다시 한국으로 <small>05:01</small></button><button data-go="316.8">대한민국의 자격 <small>05:16</small></button><button data-go="424">환율 실험 <small>06:47</small></button><button data-go="430.5">에필로그 <small>07:10</small></button></details><button data-sheet="six">6장 자료와 가정</button><button data-sheet="credits7">영상과 소리</button><a href="./analysis.html">심화 분석</a><a href="https://github.com/raspos/road-to-50k/releases/download/brewmentary-003-0748/BREWMENTARY-003-0748.mp4" download>전체 영상 내려받기 <small>MP4</small></a>
 <button id="manual" hidden>직접 탐색</button></div></footer>
 <div id="state" role="status"></div>
+<a id="direct" hidden href="./watch-0748.mp4">기본 플레이어로 보기</a>
 </main>
 <dialog id="drawer" aria-labelledby="dTitle"><div class="closebar"><span>databrew &nbsp; / &nbsp; 5만 달러의 자격</span><button id="close" class="icon" aria-label="닫기"><svg><use href="#i-x"/></svg></button></div><div id="details"></div></dialog>
 <audio id="music" data-src="media/score.m4a" preload="none"></audio>
@@ -954,6 +960,7 @@ body.ready #stage #front:before{display:none}
 const DATA={"o":{"country":"KOR","asOf":"2026-12-25","kind":"conditional","unit":"1인당 명목 미 달러, 연평균 원/달러","note":"정부의 명목 GDP 성장률 전망을 적용한 조건부 추산입니다. 두 환율은 각각 1인당 5만 달러가 되는 경계값입니다. 정부가 발표한 환율이나 GNI 전망치는 아닙니다.","first30":2014,"gni2014":30809,"lastActual":2025,"gni2025":36958,"gdpKrw2025":2676674800000000,"growth2026":23.8,"growth2027":8.7,"population2026":51846054,"population2027":51875174,"fx2026":1432.47,"fx2026Through":"2026-12-21","fx2026Basis":"기사의 오후 3시 30분 종가 평균을 연간 환율로 가정","fx2026CrossCheck":{"source":"한국은행 ECOS 731Y003 · 0000003","through":"2026-12-21","rows":244,"meanOfReportedObservations":1431.2684426229505,"gdpPerCapita":44656,"gniPerCapita":45243,"note":"조회된 일별 관측값의 단순평균입니다. 기사와의 차이는 원인을 확인하지 못했습니다. 2027년 기준환율 계산에는 2026년 환율이 들어가지 않습니다."},"premiumYears":[2021,2022,2023,2024,2025],"premiumPct":1.31473992564782,"premiumMethod":"한국의 각 연도 원화 명목 (GNI ÷ GDP − 1) × 100의 산술평균","gdp2026":44619,"gni2026":45205,"gni2027":50000,"gni2027Basis":"연평균 환율을 gniFxExact로 두었을 때 도달하는 목표값","gdpFx":1388.7,"gniFx":1407,"gdpFxExact":1388.7249181694506,"gniFxExact":1406.9830391260443,"sources":[{"label":"재정경제부 · 2027년 경제정책방향 상세브리핑, 2026.12.22","url":"https://www.korea.kr/briefing/policyBriefingView.do?newsId=156794974"},{"label":"국가데이터처 KOSIS · 전국 장래인구추계","url":"https://kosis.kr/visual/nsportalStats/detailContents.do?listId=A&statJipyoId=3640&vStatJipyoId=5072"},{"label":"한국은행 ECOS · 연간 국민계정 200Y101, 일별 원/달러 환율 731Y003","url":"https://ecos.bok.or.kr/"},{"label":"세계은행 WDI · 한국 명목 GDP, 원화","url":"https://data.worldbank.org/indicator/NY.GDP.MKTP.CN?locations=KR"},{"label":"세계은행 WDI · 한국 명목 GNI, 원화","url":"https://data.worldbank.org/indicator/NY.GNP.MKTP.CN?locations=KR"},{"label":"연합뉴스 · 2026년 12월 21일까지의 평균 환율과 GDP 계산, 2026.12.23","url":"https://www.hankyung.com/article/202612236566Y"}]},"countries":[{"id":"CHE","name":"스위스","first50":1995,"entry":51977.09,"firstExit":1997,"lowYear":2001,"low":41631.38,"reentry":2003,"latestYear":2025,"latest":110628.71,"consecutiveYears":23,"series":[{"year":1993,"value":40688.39},{"year":1994,"value":44318.12},{"year":1995,"value":51977.09},{"year":1996,"value":50020.44},{"year":1997,"value":43900.38},{"year":1998,"value":45129.43},{"year":1999,"value":44487.52},{"year":2000,"value":41784.75},{"year":2001,"value":41631.38},{"year":2002,"value":44158.89},{"year":2003,"value":53072.97},{"year":2004,"value":58619.16},{"year":2005,"value":61620.89},{"year":2006,"value":64122.21},{"year":2007,"value":66350.15},{"year":2008,"value":70266.3},{"year":2009,"value":73834.59},{"year":2010,"value":81974.25},{"year":2011,"value":92487.63},{"year":2012,"value":88754.44},{"year":2013,"value":90330.28},{"year":2014,"value":90460.45},{"year":2015,"value":85922.34},{"year":2016,"value":82511.43},{"year":2017,"value":82151.53},{"year":2018,"value":84422.05},{"year":2019,"value":82174.84},{"year":2020,"value":84368.5},{"year":2021,"value":93480.68},{"year":2022,"value":94243.24},{"year":2023,"value":100045.77},{"year":2024,"value":104337.69},{"year":2025,"value":110628.71}]},{"id":"DNK","name":"덴마크","first50":2006,"entry":52749.32,"firstExit":null,"lowYear":2015,"low":54731.66,"reentry":null,"latestYear":2025,"latest":80347.65,"consecutiveYears":20,"series":[{"year":2004,"value":46682.21},{"year":2005,"value":49319.15},{"year":2006,"value":52749.32},{"year":2007,"value":58921.21},{"year":2008,"value":65333.99},{"year":2009,"value":58992.61},{"year":2010,"value":59053.92},{"year":2011,"value":63111.95},{"year":2012,"value":59764.96},{"year":2013,"value":63315.14},{"year":2014,"value":64790.81},{"year":2015,"value":54731.66},{"year":2016,"value":55869.43},{"year":2017,"value":58785.81},{"year":2018,"value":63041.06},{"year":2019,"value":61131.37},{"year":2020,"value":62958.46},{"year":2021,"value":72093.59},{"year":2022,"value":69624.19},{"year":2023,"value":69703.26},{"year":2024,"value":74486.5},{"year":2025,"value":80347.65}]},{"id":"IRL","name":"아일랜드","first50":2007,"entry":53080.12,"firstExit":2009,"lowYear":2012,"low":39955.49,"reentry":2016,"latestYear":2025,"latest":88743.17,"consecutiveYears":10,"series":[{"year":2005,"value":44110.25},{"year":2006,"value":47637.5},{"year":2007,"value":53080.12},{"year":2008,"value":53108.65},{"year":2009,"value":43551.87},{"year":2010,"value":40865.73},{"year":2011,"value":42909.51},{"year":2012,"value":39955.49},{"year":2013,"value":44259.74},{"year":2014,"value":48296.93},{"year":2015,"value":49915.42},{"year":2016,"value":52235.45},{"year":2017,"value":56606.92},{"year":2018,"value":61225.5},{"year":2019,"value":61659.12},{"year":2020,"value":63165.78},{"year":2021,"value":74043.74},{"year":2022,"value":71898.97},{"year":2023,"value":79594.88},{"year":2024,"value":84814.99},{"year":2025,"value":88743.17}]},{"id":"NLD","name":"네덜란드","first50":2007,"entry":51461.48,"firstExit":2015,"lowYear":2015,"low":45138.78,"reentry":2018,"latestYear":2025,"latest":71953.72,"consecutiveYears":8,"series":[{"year":2005,"value":41591.22},{"year":2006,"value":44815.83},{"year":2007,"value":51461.48},{"year":2008,"value":55404.75},{"year":2009,"value":51290.17},{"year":2010,"value":51065.97},{"year":2011,"value":54661.33},{"year":2012,"value":50047.37},{"year":2013,"value":52337.6},{"year":2014,"value":53017.44},{"year":2015,"value":45138.78},{"year":2016,"value":45459.73},{"year":2017,"value":48686.7},{"year":2018,"value":53725.56},{"year":2019,"value":52458.2},{"year":2020,"value":51922.17},{"year":2021,"value":61209.04},{"year":2022,"value":58602.89},{"year":2023,"value":63782.21},{"year":2024,"value":66391.15},{"year":2025,"value":71953.72}]},{"id":"AUS","name":"호주","first50":2010,"entry":50365.55,"firstExit":2016,"lowYear":2016,"low":49121.36,"reentry":2017,"latestYear":2025,"latest":63551.47,"consecutiveYears":9,"series":[{"year":2008,"value":47821.56},{"year":2009,"value":41499.22},{"year":2010,"value":50365.55},{"year":2011,"value":60423.79},{"year":2012,"value":66429.72},{"year":2013,"value":66914.96},{"year":2014,"value":61300.31},{"year":2015,"value":56048.93},{"year":2016,"value":49121.36},{"year":2017,"value":52856.4},{"year":2018,"value":55865.54},{"year":2019,"value":53510.84},{"year":2020,"value":51012.73},{"year":2021,"value":60209.32},{"year":2022,"value":62817.68},{"year":2023,"value":62384.81},{"year":2024,"value":62556.69},{"year":2025,"value":63551.47}]},{"id":"USA","name":"미국","first50":2011,"entry":50865.78,"firstExit":null,"lowYear":2012,"low":52937.42,"reentry":null,"latestYear":2025,"latest":89887.28,"consecutiveYears":15,"series":[{"year":2009,"value":47059.75},{"year":2010,"value":49082.83},{"year":2011,"value":50865.78},{"year":2012,"value":52937.42},{"year":2013,"value":54118.36},{"year":2014,"value":56331.44},{"year":2015,"value":57822.45},{"year":2016,"value":58526.82},{"year":2017,"value":60736.76},{"year":2018,"value":63566.22},{"year":2019,"value":65908.87},{"year":2020,"value":64739.78},{"year":2021,"value":71781.53},{"year":2022,"value":78465.06},{"year":2023,"value":81873.52},{"year":2024,"value":85273.88},{"year":2025,"value":89887.28}]},{"id":"JPN","name":"일본","first50":2011,"entry":50540.45,"firstExit":2013,"lowYear":2024,"low":35854.22,"reentry":null,"latestYear":2025,"latest":38305.12,"consecutiveYears":0,"series":[{"year":2009,"value":42716.85},{"year":2010,"value":46576.41},{"year":2011,"value":50540.45},{"year":2012,"value":50984.05},{"year":2013,"value":42776.28},{"year":2014,"value":40603.28},{"year":2015,"value":37039.97},{"year":2016,"value":41585.28},{"year":2017,"value":41116.77},{"year":2018,"value":42166.14},{"year":2019,"value":43008.34},{"year":2020,"value":42567.52},{"year":2021,"value":43494.28},{"year":2022,"value":37650.94},{"year":2023,"value":37240.84},{"year":2024,"value":35854.22},{"year":2025,"value":38305.12}]},{"id":"SGP","name":"싱가포르","first50":2011,"entry":52039.67,"firstExit":null,"lowYear":2015,"low":51848.75,"reentry":null,"latestYear":2025,"latest":82117.99,"consecutiveYears":15,"series":[{"year":2009,"value":36907.69},{"year":2010,"value":46726.31},{"year":2011,"value":52039.67},{"year":2012,"value":53077.48},{"year":2013,"value":53899.04},{"year":2014,"value":55562.34},{"year":2015,"value":51848.75},{"year":2016,"value":53823.34},{"year":2017,"value":57454.15},{"year":2018,"value":58634.64},{"year":2019,"value":58111.31},{"year":2020,"value":54115.09},{"year":2021,"value":68666.93},{"year":2022,"value":73558.41},{"year":2023,"value":69614.77},{"year":2024,"value":78455.68},{"year":2025,"value":82117.99}]},{"id":"CAN","name":"캐나다","first50":2011,"entry":51237.44,"firstExit":2015,"lowYear":2016,"low":41797.13,"reentry":2021,"latestYear":2025,"latest":55013.74,"consecutiveYears":5,"series":[{"year":2009,"value":40171.08},{"year":2010,"value":46620.73},{"year":2011,"value":51237.44},{"year":2012,"value":51735.64},{"year":2013,"value":51836.36},{"year":2014,"value":50137.41},{"year":2015,"value":42926.34},{"year":2016,"value":41797.13},{"year":2017,"value":44555.7},{"year":2018,"value":45747.96},{"year":2019,"value":45800.5},{"year":2020,"value":43222.38},{"year":2021,"value":52400.57},{"year":2022,"value":55681.55},{"year":2023,"value":53994.25},{"year":2024,"value":54154.42},{"year":2025,"value":55013.74}]},{"id":"DEU","name":"독일","first50":2018,"entry":50840.21,"firstExit":2019,"lowYear":2020,"low":48598.95,"reentry":2021,"latestYear":2025,"latest":62661.81,"consecutiveYears":5,"series":[{"year":2016,"value":44181.18},{"year":2017,"value":46712.08},{"year":2018,"value":50840.21},{"year":2019,"value":49420.28},{"year":2020,"value":48598.95},{"year":2021,"value":54099.73},{"year":2022,"value":52016.1},{"year":2023,"value":56551.15},{"year":2024,"value":58036.48},{"year":2025,"value":62661.81}]},{"id":"GBR","name":"영국","first50":2024,"entry":52750.22,"firstExit":null,"lowYear":2025,"low":57009.71,"reentry":null,"latestYear":2025,"latest":57009.71,"consecutiveYears":2,"series":[{"year":2022,"value":47238.27},{"year":2023,"value":49635.19},{"year":2024,"value":52750.22},{"year":2025,"value":57009.71}]}],"trade":[1734,3403]};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)],id=s=>document.getElementById(s);
 const {o,countries,trade}=DATA;
+const lastItem=list=>list[list.length-1];
 const gdp=o.gdpKrw2025*(1+o.growth2026/100)*(1+o.growth2027/100)/o.population2027,won=gdp*(1+o.premiumPct/100);
 const int=n=>Math.round(n).toLocaleString('en-US'),dec=(n,k=2)=>n.toLocaleString('en-US',{minimumFractionDigits:k,maximumFractionDigits:k});
 const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n)),ease=n=>n*n*(3-2*n),ramp=(a,b,t)=>ease(clamp((t-a)/(b-a))),lerp=(a,b,n)=>a+(b-a)*n;
@@ -1102,7 +1109,7 @@ const compareTable=(fields,rows)=>'<table><thead><tr>'+fields.map(h=>'<th>'+h+'<
 function countryData(key){
  const c=countries.find(r=>r.id===key);
  state.choice=key;
- const first=c.series[0].year,end=c.series.at(-1).year;
+ const first=c.series[0].year,end=lastItem(c.series).year;
  const pick=state.years[key]??((state.t>=105&&c.reentry)|| (state.t>=87&&c.firstExit)||c.first50);
  details.innerHTML=title('5만 달러를 넘은 뒤')+
  '<select id="choose" aria-label="나라 선택">'+countries.map(r=>'<option value="'+r.id+'" '+(key===r.id?'selected':'')+'>'+r.name+'</option>').join('')+'</select>'+
@@ -1294,12 +1301,12 @@ function jpRoads(t,g){
    const arr=jpSeries[k],a=arr.map((d,i)=>[X(i),Y(d.usd)]),c=inks[k];
    const z=focus===k, faint=picked&&!z;
    const p=a.slice(0,Math.floor(q)+1);
-   if(q%1)p.push([X(q),lerp(p.at(-1)[1],a[Math.ceil(q)][1],q%1)]);
-   const [ex,ey]=p.at(-1);
+   if(q%1)p.push([X(q),lerp(lastItem(p)[1],a[Math.ceil(q)][1],q%1)]);
+   const [ex,ey]=lastItem(p);
    s+=jpTrace(p,c,z?Math.max(2.6,f*.225):Math.max(1.5,f*.128),faint?.4:z?1:.83,k==='CAN'?'6 4':'');
    s+=jpPoint(ex,ey,z?.35*f:.235*f,c,faint?.36:1);
    if(pin!==null)s+=jpPoint(...a[pin],.34*f,c);
-   const endY=a.at(-1)[1];
+   const endY=lastItem(a)[1];
    const targetY=which===0?Math.min(endY,a[14][1]):which===1?Math.max(endY,Y(jpSeries.USA[14].usd)+f*2.43):endY;
    const tag=R+(phone?.038:.025)*W;
    const labelY=targetY+f*.23;
@@ -1363,13 +1370,13 @@ function jpSplit(t,g){
  const sides=['lc','usd'].map((key,j)=>{
   const pts=arr.map((d,i)=>[X(i),Y(100*d[key]/first[key])]);
   const path=pts.slice(0,Math.floor(q)+1);
-  if(q%1)path.push([X(q),lerp(path.at(-1)[1],pts[Math.ceil(q)][1],q%1)]);
+  if(q%1)path.push([X(q),lerp(lastItem(path)[1],pts[Math.ceil(q)][1],q%1)]);
   return {pts,path,key,ink:j?downInk:topInk,unit:j?'달러':currency}
  });
  s+='<path fill="#917363" opacity=".07" d="M'+sides[0].path.concat(sides[1].path.slice().reverse()).map(p=>p.join(',')).join('L')+'Z"/>';
  if(index!==null)s+=jpPin(g,index);
  for(const [j,{pts,path,key,ink,unit}] of sides.entries()){
-   const [cx,cy]=path.at(-1);
+   const [cx,cy]=lastItem(path);
    s+=jpTrace(path,ink,Math.max(2.25,f*.19))+jpPoint(cx,cy,f*.31,ink);
    if(index!==null)s+=jpPoint(...pts[index],f*.39,ink);
    const yy=pts[14][1],tx=R+f*.88;
@@ -1554,9 +1561,10 @@ function jpNotes(){
 const intro=id('intro'),cinema=id('cinema'),hold=id('last');
 let masterWaiting=false,armedAt=0,prior=0;
 let introAttempt=0,waitingSince=0,heldScore=false;
-const statusLine=id('state');
+const statusLine=id('state'), directLink=id('direct');
 function clearWaiting() {
  waitingSince=0;
+ if(!directLink.hidden)directLink.hidden=true;
  if(statusLine.textContent)statusLine.textContent='';
 }
 function retryIntro(reason) {
@@ -1566,6 +1574,7 @@ function retryIntro(reason) {
    state.ready=true;state.t=0;syncButtons();render();
  }
  statusLine.textContent=reason+' 재생 버튼을 다시 눌러 주세요.';
+ directLink.hidden=false;
 }
 function startIntro(){
  const attempt=++introAttempt;
@@ -1590,6 +1599,7 @@ function introTime(){
        heldScore=true;++scoreAction;music.pause();
      }
    }
+   if(stamp-waitingSince>3000&&directLink.hidden)directLink.hidden=false;
    if(stamp-waitingSince>18000)retryIntro('영상 연결이 지연되고 있습니다.');
    return state.t;
  }
@@ -1686,17 +1696,22 @@ function resize(){
 let reserve = music.cloneNode(false), scoreAction = 0;
 reserve.removeAttribute('id');
 reserve.preload = 'none';
-reserve.volume = 0;
+// Some iPhone browsers leave volume under hardware control. A setter may
+// throw or silently do nothing. Neither case should prevent wiring the UI.
+let canMix = false;
+try { reserve.volume = 0; canMix = reserve.volume === 0 } catch {}
 music.after(reserve);
 const scoreMoves = new WeakMap();
 const scoreReturn = 259.3;
 
 function scoreRamp(deck, level, ms, stop = false) {
   cancelAnimationFrame(scoreMoves.get(deck));
+  if (!canMix) { if (stop) deck.pause(); return }
   const start = performance.now(), from = deck.volume;
   function frame() {
     const x = ms ? clamp((performance.now() - start) / ms) : 1;
-    deck.volume = clamp(lerp(from, level, x * x * (3 - 2 * x)));
+    try { deck.volume = clamp(lerp(from, level, x * x * (3 - 2 * x))) }
+    catch { canMix = false; if (stop) deck.pause(); return }
     if (x < 1) scoreMoves.set(deck, requestAnimationFrame(frame));
     else if (stop) deck.pause();
   }
@@ -1717,7 +1732,7 @@ function musicStart(manual = false, loop = false) {
   const seek = music.paused || Math.abs(music.currentTime - at) > .12;
   if (seek) {
     // If someone keeps alternating modes during the fade, reuse the quieter deck.
-    if (!music.paused && (reserve.paused || music.volume >= reserve.volume)) scoreSwap();
+    if (canMix && !music.paused && (reserve.paused || music.volume >= reserve.volume)) scoreSwap();
     if (!music.hasAttribute('src') || music.error) music.src = mediaSource(music);
     scoreRamp(music, 0, 0);
     const deck = music;
@@ -1824,7 +1839,7 @@ function render(){
   stage.classList.toggle('late-paper',(at>=185.98&&at<196.95)||(at>=244.37&&at<251.66)||(at>=283&&at<289.1)||(at>=306.93&&at<316.32)||(at>=341.12&&at<350.88)||(at>=358&&at<369));
  const pc=state.t/lengthSec*100;
  seek.value=state.t;timeline.style.setProperty('--p',pc+'%');once(id('clock'),clock(state.t));
- seek.setAttribute('aria-valuetext',clock(state.t)+' '+chapters.filter(c=>c[0]<=state.t).at(-1)[1]);
+ seek.setAttribute('aria-valuetext',clock(state.t)+' '+lastItem(chapters.filter(c=>c[0]<=state.t))[1]);
  stage.classList.toggle('idle',state.play&&now()-lastPointer>1.85&&id('more-items').hidden);
 }
 function pause(explicit=true){
@@ -1869,7 +1884,7 @@ function directRate(n){
  state.ready=false;state.rate=clamp(Math.round(n),1350,1450);
  syncButtons();render()
 }
-id('begin').onclick=play;id('manual').onclick=inspect;id('play').onclick=toggle;id('restart').onclick=startOver;
+id('manual').onclick=inspect;id('play').onclick=toggle;id('restart').onclick=startOver;
 id('sound').onclick=()=>{
  state.muted=!state.muted;music.muted=state.muted;
  autoEpoch=now()-state.t;if(!state.muted&&!state.ready)musicStart(!state.play);else if(state.muted)musicStop();
@@ -1886,16 +1901,17 @@ seek.onpointerdown=()=>{if(state.play)pause(false)};
 seek.oninput=()=>move(+seek.value);
 timeline.onpointermove=e=>{
  const r=timeline.getBoundingClientRect(),p=clamp((e.clientX-r.left)/r.width),at=p*lengthSec;
- const hint=id('hint');once(hint,clock(at)+' · '+chapters.filter(c=>c[0]<=at).at(-1)[1]);hint.style.left=clamp(p*r.width,Math.min(75,r.width*.5),Math.max(r.width*.5,r.width-75))+'px'
+ const hint=id('hint');once(hint,clock(at)+' · '+lastItem(chapters.filter(c=>c[0]<=at))[1]);hint.style.left=clamp(p*r.width,Math.min(75,r.width*.5),Math.max(r.width*.5,r.width-75))+'px'
 };
 function intervene(){
  if(drawer.open)return;
  if(state.play)pause(false)
 }
 window.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>0&&!e.ctrlKey)intervene()},{passive:true});
-window.addEventListener('touchstart',e=>{if(e.target.closest('button,input,dialog,summary'))return;intervene()},{passive:true});
+window.addEventListener('touchstart',e=>{if(e.target.closest('a,button,input,dialog,summary'))return;intervene()},{passive:true});
 window.addEventListener('scroll',()=>{
- if(drawer.open||Math.abs(scrollY-expectedY)<=.55)return;
+ if(drawer.open||Math.abs(scrollY-expectedY)<=1||state.ready&&scrollY<=0)return;
+ if(state.play&&Math.abs(scrollY-expectedY)<8)return;
  const first=state.ready;expectedY=scrollY;move(scrollY/extent*lengthSec,false);if(first&&!state.muted){state.muted=true;music.muted=true;syncButtons()}
 },{passive:true});
 window.addEventListener('resize',()=>{cancelAnimationFrame(renderId);renderId=requestAnimationFrame(resize)});
@@ -1931,7 +1947,7 @@ window.addEventListener('wheel',e=>{if(!e.target.closest('#more-items')&&!id('mo
 
 // WDI source series, validated and embedded by four-data.cjs.
 const ch4Data={"ie":[{"year":2009,"gni":43551.87311467696,"gdp":52098.676321485436,"growth":-5.09365806184978},{"year":2010,"gni":40865.72562332509,"gdp":48593.70353637475,"growth":1.68817325368724},{"year":2011,"gni":42909.50842647755,"gdp":52578.33277918898,"growth":1.6063440409738},{"year":2012,"gni":39955.4854294673,"gdp":49307.09716926132,"growth":-0.399565038811687},{"year":2013,"gni":44259.73609951931,"gdp":52476.87950410094,"growth":2.1900529568278},{"year":2014,"gni":48296.93474980634,"gdp":57158.259794998,"growth":9.39833186918784},{"year":2015,"gni":49915.41683827074,"gdp":64212.9709121872,"growth":24.6486406924399},{"year":2016,"gni":52235.449504576165,"gdp":64099.88842054439,"growth":1.22152233623648}],"ch":[{"year":1997,"gni":43900.3836991485,"growth":2.09761680316545,"fx":1.4513000000000016,"factors":[473365656000,0.9163053688035196,1.0412805403422691,1.4106549021809571e-7,0.6890374147316192]},{"year":1998,"gni":45129.42974627936,"growth":2.77611373648112,"fx":1.4497999999999995,"factors":[486506825000,0.9145911632380491,1.0454942892908685,1.4064695630844496e-7,0.6897503103876399]},{"year":1999,"gni":44487.51715393497,"growth":1.68007571116809,"fx":1.502200000000001,"factors":[494680508000,0.9168162069567536,1.052688175959754,1.3997777992721436e-7,0.6656903208627342]},{"year":2000,"gni":41784.75474698807,"growth":3.63321673470911,"fx":1.6888000000000014,"factors":[512653323000,0.9300523582093313,1.0632768033304634,1.3919337439537878e-7,0.5921364282330644]},{"year":2001,"gni":41631.37848606791,"growth":1.59219781357001,"fx":1.6875999999999995,"factors":[520815778000,0.9402062623379278,1.037319550426876,1.3831537953601828e-7,0.5925574780753734]},{"year":2002,"gni":44158.8902394784,"growth":0.380410134195273,"fx":1.5586000000000002,"factors":[522797014000,0.9359135264686114,1.0247049425920345,1.3727301392373907e-7,0.6416014371872193]},{"year":2003,"gni":53072.96650935543,"growth":-0.284222357857615,"fx":1.3466999999999996,"factors":[521311108000,0.9469425596816556,1.0625773524535878,1.3625832725734743e-7,0.7425558773297692]}]};
-const ch4Get=s=>id('ch4-'+s),ch4IE=ch4Data.ie,ch4CH=ch4Data.ch,ch4End=ch4CH.at(-1);
+const ch4Get=s=>id('ch4-'+s),ch4IE=ch4Data.ie,ch4CH=ch4Data.ch,ch4End=lastItem(ch4CH);
 const ch4Signed=(n,d=2)=>(n<0?'−':n>0?'+':'')+dec(Math.abs(n),d);
 function ch4Balance(a){
  const gain=ch4End.gni-a.gni,mean=gain/Math.log(ch4End.gni/a.gni);
@@ -2297,7 +2313,7 @@ function sixCredit(t){
  if(t>=369&&t<389)return '세계은행 WDI · 경제활동인구조사';
  if(t>=389&&t<397)return '세계은행 WDI　|　항만 · Glenn Langhorst / Pexels';
  if(t>=397&&t<430)return t<407?'데이터브루 조건부 추산 · 정부 공식 전망 아님':'데이터브루 가정 실험 · 예측 아님';
- return (dSix.footage.find(x=>t>=x.start&&t<x.end)?.credit||dSix.footage.at(-1).credit)
+ return (dSix.footage.find(x=>t>=x.start&&t<x.end)?.credit||lastItem(dSix.footage).credit)
 }
 
 function resetSix(){
@@ -2518,5 +2534,31 @@ function sixSheet(key){
 
 initIntro();jpInit();resize();syncButtons();
 films.forEach(({video,el})=>video.addEventListener('loadedmetadata',()=>{if(+el.style.opacity>0)render()}));
+
+// Keep the native movie link functional until the whole interactive player is ready.
+const beginLink=id('begin');
+function beginFilm(event){
+ if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+ if(!state.ready){event.preventDefault();return}
+ try {
+   play();
+   if(state.play&&!body.classList.contains('ready'))event.preventDefault();
+ } catch(error) {
+   console.error(error);
+   location.assign(beginLink.href);
+ }
+}
+let firstTouch=null;
+beginLink.addEventListener('touchstart',e=>{
+ firstTouch=e.touches.length===1?e.touches[0]:null;
+},{passive:true});
+beginLink.addEventListener('touchcancel',()=>{firstTouch=null},{passive:true});
+beginLink.addEventListener('touchend',e=>{
+ const start=firstTouch,end=e.changedTouches[0];
+ firstTouch=null;
+ if(!e.cancelable||!start||!end||end.identifier!==start.identifier||e.touches.length)return;
+ if(Math.hypot(start.clientX-end.clientX,start.clientY-end.clientY)<12)beginFilm(e);
+},{passive:false});
+beginLink.addEventListener('click',beginFilm);
 
 </script><noscript><p>5만 달러의 자격 · <a href="https://github.com/raspos/road-to-50k/releases/download/brewmentary-003-0748/BREWMENTARY-003-0748.mp4">전체 영상 내려받기</a>　<a href="./analysis.html">심화 분석 읽기</a></p></noscript></body></html>

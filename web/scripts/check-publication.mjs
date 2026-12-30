@@ -15,6 +15,17 @@ assert.equal((film.match(/<video\s[^>]*\bsrc="[^"]+\.mp4"/g) ?? []).length, 21);
 const media = new Set(Array.from(film.matchAll(/(?:\.\/|\/)?media\/[\w.-]+\.(?:mp4|m4a|jpg|woff2)\b/g), m=>m[0].replace(/^\.?\//,"")));
 assert.equal(media.size, 40);
 const { stat, readdir } = await import("node:fs/promises");
+// The landing control must still open the complete film if app startup fails.
+assert.match(film, /<a id="begin" href="(?:\.\/|\/)?watch-0748\.mp4"/);
+const movie = new URL('watch-0748.mp4', dist);
+assert.ok((await stat(movie)).size > 0);
+const { open } = await import("node:fs/promises");
+const file = await open(movie);
+try {
+  const header = Buffer.alloc(256);
+  await file.read(header, 0, header.length, 0);
+  assert.ok(header.includes("ftyp") && header.includes("moov"), "Use a fast-start MP4");
+} finally { await file.close(); }
 for (const file of media) assert.ok((await stat(new URL(file, dist))).size > 0, file);
 assert.match(film, /poster="(?:\.\/|\/)?media\/intro-start\.jpg"/);
 assert.doesNotMatch(film, /<img\s[^>]*\ssrc="media\/[^"]+\.jpg"/);
