@@ -10,9 +10,9 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://50k.databrew.co.kr/">
 <meta property="og:image" content="https://50k.databrew.co.kr/images/brewmentary-003.jpg">
-<meta property="og:description" content="먼저 5만 달러에 도달한 나라들은 그 선을 지켰을까. 한국 경제의 내일을 묻는 7분 48초의 데이터 다큐멘터리.">
+<meta property="og:description" content="먼저 5만 달러에 도달한 나라들은 그 선을 지켰을까. 한국 경제의 내일을 묻는 7분 28초의 데이터 다큐멘터리.">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preload" as="image" href="media/intro-start.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="media/intro-start-0728.jpg" fetchpriority="high">
 <script>
 // The control is parsed before the player script on a streaming response.
 // Do not present the native fallback as a ready interactive control in that gap.
@@ -266,6 +266,8 @@ header{top:1.4vh;font-size:12px}.brand strong{font-size:20px}#transport{bottom:0
 .preparing #stage #front #preparing{display:flex;align-items:center;position:absolute;bottom:max(4.4vh,env(safe-area-inset-bottom));left:max(3.8vw,env(safe-area-inset-left));height:clamp(44px,3.6vw,84px);font:500 13px/1.5 system-ui,sans-serif;color:#fff9ed;text-shadow:0 1px 4px #000;animation:show-wait .35s steps(1)}
 @keyframes show-wait{from{opacity:0}to{opacity:1}}
 #stage #front #begin{display:block;position:absolute;inset:0;padding:0;border:0;border-radius:0;background:transparent;color:#fff;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#stage #front button#begin{appearance:none;-webkit-appearance:none;width:100%;height:100%;min-height:0;cursor:pointer}
+#stage #front #begin:active span{opacity:.55}
 #stage #begin span{display:grid;place-items:center;position:absolute;left:calc(max(3.8vw,env(safe-area-inset-left)) - 10px);bottom:max(4.4vh,env(safe-area-inset-bottom));width:clamp(44px,3.3vw,84px);height:clamp(44px,3.6vw,84px);pointer-events:none}
 #stage #front #begin svg{width:clamp(18px,1.38vw,44px);height:auto;stroke:none;pointer-events:none;filter:drop-shadow(0 1px 3px #030508a3)}
 #stage #front #begin:focus-visible span{outline:2px solid #fff;outline-offset:3px}
@@ -323,10 +325,9 @@ header{top:1.4vh;font-size:12px}.brand strong{font-size:20px}#transport{bottom:0
 
 body.ready #stage #cinema,#stage.cinema #cinema{display:block;visibility:visible;opacity:1}
 body.ready #stage #front{background:none}
-body.ready #stage #front:before{display:none}
-#alleyBrand{font-size:min(3.78vw,6.72dvh);text-align:center;position:absolute;left:50.38%;top:calc(50% - min(3.12vw,5.55dvh));opacity:0;transform:translate(-50%,-50%);color:#f8f6ef;text-shadow:0 .03em .24em #040b12b8;white-space:nowrap;line-height:1;pointer-events:none}
-#alleyBrand strong{display:block;font:805 1em/1 K;letter-spacing:-.061em}
-#alleyBrand span{display:block;font:550 .39em/1.05 K;letter-spacing:.285em;text-indent:.285em;margin-top:.76em}
+body.ready #stage #front:before{display:block;background:radial-gradient(ellipse 47% 55% at center,rgba(5,12,19,.42),rgba(5,12,19,.17) 64%,transparent)}
+#stage #front #seriesMark{display:block;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:clamp(174px,min(23vw,41dvh),500px);max-width:62vw;pointer-events:none;filter:drop-shadow(0 2px 6px rgba(0,0,0,.52))}
+#stage #seriesMark img{display:block;width:100%;height:auto}
 
 #ch4{z-index:1;--pale:#fff8ed;--bright:#ffb981;--quiet:#b4cbd2;--mint:#98dccc;--small4:clamp(12px,min(1.38vw,2.38dvh),30px);--mid4:clamp(16px,min(2.18vw,4dvh),56px);--title4:min(3.14vw,5.55dvh);--side4:8%;font-size:var(--small4);color:var(--pale);font-variant-numeric:tabular-nums;pointer-events:none}
 #ch4 :is(button,input){pointer-events:auto}#ch4 button:hover{opacity:1}
@@ -622,6 +623,10 @@ body.ready #stage #front:before{display:none}
 .sMovie button{font-size:calc(var(--u)*1.25);margin-top:1.9vh;color:#fff6df}
 #sEnding{align-items:center;justify-content:center;text-align:center;padding:7vh 4% 0;background:linear-gradient(#05132226,#06142380 56%,#07152338)}
 #sLine{font-size:calc(var(--g)*.96);line-height:1.62;text-shadow:0 2px 19px #000,0 2px 6px #000}
+#sCredits{display:grid;place-items:center;background:rgb(5 17 28 / .64);pointer-events:none;z-index:3}
+#sCredits dl{font-size:clamp(14px,min(1.5625vw,2.77778dvh),36px);display:grid;grid-template-columns:auto auto;grid-auto-rows:2.7em;column-gap:1.2em;align-items:center;transform:translateY(-.05em);white-space:nowrap}
+#sCredits dt{font-weight:400;text-align:right;color:#cbd0d2}
+#sCredits dd{font-weight:600;text-align:left;color:#fff9ed;font-size:1.4em}
 #film-people7{--focus:46%}#film-eaves{--focus:51%}#film-alley7{--focus:51%}
 .sPair,#sBars{position:absolute;left:7.6%;right:7.6%;top:19%;bottom:31%}
 .sPair{display:flex;flex-direction:column;justify-content:space-evenly}
@@ -720,13 +725,13 @@ body.ready #stage #front:before{display:none}
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
 </defs></svg>
 <div id="runway" aria-hidden="true"></div>
-<main id="stage" aria-label="5만 달러의 자격, 인트로부터 에필로그까지 · 7분 48초">
+<main id="stage" aria-label="5만 달러의 자격, 인트로부터 에필로그까지 · 7분 28초">
 <div class="footage" aria-hidden="true"><div class="film" id="film-people"><img alt="" data-src="media/people.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/people.mp4"></video></div><div class="film" id="film-after"><img alt="" data-src="media/after.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/after.mp4"></video></div><div class="film" id="film-dawn"><img alt="" data-src="media/dawn.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/dawn.mp4"></video></div><div class="film" id="film-wafer"><img alt="" data-src="media/wafer.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/wafer.mp4"></video></div><div class="film" id="film-ship"><img alt="" data-src="media/ship.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/ship.mp4"></video></div><div class="film" id="film-street"><img alt="" data-src="media/street.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/street.mp4"></video></div><div class="film" id="film-train"><img alt="" data-src="media/train.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/train.mp4"></video></div><div class="film" id="film-dublin"><img alt="" data-src="media/dublin.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/dublin.mp4"></video></div><div class="film" id="film-office"><img alt="" data-src="media/office.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/office.mp4"></video></div><div class="film" id="film-swiss"><img alt="" data-src="media/swiss.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/swiss.mp4"></video></div><div class="film" id="film-us"><img alt="" data-src="media/us.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/us.mp4"></video></div><div class="film" id="film-singapore"><img alt="" data-src="media/singapore.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/singapore.mp4"></video></div><div class="film" id="film-han"><img alt="" data-src="media/dawn.jpg"><video playsinline muted preload="none" disablepictureinpicture data-src="media/dawn.mp4"></video></div><div class="film" id="film-chip6"><img data-src="media/wafer.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/wafer.mp4"></video></div><div class="film" id="film-flow"><img data-src="media/flow.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/flow.mp4"></video></div><div class="film" id="film-freight"><img data-src="media/ship.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/ship.mp4"></video></div><div class="film" id="film-morning"><img data-src="media/morning.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/morning.mp4"></video></div><div class="film" id="film-people7"><img data-src="media/people7.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/people7.mp4"></video></div><div class="film" id="film-eaves"><img data-src="media/eaves.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/eaves.mp4"></video></div><div class="film" id="film-alley7"><img data-src="media/alley7.jpg" alt=""><video playsinline muted preload="none" disablepictureinpicture data-src="media/alley7.mp4"></video></div></div>
 <div id="wash"></div>
 <section id="opening" class="layer">
  <div id="headline">
  <h1><span>2027년, 한국의 1인당 국민소득이</span>5만 달러를 넘을 수 있다.</h1>
- <button class="smallnote" data-sheet="calc">정부의 성장률 전망 등을 활용한 데이터브루의 조건부 계산 <svg><use href="#i-info"/></svg></button>
+ <button class="smallnote" data-sheet="calc">정부의 성장률 전망 등을 활용한 databrew의 조건부 계산 <svg><use href="#i-info"/></svg></button>
  </div>
  </section>
 <div id="credit"></div>
@@ -892,7 +897,7 @@ body.ready #stage #front:before{display:none}
  <div id="fAside">
    <button data-sheet="korea" id="fBalance"></button>
    <h2 id="fLast"></h2>
-   <p>정부 성장률 전망 등을 활용한 데이터브루 조건부 추산</p>
+   <p>정부 성장률 전망 등을 활용한 databrew 조건부 추산</p>
  </div>
  <div id="fExperiment" hidden>
     <label for="fReduce">달러 기준 하락률　<output id="fPercent"></output></label>
@@ -950,30 +955,44 @@ body.ready #stage #front:before{display:none}
 <section class="layer sixth sMovie" id="sRiver"><h2>2027년, 5만 달러를 넘는다면<br>한국 경제의 새 기록이 된다.</h2></section>
 <section class="layer sixth sMovie" id="sWalking"><h2>그 숫자로는 다 보이지 않는<br>한 사람의 하루가 있다.</h2></section>
 <section class="layer sixth sMovie" id="sEnding"><h2 id="sLine"></h2></section>
+<section class="layer sixth" id="sCredits" aria-label="제작진">
+ <dl><dt>기획·제작</dt><dd>김원</dd><dt>영상</dt><dd>정인혜·권다빈</dd></dl>
+</section>
 
 <div id="cinema" aria-hidden="true">
- <video id="intro" preload="auto" playsinline webkit-playsinline muted disablepictureinpicture poster="media/intro-start.jpg" data-src="media/road-intro.mp4"></video>
- <img data-src="media/last.jpg" id="last" alt="">
- <div id="alleyBrand"><strong>databrew</strong><span>BREWMENTARY</span></div>
+ <video id="intro" preload="auto" playsinline webkit-playsinline muted disablepictureinpicture poster="media/intro-start-0728.jpg" data-src="media/road-intro-0728.mp4"></video>
+ <img data-src="media/last-0728.jpg" id="last" alt="">
 </div>
 <section id="front">
+<div id="seriesMark"><img src="media/brewmentary-0728.png" width="640" height="216" alt="databrew BREWMENTARY" fetchpriority="high"></div>
 <span id="preparing" role="status">재생 준비 중…</span>
-<a id="begin" href="./watch-0748.mp4" aria-label="처음부터 재생"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg></span></a>
+<a id="begin" href="./watch-0728.mp4" aria-label="처음부터 재생"><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8Z" fill="currentColor"/></svg></span></a>
 </section>
 <footer id="transport"><button id="play"><svg><use href="#i-play"/></svg><span>재생</span></button><span id="clock">00:00</span>
-<div id="timeline"><div id="ticks"></div><input class="range" id="seek" type="range" min="0" max="468" step="0.01" value="0" aria-label="전체 재생 위치"><output id="hint"></output></div>
+<div id="timeline"><div id="ticks"></div><input class="range" id="seek" type="range" min="0" max="448" step="0.01" value="0" aria-label="전체 재생 위치"><output id="hint"></output></div>
 <button id="sound" aria-label="음소거"><svg><use href="#i-sound"/></svg></button>
 <button id="more" aria-label="더 보기" aria-expanded="false" aria-controls="more-items"><svg viewBox="0 0 24 24"><g fill="currentColor" stroke="none"><circle cx="4" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="20" cy="12" r="1.7"/></g></svg></button>
 <div id="more-items" hidden>
 <button id="full" aria-label="전체 화면"><span>전체 화면</span><svg><use href="#i-full"/></svg></button>
 <button id="sources" data-sheet="sources">자료와 산식<svg><use href="#i-info"/></svg></button>
-<details><summary>장면 이동</summary><button id="restart">첫 화면</button><button id="splice">한강의 불꽃 <small>00:20</small></button><button id="jp-start">일본 편 <small>01:52</small></button><button data-go="180">아일랜드와 스위스 <small>03:00</small></button><button data-go="244">10년 뒤, 10년 내내 <small>04:04</small></button><button data-go="283">두 나라의 하락 <small>04:43</small></button><button data-go="301">다시 한국으로 <small>05:01</small></button><button data-go="316.8">대한민국의 자격 <small>05:16</small></button><button data-go="424">환율 실험 <small>06:47</small></button><button data-go="430.5">에필로그 <small>07:10</small></button></details><button data-sheet="six">6장 자료와 가정</button><button data-sheet="credits7">영상과 소리</button><a href="./analysis.html">심화 분석</a><a href="https://github.com/raspos/road-to-50k/releases/download/brewmentary-003-0748/BREWMENTARY-003-0748.mp4" download>전체 영상 내려받기 <small>MP4</small></a>
+<details><summary>장면 이동</summary>
+ <button id="restart">첫 화면</button>
+ <button id="splice">본편 시작 <small>00:10</small></button>
+ <button id="jp-start">일본 편 <small>01:32</small></button>
+ <button data-go="160">아일랜드와 스위스 <small>02:40</small></button>
+ <button data-go="224">10년 뒤, 10년 내내 <small>03:44</small></button>
+ <button data-go="263">두 나라의 하락 <small>04:23</small></button>
+ <button data-go="281">다시 한국으로 <small>04:41</small></button>
+ <button data-go="296.8">대한민국의 자격 <small>04:56</small></button>
+ <button data-go="387">환율 실험 <small>06:27</small></button>
+ <button data-go="410.5">에필로그 <small>06:50</small></button>
+</details><button data-sheet="six">6장 자료와 가정</button><button data-sheet="credits7">영상과 소리</button><a href="./analysis.html">심화 분석</a><a href="./watch-0728.mp4" download="BREWMENTARY-003-0728.mp4">전체 영상 내려받기 <small>MP4</small></a>
 <button id="manual" hidden>직접 탐색</button></div></footer>
 <div id="state" role="status"></div>
-<a id="direct" hidden href="./watch-0748.mp4">기본 플레이어로 보기</a>
+<a id="direct" hidden href="./watch-0728.mp4">기본 플레이어로 보기</a>
 </main>
 <dialog id="drawer" aria-labelledby="dTitle"><div class="closebar"><span>databrew &nbsp; / &nbsp; 5만 달러의 자격</span><button id="close" class="icon" aria-label="닫기"><svg><use href="#i-x"/></svg></button></div><div id="details"></div></dialog>
-<audio id="music" data-src="media/score.m4a" preload="none"></audio>
+<audio id="music" data-src="media/score-0728.m4a" preload="none"></audio>
 <script>
 'use strict';
 const DATA={"o":{"country":"KOR","asOf":"2026-12-25","kind":"conditional","unit":"1인당 명목 미 달러, 연평균 원/달러","note":"정부의 명목 GDP 성장률 전망을 적용한 조건부 추산입니다. 두 환율은 각각 1인당 5만 달러가 되는 경계값입니다. 정부가 발표한 환율이나 GNI 전망치는 아닙니다.","first30":2014,"gni2014":30809,"lastActual":2025,"gni2025":36958,"gdpKrw2025":2676674800000000,"growth2026":23.8,"growth2027":8.7,"population2026":51846054,"population2027":51875174,"fx2026":1432.47,"fx2026Through":"2026-12-21","fx2026Basis":"기사의 오후 3시 30분 종가 평균을 연간 환율로 가정","fx2026CrossCheck":{"source":"한국은행 ECOS 731Y003 · 0000003","through":"2026-12-21","rows":244,"meanOfReportedObservations":1431.2684426229505,"gdpPerCapita":44656,"gniPerCapita":45243,"note":"조회된 일별 관측값의 단순평균입니다. 기사와의 차이는 원인을 확인하지 못했습니다. 2027년 기준환율 계산에는 2026년 환율이 들어가지 않습니다."},"premiumYears":[2021,2022,2023,2024,2025],"premiumPct":1.31473992564782,"premiumMethod":"한국의 각 연도 원화 명목 (GNI ÷ GDP − 1) × 100의 산술평균","gdp2026":44619,"gni2026":45205,"gni2027":50000,"gni2027Basis":"연평균 환율을 gniFxExact로 두었을 때 도달하는 목표값","gdpFx":1388.7,"gniFx":1407,"gdpFxExact":1388.7249181694506,"gniFxExact":1406.9830391260443,"sources":[{"label":"재정경제부 · 2027년 경제정책방향 상세브리핑, 2026.12.22","url":"https://www.korea.kr/briefing/policyBriefingView.do?newsId=156794974"},{"label":"국가데이터처 KOSIS · 전국 장래인구추계","url":"https://kosis.kr/visual/nsportalStats/detailContents.do?listId=A&statJipyoId=3640&vStatJipyoId=5072"},{"label":"한국은행 ECOS · 연간 국민계정 200Y101, 일별 원/달러 환율 731Y003","url":"https://ecos.bok.or.kr/"},{"label":"세계은행 WDI · 한국 명목 GDP, 원화","url":"https://data.worldbank.org/indicator/NY.GDP.MKTP.CN?locations=KR"},{"label":"세계은행 WDI · 한국 명목 GNI, 원화","url":"https://data.worldbank.org/indicator/NY.GNP.MKTP.CN?locations=KR"},{"label":"연합뉴스 · 2026년 12월 21일까지의 평균 환율과 GDP 계산, 2026.12.23","url":"https://www.hankyung.com/article/202612236566Y"}]},"countries":[{"id":"CHE","name":"스위스","first50":1995,"entry":51977.09,"firstExit":1997,"lowYear":2001,"low":41631.38,"reentry":2003,"latestYear":2025,"latest":110628.71,"consecutiveYears":23,"series":[{"year":1993,"value":40688.39},{"year":1994,"value":44318.12},{"year":1995,"value":51977.09},{"year":1996,"value":50020.44},{"year":1997,"value":43900.38},{"year":1998,"value":45129.43},{"year":1999,"value":44487.52},{"year":2000,"value":41784.75},{"year":2001,"value":41631.38},{"year":2002,"value":44158.89},{"year":2003,"value":53072.97},{"year":2004,"value":58619.16},{"year":2005,"value":61620.89},{"year":2006,"value":64122.21},{"year":2007,"value":66350.15},{"year":2008,"value":70266.3},{"year":2009,"value":73834.59},{"year":2010,"value":81974.25},{"year":2011,"value":92487.63},{"year":2012,"value":88754.44},{"year":2013,"value":90330.28},{"year":2014,"value":90460.45},{"year":2015,"value":85922.34},{"year":2016,"value":82511.43},{"year":2017,"value":82151.53},{"year":2018,"value":84422.05},{"year":2019,"value":82174.84},{"year":2020,"value":84368.5},{"year":2021,"value":93480.68},{"year":2022,"value":94243.24},{"year":2023,"value":100045.77},{"year":2024,"value":104337.69},{"year":2025,"value":110628.71}]},{"id":"DNK","name":"덴마크","first50":2006,"entry":52749.32,"firstExit":null,"lowYear":2015,"low":54731.66,"reentry":null,"latestYear":2025,"latest":80347.65,"consecutiveYears":20,"series":[{"year":2004,"value":46682.21},{"year":2005,"value":49319.15},{"year":2006,"value":52749.32},{"year":2007,"value":58921.21},{"year":2008,"value":65333.99},{"year":2009,"value":58992.61},{"year":2010,"value":59053.92},{"year":2011,"value":63111.95},{"year":2012,"value":59764.96},{"year":2013,"value":63315.14},{"year":2014,"value":64790.81},{"year":2015,"value":54731.66},{"year":2016,"value":55869.43},{"year":2017,"value":58785.81},{"year":2018,"value":63041.06},{"year":2019,"value":61131.37},{"year":2020,"value":62958.46},{"year":2021,"value":72093.59},{"year":2022,"value":69624.19},{"year":2023,"value":69703.26},{"year":2024,"value":74486.5},{"year":2025,"value":80347.65}]},{"id":"IRL","name":"아일랜드","first50":2007,"entry":53080.12,"firstExit":2009,"lowYear":2012,"low":39955.49,"reentry":2016,"latestYear":2025,"latest":88743.17,"consecutiveYears":10,"series":[{"year":2005,"value":44110.25},{"year":2006,"value":47637.5},{"year":2007,"value":53080.12},{"year":2008,"value":53108.65},{"year":2009,"value":43551.87},{"year":2010,"value":40865.73},{"year":2011,"value":42909.51},{"year":2012,"value":39955.49},{"year":2013,"value":44259.74},{"year":2014,"value":48296.93},{"year":2015,"value":49915.42},{"year":2016,"value":52235.45},{"year":2017,"value":56606.92},{"year":2018,"value":61225.5},{"year":2019,"value":61659.12},{"year":2020,"value":63165.78},{"year":2021,"value":74043.74},{"year":2022,"value":71898.97},{"year":2023,"value":79594.88},{"year":2024,"value":84814.99},{"year":2025,"value":88743.17}]},{"id":"NLD","name":"네덜란드","first50":2007,"entry":51461.48,"firstExit":2015,"lowYear":2015,"low":45138.78,"reentry":2018,"latestYear":2025,"latest":71953.72,"consecutiveYears":8,"series":[{"year":2005,"value":41591.22},{"year":2006,"value":44815.83},{"year":2007,"value":51461.48},{"year":2008,"value":55404.75},{"year":2009,"value":51290.17},{"year":2010,"value":51065.97},{"year":2011,"value":54661.33},{"year":2012,"value":50047.37},{"year":2013,"value":52337.6},{"year":2014,"value":53017.44},{"year":2015,"value":45138.78},{"year":2016,"value":45459.73},{"year":2017,"value":48686.7},{"year":2018,"value":53725.56},{"year":2019,"value":52458.2},{"year":2020,"value":51922.17},{"year":2021,"value":61209.04},{"year":2022,"value":58602.89},{"year":2023,"value":63782.21},{"year":2024,"value":66391.15},{"year":2025,"value":71953.72}]},{"id":"AUS","name":"호주","first50":2010,"entry":50365.55,"firstExit":2016,"lowYear":2016,"low":49121.36,"reentry":2017,"latestYear":2025,"latest":63551.47,"consecutiveYears":9,"series":[{"year":2008,"value":47821.56},{"year":2009,"value":41499.22},{"year":2010,"value":50365.55},{"year":2011,"value":60423.79},{"year":2012,"value":66429.72},{"year":2013,"value":66914.96},{"year":2014,"value":61300.31},{"year":2015,"value":56048.93},{"year":2016,"value":49121.36},{"year":2017,"value":52856.4},{"year":2018,"value":55865.54},{"year":2019,"value":53510.84},{"year":2020,"value":51012.73},{"year":2021,"value":60209.32},{"year":2022,"value":62817.68},{"year":2023,"value":62384.81},{"year":2024,"value":62556.69},{"year":2025,"value":63551.47}]},{"id":"USA","name":"미국","first50":2011,"entry":50865.78,"firstExit":null,"lowYear":2012,"low":52937.42,"reentry":null,"latestYear":2025,"latest":89887.28,"consecutiveYears":15,"series":[{"year":2009,"value":47059.75},{"year":2010,"value":49082.83},{"year":2011,"value":50865.78},{"year":2012,"value":52937.42},{"year":2013,"value":54118.36},{"year":2014,"value":56331.44},{"year":2015,"value":57822.45},{"year":2016,"value":58526.82},{"year":2017,"value":60736.76},{"year":2018,"value":63566.22},{"year":2019,"value":65908.87},{"year":2020,"value":64739.78},{"year":2021,"value":71781.53},{"year":2022,"value":78465.06},{"year":2023,"value":81873.52},{"year":2024,"value":85273.88},{"year":2025,"value":89887.28}]},{"id":"JPN","name":"일본","first50":2011,"entry":50540.45,"firstExit":2013,"lowYear":2024,"low":35854.22,"reentry":null,"latestYear":2025,"latest":38305.12,"consecutiveYears":0,"series":[{"year":2009,"value":42716.85},{"year":2010,"value":46576.41},{"year":2011,"value":50540.45},{"year":2012,"value":50984.05},{"year":2013,"value":42776.28},{"year":2014,"value":40603.28},{"year":2015,"value":37039.97},{"year":2016,"value":41585.28},{"year":2017,"value":41116.77},{"year":2018,"value":42166.14},{"year":2019,"value":43008.34},{"year":2020,"value":42567.52},{"year":2021,"value":43494.28},{"year":2022,"value":37650.94},{"year":2023,"value":37240.84},{"year":2024,"value":35854.22},{"year":2025,"value":38305.12}]},{"id":"SGP","name":"싱가포르","first50":2011,"entry":52039.67,"firstExit":null,"lowYear":2015,"low":51848.75,"reentry":null,"latestYear":2025,"latest":82117.99,"consecutiveYears":15,"series":[{"year":2009,"value":36907.69},{"year":2010,"value":46726.31},{"year":2011,"value":52039.67},{"year":2012,"value":53077.48},{"year":2013,"value":53899.04},{"year":2014,"value":55562.34},{"year":2015,"value":51848.75},{"year":2016,"value":53823.34},{"year":2017,"value":57454.15},{"year":2018,"value":58634.64},{"year":2019,"value":58111.31},{"year":2020,"value":54115.09},{"year":2021,"value":68666.93},{"year":2022,"value":73558.41},{"year":2023,"value":69614.77},{"year":2024,"value":78455.68},{"year":2025,"value":82117.99}]},{"id":"CAN","name":"캐나다","first50":2011,"entry":51237.44,"firstExit":2015,"lowYear":2016,"low":41797.13,"reentry":2021,"latestYear":2025,"latest":55013.74,"consecutiveYears":5,"series":[{"year":2009,"value":40171.08},{"year":2010,"value":46620.73},{"year":2011,"value":51237.44},{"year":2012,"value":51735.64},{"year":2013,"value":51836.36},{"year":2014,"value":50137.41},{"year":2015,"value":42926.34},{"year":2016,"value":41797.13},{"year":2017,"value":44555.7},{"year":2018,"value":45747.96},{"year":2019,"value":45800.5},{"year":2020,"value":43222.38},{"year":2021,"value":52400.57},{"year":2022,"value":55681.55},{"year":2023,"value":53994.25},{"year":2024,"value":54154.42},{"year":2025,"value":55013.74}]},{"id":"DEU","name":"독일","first50":2018,"entry":50840.21,"firstExit":2019,"lowYear":2020,"low":48598.95,"reentry":2021,"latestYear":2025,"latest":62661.81,"consecutiveYears":5,"series":[{"year":2016,"value":44181.18},{"year":2017,"value":46712.08},{"year":2018,"value":50840.21},{"year":2019,"value":49420.28},{"year":2020,"value":48598.95},{"year":2021,"value":54099.73},{"year":2022,"value":52016.1},{"year":2023,"value":56551.15},{"year":2024,"value":58036.48},{"year":2025,"value":62661.81}]},{"id":"GBR","name":"영국","first50":2024,"entry":52750.22,"firstExit":null,"lowYear":2025,"low":57009.71,"reentry":null,"latestYear":2025,"latest":57009.71,"consecutiveYears":2,"series":[{"year":2022,"value":47238.27},{"year":2023,"value":49635.19},{"year":2024,"value":52750.22},{"year":2025,"value":57009.71}]}],"trade":[1734,3403]};
@@ -985,6 +1004,11 @@ const int=n=>Math.round(n).toLocaleString('en-US'),dec=(n,k=2)=>n.toLocaleString
 const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n)),ease=n=>n*n*(3-2*n),ramp=(a,b,t)=>ease(clamp((t-a)/(b-a))),lerp=(a,b,n)=>a+(b-a)*n;
 const clock=n=>'0'+Math.floor(n/60)+':'+String(Math.floor(n%60)).padStart(2,'0');
 const state={t:0,ready:true,play:false,rate:null,choice:null,years:{},muted:false,paused:false};
+const introSec=10;
+const lengthSec=448;
+// Playback, audio, links and scroll use actual seconds. Only the unchanged
+// chapter 3–7 artwork and source cues use the original 30-second lead-in.
+const cueTime=()=>state.t+(30-introSec);
 const stage=id('stage'),drawer=id('drawer'),rate=id('rate'),seek=id('seek'),world=id('world'),opening=id('opening'),timeline=id('timeline');
 const color=(a,b,n)=>'rgb('+a.map((v,i)=>Math.round(lerp(v,b[i],n))).join(',')+')';
 const mobile=matchMedia('(max-aspect-ratio:4/5)');
@@ -994,7 +1018,10 @@ const compactMedia=matchMedia('(pointer:coarse), (max-width: 760px)').matches ||
   !!navigator.connection?.saveData;
 function mediaSource(node) {
  const src=node.dataset.src;
- return compactMedia ? src.replace('media/','media/mobile/') : src;
+ const file=compactMedia ? src.replace('media/','media/mobile/') : src;
+ // The newspaper lands on Pages. Use the same CloudFront media as the AWS edition.
+ // Relative URLs still work for the portable copy and on the distribution itself.
+ return location.hostname==='50k.databrew.co.kr' ? 'https://d1d507vi0zco0x.cloudfront.net/'+file : file;
 }
 function visible(el,v){
  const on=v>.001;
@@ -1023,7 +1050,7 @@ function renderTrade(t){
 }
 const fxSentence=id('fxSentence'),fall=id('fall'),price=$('#price span'),rateVal=id('rateVal');
 const autoRate=t=>Math.round(1400+50*ramp(32,37,t));
-const currentRate=()=>state.rate??(state.t>=301?1400:autoRate(state.t-30))
+const currentRate=()=>state.rate??(cueTime()>=301?1400:autoRate(state.t-introSec))
 function renderFx(t){
  const v=span(24.58,25.84,41.48,42.56,t);
  show('fx',v);stage.classList.toggle('fxlight',v>.56);
@@ -1129,7 +1156,7 @@ function countryData(key){
  const c=countries.find(r=>r.id===key);
  state.choice=key;
  const first=c.series[0].year,end=lastItem(c.series).year;
- const pick=state.years[key]??((state.t>=105&&c.reentry)|| (state.t>=87&&c.firstExit)||c.first50);
+ const pick=state.years[key]??((cueTime()>=105&&c.reentry)|| (cueTime()>=87&&c.firstExit)||c.first50);
  details.innerHTML=title('5만 달러를 넘은 뒤')+
  '<select id="choose" aria-label="나라 선택">'+countries.map(r=>'<option value="'+r.id+'" '+(key===r.id?'selected':'')+'>'+r.name+'</option>').join('')+'</select>'+
  '<p id="yearLabel"></p><p class="amount" id="total"></p>'+
@@ -1170,7 +1197,7 @@ function openSheet(key,code){
  if(key==='calc'){
   const fx=currentRate();
   details.innerHTML=title('2027년, 어떤 조건에서 가능할까?')+
-  '<p>정부의 성장률 전망 등을 활용한 <b>데이터브루의 조건부 계산</b>이다. 정부가 5만 달러 달성이나 특정 환율을 공식 전망한 것은 아니다.</p>'+
+  '<p>정부의 성장률 전망 등을 활용한 <b>databrew의 조건부 계산</b>이다. 정부가 5만 달러 달성이나 특정 환율을 공식 전망한 것은 아니다.</p>'+
   '<h3>연평균 1달러를 '+int(fx)+'원으로 가정하면</h3>'+
   compareTable(['2027년 1인당','원화','미 달러'],[['명목 GDP',int(gdp)+'원',dec(gdp/fx)],['명목 GNI',int(won)+'원',dec(won/fx)]])+
   '<p>경계 환율은 약 '+dec(won/50000,3)+'원이다. 1,407원에서는 49,999.40달러로 단 60센트가 부족하다. 반올림하기 전 금액으로 판정한다.</p>'+
@@ -1197,8 +1224,8 @@ function openSheet(key,code){
  '<details><summary>이용 방법</summary><p>스크롤하거나 그래프를 짚으면 그 자리에서 멈춘다. 재생을 누르면 같은 위치에서 이어진다. 스페이스바로 재생과 일시정지를 전환하고, 좌우 방향키로 3초씩 이동한다.</p></details>'+
  '<details open><summary>수치와 계산</summary>'+sheetButton('calc','2027년 조건부 계산')+sheetButton('trade','반도체 수출')+sheetButton('world','11개국 비교')+sheetButton('jp','일본과 한국')+sheetButton('ireland','아일랜드와 수정 GNI')+sheetButton('swiss','스위스의 환산 기여')+sheetButton('decade','9개국의 10년')+sheetButton('decompose','미국과 싱가포르')+sheetButton('margin','덴마크와 네덜란드')+sheetButton('korea','5만 달러 위의 여유')+'</details>'+
  '<details><summary>장면 이동</summary>'+chapters.map(([t,s,target])=>'<button data-go="'+target+'">'+clock(t)+'　'+s+'</button>').join('')+'</details>'+
- '<details><summary>영상·사진·음악 출처</summary>'+ '<p>인트로는 AI로 재현했다. 한강에 불꽃과 수면 반사를 합성했다.</p><p>한강과 서울 거리, 도쿄 지하철은 Pexels 영상이다. 웨이퍼는 ROAD TO $50K에서 제작한 AI 재현 영상이다. 항만은 기존 프로젝트에 사용한 Pexels 자료 화면으로 특정 수출항을 가리키지 않는다.</p>'+links('dawn','port','street','tokyo')+'<p>일본 편의 횡단보도는 <a href="https://www.pexels.com/video/time-lapse-video-of-the-busy-famous-shibuya-crossing-4200101/" target="_blank" rel="noopener noreferrer">도쿄 시부야 교차로 · Sheraz Khan / Pexels ↗</a> 자료 영상이다. 당시 생활수준을 보여주는 기록으로 사용하지 않았다. 같은 촬영분의 서로 다른 구간을 골라 화면과 속도를 조정했다.</p>'+
- '<p>4·5장 자료 영상은 촬영 당시의 도시와 업무 현장을 담았다. 통계 대상 연도에 촬영한 기록은 아니며, 사무실 화면은 특정 기업이나 국가를 지칭하지 않는다.<br><a href="https://www.pexels.com/video/drone-footage-of-samuel-beckett-bridge-4003029/" target="_blank" rel="noopener noreferrer">더블린 리피강 · Luciann Photography / Pexels ↗</a><br><a href="https://www.pexels.com/video/view-from-outside-of-people-working-in-offices-9674159/" target="_blank" rel="noopener noreferrer">사무실 자료화면 · Adrian Frentescu / Pexels ↗</a><br><a href="https://www.pexels.com/video/ridding-a-trams-in-the-city-4995943/" target="_blank" rel="noopener noreferrer">취리히 트램 · Amer Mansour / Pexels ↗</a><br><a href="https://www.pexels.com/video/finance-nyse-wall-street-new-york-city-4319342/" target="_blank" rel="noopener noreferrer">뉴욕증권거래소 · CityXcape / Pexels ↗</a><br><a href="https://www.pexels.com/video/view-of-city-in-timelapse-mode-1824697/" target="_blank" rel="noopener noreferrer">싱가포르 마리나베이 · Thet Tun Aung / Pexels ↗</a></p><p class="sub">음악은 기존 프로젝트의 Sound 오리지널 음원을 재편집했다. 일본 편에서는 열차 장면부터 다음 곡으로 이어진다. 서체는 Pretendard와 본 프로젝트의 명조체를 사용했다.</p></details>'+ "<details class=\"fonts\"><summary>서체 라이선스</summary><h4>Pretendard</h4><pre lang=\"en\">Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),\nwith Reserved Font Name Pretendard.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttps://scripts.sil.org/OFL\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION &amp; CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n</pre><h4>Serif</h4><pre lang=\"en\">Copyright 2012 Google Inc. All Rights Reserved.\n\nThis Font Software is licensed under the SIL Open Font License,\nVersion 1.1.\n\nThis license is copied below, and is also available with a FAQ at:\nhttp://scripts.sil.org/OFL\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font\ncreation efforts of academic and linguistic communities, and to\nprovide a free and open framework in which fonts may be shared and\nimproved in partnership with others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply to\nany document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software\ncomponents as distributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to,\ndeleting, or substituting -- in part or in whole -- any of the\ncomponents of the Original Version, by changing formats or by porting\nthe Font Software to a new environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION &amp; CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed,\nmodify, redistribute, and sell modified and unmodified copies of the\nFont Software, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components, in\nOriginal or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the\ncorresponding Copyright Holder. This restriction only applies to the\nprimary font name as presented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created using\nthe Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n</pre></details>";
+ '<details><summary>영상·사진·음악 출처</summary>'+productionInfo+'<p>한강과 서울 거리, 도쿄 지하철은 Pexels 영상이다. 웨이퍼는 ROAD TO $50K에서 제작한 AI 재현 영상이다. 항만은 기존 프로젝트에 사용한 Pexels 자료 화면으로 특정 수출항을 가리키지 않는다.</p>'+links('dawn','port','street','tokyo')+'<p>일본 편의 횡단보도는 <a href="https://www.pexels.com/video/time-lapse-video-of-the-busy-famous-shibuya-crossing-4200101/" target="_blank" rel="noopener noreferrer">도쿄 시부야 교차로 · Sheraz Khan / Pexels ↗</a> 자료 영상이다. 당시 생활수준을 보여주는 기록으로 사용하지 않았다. 같은 촬영분의 서로 다른 구간을 골라 화면과 속도를 조정했다.</p>'+
+ '<p>4·5장 자료 영상은 촬영 당시의 도시와 업무 현장을 담았다. 통계 대상 연도에 촬영한 기록은 아니며, 사무실 화면은 특정 기업이나 국가를 지칭하지 않는다.<br><a href="https://www.pexels.com/video/drone-footage-of-samuel-beckett-bridge-4003029/" target="_blank" rel="noopener noreferrer">더블린 리피강 · Luciann Photography / Pexels ↗</a><br><a href="https://www.pexels.com/video/view-from-outside-of-people-working-in-offices-9674159/" target="_blank" rel="noopener noreferrer">사무실 자료화면 · Adrian Frentescu / Pexels ↗</a><br><a href="https://www.pexels.com/video/ridding-a-trams-in-the-city-4995943/" target="_blank" rel="noopener noreferrer">취리히 트램 · Amer Mansour / Pexels ↗</a><br><a href="https://www.pexels.com/video/finance-nyse-wall-street-new-york-city-4319342/" target="_blank" rel="noopener noreferrer">뉴욕증권거래소 · CityXcape / Pexels ↗</a><br><a href="https://www.pexels.com/video/view-of-city-in-timelapse-mode-1824697/" target="_blank" rel="noopener noreferrer">싱가포르 마리나베이 · Thet Tun Aung / Pexels ↗</a></p><p class="sub">본편 음악은 기존 프로젝트의 Sound 오리지널 음원을 재편집했다. 일본 편에서는 열차 장면부터 다음 곡으로 이어진다. 서체는 Pretendard와 본 프로젝트의 명조체를 사용했다.</p></details>'+ "<details class=\"fonts\"><summary>서체 라이선스</summary><h4>Pretendard</h4><pre lang=\"en\">Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),\nwith Reserved Font Name Pretendard.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttps://scripts.sil.org/OFL\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION &amp; CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n</pre><h4>Serif</h4><pre lang=\"en\">Copyright 2012 Google Inc. All Rights Reserved.\n\nThis Font Software is licensed under the SIL Open Font License,\nVersion 1.1.\n\nThis license is copied below, and is also available with a FAQ at:\nhttp://scripts.sil.org/OFL\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font\ncreation efforts of academic and linguistic communities, and to\nprovide a free and open framework in which fonts may be shared and\nimproved in partnership with others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply to\nany document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software\ncomponents as distributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to,\ndeleting, or substituting -- in part or in whole -- any of the\ncomponents of the Original Version, by changing formats or by porting\nthe Font Software to a new environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION &amp; CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed,\nmodify, redistribute, and sell modified and unmodified copies of the\nFont Software, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components, in\nOriginal or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the\ncorresponding Copyright Holder. This restriction only applies to the\nprimary font name as presented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created using\nthe Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n</pre></details>";
  }
 }
 document.addEventListener('click',e=>{
@@ -1212,7 +1239,22 @@ id('close').onclick=()=>drawer.close();
 drawer.addEventListener('click',e=>{if(e.target===drawer&&e.clientX<drawer.getBoundingClientRect().left)drawer.close()});
 drawer.addEventListener('close',()=>{setScroll();render()});
 
-const chapters=[[0,'인트로',0],[20,'한강의 불꽃과 타이틀',20],...[[0,'첫 문장',5],[10,'반도체 수출',18.7],[21,'수출항',23],[25,'환율 실험',29],[42,'다른 나라들은',46],[50,'11개국의 기록',55],[64,'선 아래의 나라들',67],[75,'다시 올라온 나라들',80.6],[82,'일본',87]].map(([t,s,go])=>[t+30,s,go+30]),[120,'같은 해에 진입한 네 나라',129.4],[131,'시부야 교차로',133.4],[137,'엔화와 달러',149.6],[152,'다섯 요인의 기여액',168.5],[170,'다시 5만 달러를 넘은 나라들',178],[180,"아일랜드의 성장률",183],[197,"GDP와 GNI",206],[209,"5만 달러를 되찾은 해",213.5],[217,"스위스의 복귀",222],[225,"비교의 출발점",231],[244,"10년 뒤",249.7],[251,"10년 내내",258.5],[261,"미국과 싱가포르",263],[268,"두 나라의 10년",277],[283,"어느 나라가 내려갔을까",286],[289,"출발점의 차이",297.5],[301,"다시 한강으로",302.5],[306,"한국에 남은 여유",313.8],[316,"대한민국의 자격",319],[322,"한국이 2만 달러를 넘은 두 해",334],[336,"다시 웨이퍼 앞에서",338.7],[341,"반도체와 수출",348.4],[351,"호황이 지나간 뒤",354],[358,"두 산업의 생산성",366],[369,"줄어든 인구, 늘어난 취업자",385],[389,"국경을 넘는 소득",394],[397,"249달러의 여유",403],[407,"환율이 오르는 해",423.6],[430,"에필로그",431],[448,"두 지붕",449],[454,"골목",458]];
+const productionInfo='<p>기획·제작　김원<br>영상　정인혜·권다빈</p><p>인트로 첫 사진　서울시<br>두 번째 사진　국가기록원·서울기록원<br>오프닝 음악　Le Marigold · Urban Pulse</p>';
+const chapters=[
+ [0,'인트로',0],[10,'첫 문장',15],[20,'반도체 수출',28.7],[31,'수출항',33],
+ [35,'환율 실험',39],[52,'다른 나라들은',56],[60,'11개국의 기록',65],[74,'선 아래의 나라들',77],
+ [85,'다시 올라온 나라들',90.6],[92,'일본',97],[100,'같은 해에 진입한 네 나라',109.4],
+ [111,'시부야 교차로',113.4],[117,'엔화와 달러',129.6],[132,'다섯 요인의 기여액',148.5],
+ [150,'다시 5만 달러를 넘은 나라들',158],[160,'아일랜드의 성장률',163],[177,'GDP와 GNI',186],
+ [189,'5만 달러를 되찾은 해',193.5],[197,'스위스의 복귀',202],[205,'비교의 출발점',211],
+ [224,'10년 뒤',229.7],[231,'10년 내내',238.5],[241,'미국과 싱가포르',243],
+ [248,'두 나라의 10년',257],[263,'어느 나라가 내려갔을까',266],[269,'출발점의 차이',277.5],
+ [281,'다시 한강으로',282.5],[286,'한국에 남은 여유',293.8],[296,'대한민국의 자격',299],
+ [302,'한국이 2만 달러를 넘은 두 해',314],[316,'다시 웨이퍼 앞에서',318.7],
+ [321,'반도체와 수출',328.4],[331,'호황이 지나간 뒤',334],[338,'두 산업의 생산성',346],
+ [349,'줄어든 인구, 늘어난 취업자',365],[369,'국경을 넘는 소득',374],[377,'249달러의 여유',383],
+ [387,'환율이 오르는 해',403.6],[410,'에필로그',411],[428,'두 지붕',429],[434,'골목',438]
+];
 const films=[['dawn',0,10],['wafer',10,15],['ship',21,25],['street',42,50],['train',82,90],['people',101,107],['after',140,150],["dublin",150,156],["office",167,175],["swiss",187,195],["us",231,234.5],["singapore",234.5,238],["han",271,281],["chip6",306,311],["flow",321,328],["freight",359,367],["morning",400,408],["people7",408,418],["eaves",418,424],["alley7",424,438]].map(([key,a,b])=>{
  const el=id('film-'+key),video=el.querySelector('video');
  video.muted=true;video.playsInline=true;
@@ -1222,7 +1264,6 @@ const films=[['dawn',0,10],['wafer',10,15],['ship',21,25],['street',42,50],['tra
  return {el,video,still:el.querySelector('img'),a,b,key,last:-1};
 });
 let music=id('music');const body=document.body;
-const lengthSec=468;
 const JAPAN_DATA={"JPN":[{"year":2011,"usd":50540.45064585467,"lc":4033482.7470215047,"fx":79.80701983218923,"pop":127833000,"c":{"real":0,"price":0,"ofi":0,"pop":0,"fx":0}},{"year":2012,"usd":50984.04511787172,"lc":4068040.1789561934,"fx":79.79045541700654,"pop":127629000,"c":{"real":830.2047974410538,"price":-403.02344213876427,"ofi":-75.19612538994002,"pop":81.07221324120717,"fx":10.537028863492706}},{"year":2013,"usd":42776.27712049943,"lc":4174778.9242418297,"fx":97.59565827763853,"pop":127445000,"c":{"real":1681.9066710155212,"price":-452.5242350500028,"ofi":231.90152390804667,"pop":141.5053955255546,"fx":-9366.962880754345}},{"year":2014,"usd":40603.28125526847,"lc":4301705.741852352,"fx":105.94478103402507,"pop":127276000,"c":{"real":2049.3530930639267,"price":338.8813996037732,"ofi":335.87374626250005,"pop":198.2107318868653,"fx":-12859.488361403262}},{"year":2015,"usd":37039.97077843268,"lc":4483467.174239623,"fx":121.04402568401102,"pop":127141000,"c":{"real":2736.3077060377814,"price":1215.3636067373952,"ofi":407.14472371210115,"pop":235.7992592679892,"fx":-18095.095163177244}},{"year":2016,"usd":41585.27959114806,"lc":4524183.165979414,"fx":108.79290004683394,"pop":127076000,"c":{"real":3214.861528873324,"price":1552.5563825463826,"ofi":231.49375399796182,"pop":272.72152314504206,"fx":-14226.804243269318}},{"year":2017,"usd":41116.76554367727,"lc":4611908.924802318,"fx":112.16614108187105,"pop":126972000,"c":{"real":3932.7279942912187,"price":1553.977668066498,"ofi":324.53828873736416,"pop":308.6215048112783,"fx":-15543.550558083756}},{"year":2018,"usd":42166.144509076184,"lc":4656119.737246769,"fx":110.42317934105994,"pop":126811000,"c":{"real":4364.977840363733,"price":1517.894404567777,"ofi":382.04758653273365,"pop":371.0607086468444,"fx":-15010.286676889567}},{"year":2019,"usd":43008.33774341814,"lc":4688324.528361485,"fx":109.00966590086296,"pop":126633000,"c":{"real":4262.9023714628465,"price":1896.3769389376946,"ofi":422.2632031194938,"pop":440.2017376619579,"fx":-14553.857153618525}},{"year":2020,"usd":42567.51602255764,"lc":4545128.741258187,"fx":106.77458226243704,"pop":126261000,"c":{"real":2208.59434445107,"price":2454.419030273269,"ofi":308.4930202747019,"pop":574.6264501525525,"fx":-13519.067468448618}},{"year":2021,"usd":43494.28202878738,"lc":4773685.514950467,"fx":109.75432383941704,"pop":125681593,"c":{"real":3875.394184653579,"price":2459.5085149819683,"ofi":775.5989042289815,"pop":796.5325595689618,"fx":-14953.202780500767}},{"year":2022,"usd":37650.94008459206,"lc":4951028.607083434,"fx":131.4981404437641,"pop":125124989,"c":{"real":4194.470830627958,"price":2571.8205988458326,"ofi":1269.6676612610765,"pop":937.3968486581341,"fx":-21862.866500655604}},{"year":2023,"usd":37240.83817212975,"lc":5232006.322046088,"fx":140.4911000623399,"pop":124516650,"c":{"real":4485.500696511612,"price":4504.263470514016,"ofi":1196.3191082998774,"pop":1144.7958059092005,"fx":-24630.49155495961}},{"year":2024,"usd":35854.2171349803,"lc":5427119.875285552,"fx":151.36629130275202,"pop":123975371,"c":{"real":4302.8837504880385,"price":5772.012123087911,"ofi":1309.8925976921582,"pop":1310.7946789658301,"fx":-27381.816661108292}},{"year":2025,"usd":38305.11786180033,"lc":5732664.528510579,"fx":149.6579268909511,"pop":123366734,"c":{"real":4963.464607293705,"price":7441.216407926868,"ofi":1543.1491799452447,"pop":1569.7793439047382,"fx":-27752.94232312489}}],"KOR":[{"year":2011,"usd":26330.597200651355,"lc":29180444.626648676,"fx":1108.2333000000024,"pop":49936638,"c":{"real":0,"price":0,"ofi":0,"pop":0,"fx":0}},{"year":2012,"usd":26867.10053293483,"lc":30274028.8900846,"fx":1126.8067000000024,"pop":50199853,"c":{"real":669.1387527940966,"price":341.46623420164116,"ofi":107.80062204849833,"pop":-139.8290411441969,"fx":-442.0732356165581}},{"year":2013,"usd":28622.59191777341,"lc":31341237.25460323,"fx":1094.9824999999967,"pop":50428893,"c":{"real":1580.1253030749212,"price":646.7221178475921,"ofi":4.200528932341965,"pop":-269.37042694199124,"fx":330.31719420919615}},{"year":2014,"usd":30808.670270436523,"lc":32436600.407526337,"fx":1052.8399999999983,"pop":50746659,"c":{"real":2542.6816388570605,"price":969.6278163115027,"ofi":-37.39836681768028,"pop":-458.76614433225836,"fx":1461.9281257665489}},{"year":2015,"usd":30261.678109033022,"lc":34224520.511606134,"fx":1130.952499999999,"pop":51014947,"c":{"real":3332.6342136907983,"price":1858.4150649472042,"ofi":-83.14070929232813,"pop":-603.5368415474007,"fx":-573.2908194166001}},{"year":2016,"usd":30939.10553347222,"lc":35913108.182324804,"fx":1160.7675000000029,"pop":51217803,"c":{"real":4262.788172419893,"price":2462.931060305023,"ofi":-70.05935746986438,"pop":-723.8160410194052,"fx":-1323.3355014147717}},{"year":2017,"usd":33425.794206777864,"lc":37804599.988501206,"fx":1131.0008000000023,"pop":51361911,"c":{"real":5440.295320768015,"price":3157.6552449551923,"ofi":-61.160300072658245,"pop":-836.8630124836853,"fx":-604.7302470403512}},{"year":2018,"usd":35498.11352476913,"lc":39053721.71918465,"fx":1100.1633000000004,"pop":51585058,"c":{"real":6573.428341592227,"price":3431.8202883121135,"ofi":-65.39722217255978,"pop":-996.6071703890498,"fx":224.27208677505266}},{"year":2019,"usd":34102.28508747485,"lc":39741353.693827055,"fx":1165.3575000000026,"pop":51764822,"c":{"real":7124.258466330225,"price":3172.386045900671,"ofi":65.77767531816524,"pop":-1080.4417289590963,"fx":-1510.2925717664623}},{"year":2020,"usd":33922.71949329059,"lc":40037825.6609242,"fx":1180.2657999999997,"pop":51836239,"c":{"real":6894.101463556155,"price":3635.557692994686,"ofi":68.31911095866408,"pop":-1118.7868644515445,"fx":-1887.069110418724}},{"year":2021,"usd":37942.40839365114,"lc":43404282.58401142,"fx":1143.951699999998,"pop":51769539,"c":{"real":8770.912674268648,"price":4851.632080896231,"ofi":143.20499941536102,"pop":-1145.708324185101,"fx":-1008.2302373953396}},{"year":2022,"usd":35298.057082760104,"lc":45585558.17110622,"fx":1291.4466669999983,"pop":51672569,"c":{"real":9320.253549323452,"price":5197.407284123896,"ofi":176.31899480895362,"pop":-1045.5162942209572,"fx":-4681.00365192658}},{"year":2023,"usd":36150.850562251544,"lc":47200809.92223581,"fx":1305.6625000000015,"pop":51712619,"c":{"real":9893.817744408252,"price":5846.146053589224,"ofi":242.2625965426757,"pop":-1082.7157273118164,"fx":-5079.257305628143}},{"year":2024,"usd":36872.97619915725,"lc":50271693.92552598,"fx":1363.3749999999989,"pop":51751065,"c":{"real":10676.69682510193,"price":7201.426938130154,"ofi":268.1713294021087,"pop":-1117.330588761853,"fx":-6486.585505366436}},{"year":2025,"usd":36957.672161215676,"lc":52570101.97474047,"fx":1422.4408329999978,"pop":51684564,"c":{"real":11044.648890970162,"price":8200.67662113193,"ofi":283.9316172743368,"pop":-1078.3811573388493,"fx":-7823.801011473248}}],"USA":[{"year":2011,"usd":50865.78186459859},{"year":2012,"usd":52937.42029845291},{"year":2013,"usd":54118.363312836795},{"year":2014,"usd":56331.43659934004},{"year":2015,"usd":57822.44769039302},{"year":2016,"usd":58526.81831486613},{"year":2017,"usd":60736.763984074896},{"year":2018,"usd":63566.2188795866},{"year":2019,"usd":65908.87161727466},{"year":2020,"usd":64739.77545875587},{"year":2021,"usd":71781.52690233826},{"year":2022,"usd":78465.06289482772},{"year":2023,"usd":81873.52152923307},{"year":2024,"usd":85273.88004434551},{"year":2025,"usd":89887.27666187973}],"SGP":[{"year":2011,"usd":52039.670035056704},{"year":2012,"usd":53077.479661925405},{"year":2013,"usd":53899.043952239066},{"year":2014,"usd":55562.33890713151},{"year":2015,"usd":51848.748220787995},{"year":2016,"usd":53823.33843484037},{"year":2017,"usd":57454.145464613226},{"year":2018,"usd":58634.64191532729},{"year":2019,"usd":58111.31341866225},{"year":2020,"usd":54115.090268314416},{"year":2021,"usd":68666.92683859442},{"year":2022,"usd":73558.41139258158},{"year":2023,"usd":69614.76680193076},{"year":2024,"usd":78455.6759647189},{"year":2025,"usd":82117.98768638846}],"CAN":[{"year":2011,"usd":51237.43993259632},{"year":2012,"usd":51735.64468711545},{"year":2013,"usd":51836.36414150232},{"year":2014,"usd":50137.40620967179},{"year":2015,"usd":42926.34356640275},{"year":2016,"usd":41797.13025853925},{"year":2017,"usd":44555.704760853},{"year":2018,"usd":45747.9565387097},{"year":2019,"usd":45800.49683172227},{"year":2020,"usd":43222.38237721977},{"year":2021,"usd":52400.573374180145},{"year":2022,"usd":55681.553147101535},{"year":2023,"usd":53994.24857319073},{"year":2024,"usd":54154.424581183965},{"year":2025,"usd":55013.74387976319}]};
 /* One chapter, one clock. Manual readings stay separate from the narrated observations. */
 const jpEl=id('jp'),jpSvg=id('jp-chart'),jpSlider=id('jp-year'),jpTargets=id('jp-select');
@@ -1235,7 +1276,7 @@ const jpInk='currentColor',jpHeat='var(--hot)',jpGray='var(--shade)';
 const jpDefault=()=>({country:'JPN',trace:'JPN',at:[null,null],factor:null,notesYear:2025,examined:[false,false,false]});
 let jpKey='',jpTargetKey='',jpScene=-1;
 function jpReset(){state.jp=jpDefault();jpKey='';jpTargetKey=''}
-function jpBegin(){if(drawer.open)drawer.close();move(112);play()}
+function jpBegin(){if(drawer.open)drawer.close();move(92);play()}
 function jpStop(){if(state.play)pause(false);lastPointer=now();stage.classList.remove('idle')}
 function jpInit(){
  jpReset();
@@ -1580,14 +1621,29 @@ function jpNotes(){
 const intro=id('intro'),cinema=id('cinema'),hold=id('last');
 let masterWaiting=false,armedAt=0,prior=0;
 let introAttempt=0,waitingSince=0,heldScore=false;
+let startupTimer=0,firstFramePending=false;
 const statusLine=id('state'), directLink=id('direct');
 function clearWaiting() {
+ clearTimeout(startupTimer);
+ firstFramePending=false;
  waitingSince=0;
  if(!directLink.hidden)directLink.hidden=true;
  if(statusLine.textContent)statusLine.textContent='';
 }
+function watchStart(attempt) {
+ // Timers still provide a way out if playback or the render loop never starts.
+ firstFramePending=true;
+ statusLine.textContent='영상을 불러오는 중입니다.';
+ startupTimer=setTimeout(()=>{
+   if(attempt!==introAttempt||!firstFramePending||!state.play)return;
+   directLink.hidden=false;
+   startupTimer=setTimeout(()=>{
+     if(attempt===introAttempt&&firstFramePending&&state.play)retryIntro('영상 연결이 지연되고 있습니다.');
+   },10000);
+ },2000);
+}
 function retryIntro(reason) {
- if(!state.play||state.t>=30)return;
+ if(!state.play||state.t>=introSec)return;
  pause();
  if(state.t<.1){
    state.ready=true;state.t=0;syncButtons();render();
@@ -1597,15 +1653,26 @@ function retryIntro(reason) {
 }
 function startIntro(){
  const attempt=++introAttempt;
+ watchStart(attempt);
  if(intro.error)intro.load();
  if(Math.abs(intro.currentTime-state.t)>.08){
    try{intro.currentTime=state.t}catch{}
  }
- // Both play() calls must run in the original tap, before any media events.
- intro.play().catch(()=>{
-   if(attempt===introAttempt&&state.play&&intro.paused)
-     retryIntro('영상 재생이 중단됐습니다.');
- });
+ // Some mobile browsers interrupt a silent video when another player starts.
+ // Recover once with just the original inline video. Never loop on a refusal.
+ let recovered=false;
+ const recover=()=>{
+   if(attempt!==introAttempt||!state.play||state.t>=introSec||!intro.paused||intro.ended)return;
+   if(recovered||intro.error){retryIntro('영상 재생이 중단됐습니다.');return}
+   recovered=true;
+   state.muted=true;musicStop();syncButtons();
+   intro.muted=true;
+   Promise.resolve(intro.play()).catch(()=>{
+     if(attempt===introAttempt&&state.play&&intro.paused)retryIntro('영상 재생이 중단됐습니다.');
+   });
+ };
+ intro.onpause=recover;
+ Promise.resolve(intro.play()).catch(recover);
 }
 function introTime(){
  const t=intro.currentTime;
@@ -1622,7 +1689,7 @@ function introTime(){
    if(stamp-waitingSince>18000)retryIntro('영상 연결이 지연되고 있습니다.');
    return state.t;
  }
- if(waitingSince)clearWaiting();
+ if(firstFramePending||waitingSince)clearWaiting();
  // Let the visible frames drive the opening. Never advance through unseen footage.
  autoEpoch=now()-t;
  if(heldScore){
@@ -1639,10 +1706,10 @@ function resetMaster(){
  masterWaiting=true;armedAt=performance.now();prior=state.t;
 }
 function masterTime(){
- if(state.t<30){
+ if(state.t<introSec){
    if(!intro.ended)return introTime();
-   autoEpoch=now()-30;
-   return 30;
+   autoEpoch=now()-introSec;
+   return introSec;
  }
  const wall=now()-autoEpoch;
  if(state.muted||music.error)return wall;
@@ -1652,34 +1719,33 @@ function masterTime(){
    if(Math.abs(a-prior)<.85||!masterWaiting){
      masterWaiting=false;
      autoEpoch=now()-a;
-     return Math.max(30,a);
+     return Math.max(introSec,a);
    }
  }
  if(!masterWaiting&&!music.paused&&music.readyState<2)return Math.max(state.t,music.currentTime);
   if(masterWaiting){
    if(performance.now()-armedAt<15000)return Math.max(state.t,prior);
-   if(!music.paused&&music.readyState>=2&&!music.seeking){masterWaiting=false;autoEpoch=now()-music.currentTime;return Math.max(30,music.currentTime)}
+   if(!music.paused&&music.readyState>=2&&!music.seeking){masterWaiting=false;autoEpoch=now()-music.currentTime;return Math.max(introSec,music.currentTime)}
    state.muted=true;music.muted=true;music.pause();masterWaiting=false;autoEpoch=now()-prior;syncButtons();return prior;
  }
  return wall;
 }
 function renderIntro(){
- const t=state.t,active=!state.ready&&t<31.15;
+ const t=state.t,fadeEnd=introSec+1.15,active=!state.ready&&t<fadeEnd;
  stage.classList.toggle('cinema',active);
-  if(t<8||id('alleyBrand').style.opacity!=='0')id('alleyBrand').style.opacity=state.ready?0:span(3.16,3.96,6.34,6.98,t);
   if(state.ready){cinema.style.opacity=1;hold.style.opacity=0}
  if(!active){
    if(!intro.paused)intro.pause();
    if(state.ready&&intro.readyState&&intro.currentTime>.002)intro.currentTime=0;
    return;
  }
- // The title has completely dissolved on frame 719. Crossfade that frame once over moving water.
- const after=t>=30;
-  if(t>=23&&!hold.hasAttribute('src'))hold.src=hold.dataset.src;
+ // Dissolve the final intro frame over the moving Han River shot.
+ const after=t>=introSec;
+  if(t>=introSec-7&&!hold.hasAttribute('src'))hold.src=hold.dataset.src;
  cinema.style.visibility='visible';
- cinema.style.opacity=1-ramp(30,31.15,t);
+ cinema.style.opacity=1-ramp(introSec,fadeEnd,t);
  hold.style.opacity=after?1:0;
- const desired=Math.min(29.977,t);
+ const desired=Math.min(introSec-.023,t);
  if(!state.play||after){
    if(!intro.paused)intro.pause();
    if(!after&&intro.readyState>=1&&Math.abs(intro.currentTime-desired)>.013)intro.currentTime=desired;
@@ -1688,7 +1754,7 @@ function renderIntro(){
 }
 function fromJoin(){
  if(drawer.open)drawer.close();
- move(20);play()
+ move(introSec);play()
 }
 function initIntro(){
  intro.muted=true;intro.playsInline=true;
@@ -1721,7 +1787,7 @@ let canMix = false;
 try { reserve.volume = 0; canMix = reserve.volume === 0 } catch {}
 music.after(reserve);
 const scoreMoves = new WeakMap();
-const scoreReturn = 259.3;
+const scoreReturn = 239.3;
 
 function scoreRamp(deck, level, ms, stop = false) {
   cancelAnimationFrame(scoreMoves.get(deck));
@@ -1747,7 +1813,7 @@ function musicStart(manual = false, loop = false) {
   manualAudio = manual;
   const key = ++scoreAction;
   const at = loop || (manual && state.t >= lengthSec - 2.8)
-    ? (state.t>=438?457:scoreReturn) : Math.min(state.t, lengthSec - .001);
+    ? (state.t>=418?437:scoreReturn) : Math.min(state.t, lengthSec - .001);
   const seek = music.paused || Math.abs(music.currentTime - at) > .12;
   if (seek) {
     // If someone keeps alternating modes during the fade, reuse the quieter deck.
@@ -1837,7 +1903,7 @@ function syncButtons(){
 let featureType=id('feature-type');
 function render(){
  if(featureType&&state.t>=7){featureType.media='all';featureType=null}
- const t=state.t-30;
+ const t=state.t-introSec,at=cueTime();
  renderIntro();
  films.forEach(f=>paintFilm(f,t));
  const v=span(.85,2.95,8.87,9.97,t);
@@ -1845,18 +1911,18 @@ function render(){
  show('opening',v);
  id('wash').style.opacity=state.ready?1:t<10?1:t>42?.85:.53;
  const credit=id('credit');
- const label=state.ready||t<0?'AI 재현 · databrew':
- t<10?'한강 · 85 Trol / Pexels':t<15?'웨이퍼 · AI 재현 / databrew':
- t>=21&&t<25?'항만 · Glenn Langhorst / Pexels':
- t>=42&&t<50?'서울 · ONE LEE / Pexels':
- t>=82&&t<90?'도쿄 · Edgar C / Pexels':
- (t>=101&&t<107||t>=140)?'시부야 · Sheraz Khan / Pexels':'';
- once(credit,state.t<180?label:state.t<316?extendedCredit(state.t):sixCredit(state.t));
+ const label=state.ready||t<0?(state.t<1?'사진 서울시':state.t<44/30?'사진 국가기록원·서울기록원':'영상 정인혜·권다빈'):
+ t<10?'한강 · 85 Trol / Pexels':t<15.35?'웨이퍼 · AI 재현 / databrew':
+ t>=20.48&&t<25.35?'항만 · Glenn Langhorst / Pexels':
+ t>=41.48&&t<50.35?'서울 · ONE LEE / Pexels':
+ t>=81.48&&t<=91?'도쿄 · Edgar C / Pexels':
+ (t>=100.48&&t<107.35||t>=139.48)?'시부야 · Sheraz Khan / Pexels':'';
+ once(credit,at<180?label:at<316?extendedCredit(at):sixCredit(at));
  renderTrade(t);renderFx(t);renderWorld(t);
  show('question',span(42.65,43.86,48.7,49.75,t));
  show('japan',span(83.45,84.86,89.36,90.05,t));
- jpRender(state.t);renderFour(state.t);renderFive(state.t);renderSix(state.t);
-  const at=state.t;
+ jpRender(at);renderFour(at);renderFive(at);renderSix(at);
+ show('sCredits',ramp(443.44,444.24,state.t));
   stage.classList.toggle('late-paper',(at>=185.98&&at<196.95)||(at>=244.37&&at<251.66)||(at>=283&&at<289.1)||(at>=306.93&&at<316.32)||(at>=341.12&&at<350.88)||(at>=358&&at<369));
  const pc=state.t/lengthSec*100;
  seek.value=state.t;timeline.style.setProperty('--p',pc+'%');once(id('clock'),clock(state.t));
@@ -1884,10 +1950,13 @@ function play(){
  if(state.t>=lengthSec-.005){state.t=0;state.rate=null;state.choice=null;state.years={};jpReset();resetFour();resetFive();resetSix()}
  state.ready=false;state.paused=false;state.play=true;state.finished=false;lastPointer=now();
  clearWaiting();autoEpoch=now()-state.t;resetMaster();
- if(state.t<30)stage.classList.add('cinema');
+ if(state.t<introSec)stage.classList.add('cinema');
  syncButtons();
- if(state.t<30)startIntro();
- musicStart();cancelAnimationFrame(raf);tick();
+ // On phones request sound first. The inline movie is the last play request
+ // in this one user gesture, without an await, timeout, or synthetic click.
+ if(state.t<introSec&&compactMedia){musicStart();startIntro()}
+ else{if(state.t<introSec)startIntro();musicStart()}
+ cancelAnimationFrame(raf);tick();
 }
 function move(t,scroll=true){state.finished=false;
  clearWaiting();
@@ -1917,7 +1986,7 @@ document.addEventListener('fullscreenchange',()=>{let label=document.fullscreenE
 rate.oninput=()=>directRate(+rate.value);
 rate.onpointerdown=()=>{if(state.play)pause(false)};
 $$('[data-rate]').forEach(b=>b.onclick=()=>directRate(+b.dataset.rate));
-id('ticks').innerHTML=chapters.slice(1).map(c=>'<i class="'+(c[0]===30||c[0]===120?'boundary':'')+'" style="left:'+(100*c[0]/lengthSec)+'%"></i>').join('');
+id('ticks').innerHTML=chapters.slice(1).map(c=>'<i class="'+(c[0]===introSec||c[0]===100?'boundary':'')+'" style="left:'+(100*c[0]/lengthSec)+'%"></i>').join('');
 seek.onpointerdown=()=>{if(state.play)pause(false)};
 seek.oninput=()=>move(+seek.value);
 timeline.onpointermove=e=>{
@@ -1929,10 +1998,25 @@ function intervene(){
  if(state.play)pause(false)
 }
 window.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>0&&!e.ctrlKey)intervene()},{passive:true});
-window.addEventListener('touchstart',e=>{if(e.target.closest('a,button,input,dialog,summary'))return;intervene()},{passive:true});
+// A tap and a resize of the iOS browser bars are not requests to scrub.
+// Pause only on a vertical drag. While playing we set scrollY ourselves.
+let swipeStart=null;
+window.addEventListener('touchstart',e=>{
+ const p=e.touches[0];
+ swipeStart=e.touches.length===1&&!e.target.closest('input,dialog,summary,#more-items')?
+   {x:p.clientX,y:p.clientY}:null;
+},{passive:true});
+window.addEventListener('touchmove',e=>{
+ if(!swipeStart||e.touches.length!==1)return;
+ const p=e.touches[0],dy=Math.abs(p.clientY-swipeStart.y);
+ if(dy<8||dy<=Math.abs(p.clientX-swipeStart.x))return;
+ swipeStart=null;
+ intervene();
+},{passive:true});
 window.addEventListener('scroll',()=>{
  if(drawer.open||Math.abs(scrollY-expectedY)<=1||state.ready&&scrollY<=0)return;
- if(state.play&&Math.abs(scrollY-expectedY)<8)return;
+ if(state.play&&(compactMedia||Math.abs(scrollY-expectedY)<8))return;
+ if(state.ready&&compactMedia&&scrollY<8)return;
  const first=state.ready;expectedY=scrollY;move(scrollY/extent*lengthSec,false);if(first&&!state.muted){state.muted=true;music.muted=true;syncButtons()}
 },{passive:true});
 window.addEventListener('resize',()=>{cancelAnimationFrame(renderId);renderId=requestAnimationFrame(resize)});
@@ -2105,7 +2189,7 @@ function fourSheet(key){
   return true
  }
  if(key!=='swiss')return false;
- const year=state.t>=225&&state.t<244?ch4Start(state.t):2001;
+ const at=cueTime(),year=at>=225&&at<244?ch4Start(at):2001;
  const d=ch4CH[year-1997],result=ch4Balance(d);
  details.innerHTML=title('스위스의 출발점을 바꾸면')+
   '<p>1995년 처음 5만 달러를 넘고 1997년 다시 밑돌았다. 2001년 저점을 거쳐 2003년 5만 달러를 되찾았다. 복귀한 해 실질 GDP는 전년보다 0.28% 줄었다.</p>'+
@@ -2129,7 +2213,7 @@ function extendedCredit(t){
  if(t>=261&&t<264.5)return '뉴욕증권거래소 · CityXcape / Pexels';
  if(t>=264.5&&t<268)return '싱가포르 마리나베이 · Thet Tun Aung / Pexels';
  if(t>=301)return t<307.4?'한강 · 85 Trol / Pexels':'';
- return '세계은행 WDI · 데이터브루 분석'
+ return '세계은행 WDI · databrew 분석'
 }
 const fRows=countries.filter(c=>c.latestYear-c.first50>=10).map(c=>{
  const rows=c.series.filter(x=>x.year>c.first50&&x.year<=c.first50+10);
@@ -2159,7 +2243,7 @@ for(const [i,c] of fRows.entries()){
   const desc=c.name+'　'+p.year+'년　'+dec(p.value)+'달러';
   el.setAttribute('aria-label',desc+(low?' · 5만 달러 미만':' · 5만 달러 이상'));
   el.className='fCell'+(low?' low':'');el.innerHTML='<i></i>';
-  const pick=()=>{fSelected=c.id+'-'+j; state.years[c.id]=p.year;fDrawYears(state.t)};
+  const pick=()=>{fSelected=c.id+'-'+j; state.years[c.id]=p.year;fDrawYears(cueTime())};
   el.onpointerenter=e=>{if(!state.play&&e.pointerType==='mouse')pick()};
   el.onclick=()=>{if(state.play)pause(false);pick()};
   el.onfocus=()=>{if(!state.play)pick()};
@@ -2230,7 +2314,7 @@ function fDrawTowns(t){
 }
 for(const [i,r] of fDrop.entries()){
  const vote=document.createElement('button');vote.innerHTML=r.name+'<b>−'+dec(r.drop)+'%</b>';
- vote.onclick=()=>{fChoice=r.key;move(296.8)};
+ vote.onclick=()=>{fChoice=r.key;move(276.8)};
  id('fChoices').appendChild(vote);
  const trace=document.createElement('div');trace.className='fTrace';trace.style.color=r.color;
  trace.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><line stroke="currentColor" stroke-width="3.3" vector-effect="non-scaling-stroke" stroke-linecap="round"/></svg><i></i><i></i><div class="fExtra"><b>'+fPrint(r.b-50000,0)+'</b></div><button class="fFrom" data-sheet="margin"><span>'+r.name+'　−'+dec(r.drop)+'%</span>'+int(r.a)+'</button><button class="fTo" data-sheet="margin" aria-label="'+r.name+' 2015년 '+dec(r.b)+'달러">'+int(r.b)+'</button>';
@@ -2317,10 +2401,10 @@ function fiveSheet(key){
  }else if(key==='korea'){
    const n=state.rate??1400,x=won/n,d=x-50000;
    details.innerHTML=title('한국이 5만 달러를 넘는다면')+
-    '<p>정부의 명목 GDP 성장률 전망 등을 적용한 데이터브루의 조건부 계산이다. 정부가 2027년 5만 달러 달성을 공식 전망한 것은 아니다.</p>'+
+    '<p>정부의 명목 GDP 성장률 전망 등을 적용한 databrew의 조건부 계산이다. 정부가 2027년 5만 달러 달성을 공식 전망한 것은 아니다.</p>'+
     '<h3>연평균 1달러 '+int(n)+'원일 때</h3><p>원화 기준 1인당 명목 GNI '+int(won)+'원을 달러로 바꾸면 '+dec(x)+'달러다. 5만 달러보다 '+dec(Math.abs(d))+'달러 '+(d>=0?'높다.':'낮다.')+'</p>'+
     (d>=0?'<p>기준선까지의 폭은 '+dec(100*d/x,3)+'%다. 이 값은 달러 표시 금액이 얼마나 하락하면 5만 달러에 닿는지 나타낸다. 환율의 변동률과는 다르다.</p>'+compareTable(['가정한 하락률','1인당 GNI($)','기준선과 차이($)'],Array.from(new Set([0,.5,1,fLoss])).sort((a,b)=>a-b).map(p=>[dec(p)+'%',dec(x*(1-p/100)),fPrint(x*(1-p/100)-50000)])):'')+
-    '<p>작품의 기본 가정인 1,400원에서 1인당 명목 GNI는 '+dec(won/1400)+'달러다. 1%만 하락해도 '+dec(won/1400*.99)+'달러가 된다.</p>'+sheetButton('calc','성장률과 인구 등 계산 전제')+'<button data-go="59">처음 환율 장면으로</button>';
+    '<p>작품의 기본 가정인 1,400원에서 1인당 명목 GNI는 '+dec(won/1400)+'달러다. 1%만 하락해도 '+dec(won/1400*.99)+'달러가 된다.</p>'+sheetButton('calc','성장률과 인구 등 계산 전제')+'<button data-go="39">처음 환율 장면으로</button>';
  }else return false;
  return true
 }
@@ -2333,7 +2417,7 @@ function sixCredit(t){
  if(t>=358&&t<369)return '국회예산정책처 · 2020년 불변 구매력평가 기준';
  if(t>=369&&t<389)return '세계은행 WDI · 경제활동인구조사';
  if(t>=389&&t<397)return '세계은행 WDI　|　항만 · Glenn Langhorst / Pexels';
- if(t>=397&&t<430)return t<407?'데이터브루 조건부 추산 · 정부 공식 전망 아님':'데이터브루 가정 실험 · 예측 아님';
+ if(t>=397&&t<430)return t<407?'databrew 조건부 추산 · 정부 공식 전망 아님':'databrew 가정 실험 · 예측 아님';
  return (dSix.footage.find(x=>t>=x.start&&t<x.end)?.credit||lastItem(dSix.footage).credit)
 }
 
@@ -2531,17 +2615,17 @@ function sixSheet(key){
   '<p>GDP에 이 차액을 더하면 GNI가 된다. 수출과 수입의 차액과는 구분한다. 이 소득도 해마다 달라진다.</p>'+
   src(links([['https://data.worldbank.org/indicator/NY.GNP.MKTP.CN?locations=KR','세계은행 · 원화 GNI'],['https://data.worldbank.org/indicator/NY.GDP.MKTP.CN?locations=KR','원화 GDP']]))+go('conditions','2027년 이후의 실험');
  }else if(key==='conditions'){
-  out=title('환율이 오르는 해가 달라지면')+'<p>2027년은 정부의 명목 GDP 성장률 전망 등을 활용한 데이터브루의 조건부 추산이다. 5만 달러 달성은 정부의 공식 전망이 아니다. 이후 2년은 시점의 차이를 보기 위한 가정이다.</p>'+
+  out=title('환율이 오르는 해가 달라지면')+'<p>2027년은 정부의 명목 GDP 성장률 전망 등을 활용한 databrew의 조건부 추산이다. 5만 달러 달성은 정부의 공식 전망이 아니다. 이후 2년은 시점의 차이를 보기 위한 가정이다.</p>'+
    go('calc','2027년 원화 소득의 출발점')+'<h3>2028·2029년의 가정</h3><div class="sAdvanced">'+
    [['real','연 실질 GDP 성장률',-3,7,.1],['prices','연 GDP 디플레이터 상승률',-2,6,.1],['pop','연 총인구 증감률',-2,2,.1],['nfi','국외순수취본원소득 / 명목 GDP',-3,5,.00001],['shock','일회성 원·달러 환율 상승폭',0,15,.1]].map(([k,n,min,max,step])=>'<label for="extra-'+k+'">'+n+'<output>'+sFixed(state.six[k],k==='nfi'?3:1)+'%</output></label><input id="extra-'+k+'" data-extra="'+k+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+state.six[k]+'">').join('')+
    '</div><div id="sReadout">'+sixTable()+'</div><p>원화 1인당 명목 GDP는 전년 값에 (1 + 실질 성장률) × (1 + GDP 디플레이터 상승률) ÷ (1 + 인구 증감률)을 곱했다. 여기에 (1 + 해당 연도 국외순수취본원소득의 GDP 대비 비율)을 한 번 곱하고 연평균 원·달러 환율로 나눴다. 모든 비율은 소수로 변환한다.</p>'+
    '<p>국외소득 비율의 기본값은 2027년에 적용한 5년 평균이다. 이 비율을 매년 성장률에 더하지 않는다. 환율은 지정한 해에만 오르고 그 밖의 해에는 전년과 같다. 환율이 생산·물가 등에 미치는 파급은 제외했다.</p>'+
-   '<p>기준선과의 차이는 1인당 명목 GNI에서 5만 달러를 뺀 값이다. 하락 여력은 이 차이를 출발 금액으로 나눈 비율이다. 국가의 위기 대응력이나 향후 하락 확률을 뜻하지 않는다.</p><button data-go="424">두 경로를 한 화면에서 보기</button>'+go('six','6장 자료와 가정');
+   '<p>기준선과의 차이는 1인당 명목 GNI에서 5만 달러를 뺀 값이다. 하락 여력은 이 차이를 출발 금액으로 나눈 비율이다. 국가의 위기 대응력이나 향후 하락 확률을 뜻하지 않는다.</p><button data-go="404">두 경로를 한 화면에서 보기</button>'+go('six','6장 자료와 가정');
  }else if(key==='credits7'){
-   out=title('영상과 소리')+
+   out=title('영상과 소리')+productionInfo+
    '<p>1인당 GNI는 나라 전체의 소득을 인구로 나눈 평균이다. 골목에 등장하는 한 사람의 실제 소득은 이 수치로 알 수 없다.</p><h3>6·7장 화면과 소리</h3>'+
    src([...new Set(dSix.footage.filter(f=>f.url).map(f=>sLink(f.url,f.credit)))].join('<br>'))+
-   '<p>처마는 촬영 장소를 특정하지 않은 자료화면이다. 깨진 기와와 웨이퍼는 데이터브루의 AI 재현이다. 오리지널 음악을 이어 편집했고 마지막 골목의 생활음은 Sound로 재구성했다.</p>';
+   '<p>처마는 촬영 장소를 특정하지 않은 자료화면이다. 깨진 기와와 웨이퍼는 databrew의 AI 재현이다. 본편은 Sound 오리지널 음악을 이어 편집했고 마지막 골목의 생활음은 Sound로 재구성했다.</p>';
  }else return false;
  details.innerHTML=out;
  $$('[data-extra]').forEach(el=>el.oninput=()=>{
@@ -2556,30 +2640,23 @@ function sixSheet(key){
 initIntro();jpInit();resize();syncButtons();
 films.forEach(({video,el})=>video.addEventListener('loadedmetadata',()=>{if(+el.style.opacity>0)render()}));
 
-// Keep the native movie link functional until the whole interactive player is ready.
-const beginLink=id('begin');
+// Keep a real MP4 link on partial loads and when initialization fails. Once
+// ready, let the browser dispatch exactly one native button activation.
+const beginLink=id('begin'),startButton=document.createElement('button');
+startButton.type='button';
+startButton.id='begin';
+startButton.setAttribute('aria-label',beginLink.getAttribute('aria-label'));
+startButton.innerHTML=beginLink.innerHTML;
 function beginFilm(event){
- if(event.defaultPrevented||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
- if(!state.ready){event.preventDefault();return}
+ if(!state.ready||state.play)return;
  try {
    play();
-   if(state.play&&!body.classList.contains('ready'))event.preventDefault();
  } catch(error) {
    console.error(error);
    location.assign(beginLink.href);
  }
 }
-let firstTouch=null;
-beginLink.addEventListener('touchstart',e=>{
- firstTouch=e.touches.length===1?e.touches[0]:null;
-},{passive:true});
-beginLink.addEventListener('touchcancel',()=>{firstTouch=null},{passive:true});
-beginLink.addEventListener('touchend',e=>{
- const start=firstTouch,end=e.changedTouches[0];
- firstTouch=null;
- if(!e.cancelable||!start||!end||end.identifier!==start.identifier||e.touches.length)return;
- if(Math.hypot(start.clientX-end.clientX,start.clientY-end.clientY)<12)beginFilm(e);
-},{passive:false});
-beginLink.addEventListener('click',beginFilm);
+startButton.addEventListener('click',beginFilm);
+beginLink.replaceWith(startButton);
 
-</script><noscript><p>5만 달러의 자격 · <a href="https://github.com/raspos/road-to-50k/releases/download/brewmentary-003-0748/BREWMENTARY-003-0748.mp4">전체 영상 내려받기</a>　<a href="./analysis.html">심화 분석 읽기</a></p></noscript></body></html>
+</script><noscript><p>5만 달러의 자격 · <a href="./watch-0728.mp4" download="BREWMENTARY-003-0728.mp4">전체 영상 내려받기</a>　<a href="./analysis.html">심화 분석 읽기</a></p></noscript></body></html>

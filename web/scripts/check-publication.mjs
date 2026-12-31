@@ -5,19 +5,27 @@ const dist = new URL("../dist/", import.meta.url);
 const read = name => readFile(new URL(name, dist), "utf8");
 const film = await read("index.html");
 assert.ok(film.includes("5만 달러의 자격"));
-assert.ok(film.includes("const lengthSec=468;"));
+assert.ok(film.includes("const introSec=10;"));
+assert.ok(film.includes("const lengthSec=448;"));
 assert.ok(film.includes("우리는 이 소득을 지켜낼 힘을 갖췄을까."));
 assert.ok(film.includes('id="sExperiment"'));
 assert.ok(film.includes('id="sEnding"'));
-assert.ok(film.includes("BREWMENTARY-003-0748.mp4"));
+assert.ok(film.includes('id="sCredits"'));
+assert.match(film, /<section id="front">\s*<div id="seriesMark"><img src="(?:\.\/|\/)?media\/brewmentary-0728\.png"/);
+
+assert.ok(film.includes('<dt>기획·제작</dt><dd>김원</dd>'));
+assert.ok(film.includes('<dt>영상</dt><dd>정인혜·권다빈</dd>'));
+assert.ok(film.includes("BREWMENTARY-003-0728.mp4"));
+assert.doesNotMatch(film, /alleyBrand|watch-0748|한강의 불꽃과 타이틀/);
 assert.doesNotMatch(film,/시사용|시사본|비공개|noindex|data-endline|마지막 문구 비교|5만 달러, 그 이후/);
 assert.equal((film.match(/<video\s[^>]*\bsrc="[^"]+\.mp4"/g) ?? []).length, 21);
 const media = new Set(Array.from(film.matchAll(/(?:\.\/|\/)?media\/[\w.-]+\.(?:mp4|m4a|jpg|woff2)\b/g), m=>m[0].replace(/^\.?\//,"")));
 assert.equal(media.size, 40);
 const { stat, readdir } = await import("node:fs/promises");
+assert.ok((await stat(new URL("media/brewmentary-0728.png",dist))).size>0);
 // The landing control must still open the complete film if app startup fails.
-assert.match(film, /<a id="begin" href="(?:\.\/|\/)?watch-0748\.mp4"/);
-const movie = new URL('watch-0748.mp4', dist);
+assert.match(film, /<a id="begin" href="(?:\.\/|\/)?watch-0728\.mp4"/);
+const movie = new URL('watch-0728.mp4', dist);
 assert.ok((await stat(movie)).size > 0);
 const { open } = await import("node:fs/promises");
 const file = await open(movie);
@@ -27,7 +35,7 @@ try {
   assert.ok(header.includes("ftyp") && header.includes("moov"), "Use a fast-start MP4");
 } finally { await file.close(); }
 for (const file of media) assert.ok((await stat(new URL(file, dist))).size > 0, file);
-assert.match(film, /poster="(?:\.\/|\/)?media\/intro-start\.jpg"/);
+assert.match(film, /poster="(?:\.\/|\/)?media\/intro-start-0728\.jpg"/);
 assert.doesNotMatch(film, /<img\s[^>]*\ssrc="media\/[^"]+\.jpg"/);
 for (const src of media) {
   if (!/\.(mp4|m4a)$/.test(src)) continue;
