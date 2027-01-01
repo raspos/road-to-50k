@@ -40,19 +40,6 @@ export interface HeroData {
       total_sovereign_1m: number;
     };
   };
-  bok_ecos_comparison: {
-    source: string;
-    reference_note: string;
-    collected_at: string;
-    series: Record<
-      string,
-      {
-        gni_per_capita_usd_bok: number;
-        gni_krw_billion: number;
-        fx_krw_usd: number;
-      }
-    >;
-  };
 }
 
 export interface Post50kDrop {
@@ -122,20 +109,7 @@ export interface DnaIndicatorMeta {
 
 export interface DnaExhibitionIndustry {
   name: string;
-  metric_label: string;
   companies: string;
-}
-
-export interface DnaExhibitionSectorBar {
-  label: string;
-  value: number;
-  highlight?: boolean;
-}
-
-export interface DnaExhibitionShiftItem {
-  label: string;
-  past: number;
-  curr: number;
 }
 
 export interface DnaExhibitionCountry {
@@ -144,21 +118,7 @@ export interface DnaExhibitionCountry {
   epithet_ko: string;
   headline_ko: string;
   photo: string;
-  gni_vs_gdp_note: string;
   core_industries: DnaExhibitionIndustry[];
-  sector_chart: {
-    title: string;
-    unit: string;
-    bars: DnaExhibitionSectorBar[];
-  };
-  structure_shift: {
-    title: string;
-    unit: string;
-    past_year: number;
-    curr_year: number;
-    items: DnaExhibitionShiftItem[];
-  };
-  korea_lesson: string;
 }
 
 export interface DnaExhibition {
@@ -302,15 +262,19 @@ export interface SemiconExportEngine {
   latest_month: string;
   latest_month_summary: {
     total_semicon_usd_b: number;
-    total_semicon_yoy_pct: number;
+    total_semicon_yoy_pct: number | null;
     dram_usd_b: number;
-    dram_yoy_pct: number;
+    dram_yoy_pct: number | null;
     mcp_usd_b: number;
-    mcp_yoy_pct: number;
+    mcp_yoy_pct: number | null;
     flash_usd_b: number;
-    flash_yoy_pct: number;
+    flash_yoy_pct: number | null;
     y2025_annual_usd_b: number;
     y2026_ytd_9m_usd_b: number;
+  };
+  annual_exports: {
+    source: string; url: string; published: string; unit: string;
+    rows: { y: number; chip: number; total: number; pct: number; preliminary: boolean }[];
   };
   annual_series: SemiconAnnualRow[];
   monthly_supercycle: SemiconMonthlyRow[];

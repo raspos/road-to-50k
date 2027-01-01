@@ -738,9 +738,9 @@ body.ready #stage #front:before{display:block;background:radial-gradient(ellipse
 <section id="trade" class="layer">
  <div id="strips"><div class="tag">한국 반도체 수출액 <button class="icon" data-sheet="trade" aria-label="반도체 수출 집계 보기"><svg><use href="#i-info"/></svg></button></div>
  <button class="strip" data-sheet="annual"><span>2025년 한 해</span><b>1,734<small>억 달러</small></b><i></i></button>
- <button class="strip hot" data-sheet="nine"><span>2026년 1~9월</span><b>3,403<small>억 달러</small></b><i></i></button>
- <h2>아홉 달 만에 전년 한 해의 두 배에 육박했다.</h2>
- <p class="caption">산업통상부 · 기간별 누계</p></div>
+ <button class="strip hot" data-sheet="annual26"><span>2026년 한 해</span><b>5,342<small>억 달러</small></b><i></i></button>
+ <h2>반도체 수출이 전년의 3.08배로 늘었다.</h2>
+ <p class="caption">산업통상부 · 2026년 연간 잠정치</p></div>
 </section>
 <div id="scan"></div>
 <section class="layer" id="fx">
@@ -750,8 +750,8 @@ body.ready #stage #front:before{display:block;background:radial-gradient(ellipse
  <div id="fxControls">
  <h2 id="fxSentence"></h2>
  <div class="dial"><div id="rateLabel"><label for="rate">연평균 1달러</label><output id="rateVal" for="rate"></output></div>
- <input id="rate" class="range" min="1350" max="1450" step="1" value="1400" type="range" aria-label="연평균 원 달러 환율">
- <div id="presets"><button data-rate="1350">1,350원</button><button data-rate="1400">1,400원</button><button data-rate="1450">1,450원</button></div></div>
+ <input id="rate" class="range" min="1300" max="1550" step="0.1" value="1400" type="range" aria-label="연평균 원 달러 환율">
+ <div id="presets"><button data-rate="1320">1,320원</button><button data-rate="1400">1,400원</button><button data-rate="1450">1,450원</button></div></div>
  </div>
 </section>
 <section class="layer words" id="question"><h2><span>다른 나라들도 이렇게</span>5만 달러 아래로 떨어졌을까?</h2></section>
@@ -901,7 +901,7 @@ body.ready #stage #front:before{display:block;background:radial-gradient(ellipse
  </div>
  <div id="fExperiment" hidden>
     <label for="fReduce">달러 기준 하락률　<output id="fPercent"></output></label>
-    <input id="fReduce" class="range" type="range" step="0.01" min="0" max="2" value="0">
+    <input id="fReduce" class="range" type="range" step="0.01" min="0" max="8" value="0">
     <button id="fReset" type="button">1,400원 기준으로</button>
  </div>
  <div id="fSix">6장　대한민국의 자격</div>
@@ -916,11 +916,11 @@ body.ready #stage #front:before{display:block;background:radial-gradient(ellipse
  <div class="sPlot" id="sHistory"></div><h2 class="sBottom" id="sHistoryText"></h2>
 </section>
 <section class="layer f5 sixth sPaper" id="sChip">
- <div class="fKicker"><span>한국　상품수출액 중 반도체 비중</span><button data-sheet="chips6">각 연도 1~9월 누계</button></div>
+ <div class="fKicker"><span>한국　상품수출액 중 반도체 비중</span><button data-sheet="chips6">연간 기준 · 2026년 잠정</button></div>
  <div class="sPair">
  <div class="sExport"><div>2025년 <strong></strong></div><div class="sBar"></div></div>
  <div class="sExport"><div>2026년 <strong></strong></div><div class="sBar"></div></div>
- </div><h2 class="sBottom">수출액 100달러 중 42달러가 반도체였다.</h2>
+ </div><h2 class="sBottom">수출액 100달러 중 약 45달러가 반도체였다.</h2>
 </section>
 <section class="layer f5 sixth sPaper" id="sOutput">
  <div class="fKicker"><span>한국　2023년 취업자당 부가가치</span><button data-sheet="output6">산업별 OECD 평균 = 100</button></div>
@@ -943,7 +943,7 @@ body.ready #stage #front:before{display:block;background:radial-gradient(ellipse
  <div id="sGrowth"></div><div id="sChart"></div>
  <h2 class="sBottom" id="sResult"></h2>
  <div id="sInputs">
-  <label>2027년 환율 <output for="xFx"></output><input type="range" class="range" id="xFx" min="1300" max="1550" step="1"></label>
+  <label>2027년 환율 <output for="xFx"></output><input type="range" class="range" id="xFx" min="1300" max="1550" step="0.1"></label>
   <label>연 실질 GDP 성장률 <output for="xReal"></output><input type="range" class="range" id="xReal" min="-3" max="7" step=".1"></label>
   <label>환율 상승폭 <output for="xShock"></output><input type="range" class="range" id="xShock" min="0" max="15" step=".1"></label>
   <div><button id="xReset">초기화</button><button data-sheet="conditions">물가·인구 등 가정</button></div>
@@ -995,9 +995,10 @@ body.ready #stage #front:before{display:block;background:radial-gradient(ellipse
 <audio id="music" data-src="media/score-0728.m4a" preload="none"></audio>
 <script>
 'use strict';
-const DATA={"o":{"country":"KOR","asOf":"2026-12-25","kind":"conditional","unit":"1인당 명목 미 달러, 연평균 원/달러","note":"정부의 명목 GDP 성장률 전망을 적용한 조건부 추산입니다. 두 환율은 각각 1인당 5만 달러가 되는 경계값입니다. 정부가 발표한 환율이나 GNI 전망치는 아닙니다.","first30":2014,"gni2014":30809,"lastActual":2025,"gni2025":36958,"gdpKrw2025":2676674800000000,"growth2026":23.8,"growth2027":8.7,"population2026":51846054,"population2027":51875174,"fx2026":1432.47,"fx2026Through":"2026-12-21","fx2026Basis":"기사의 오후 3시 30분 종가 평균을 연간 환율로 가정","fx2026CrossCheck":{"source":"한국은행 ECOS 731Y003 · 0000003","through":"2026-12-21","rows":244,"meanOfReportedObservations":1431.2684426229505,"gdpPerCapita":44656,"gniPerCapita":45243,"note":"조회된 일별 관측값의 단순평균입니다. 기사와의 차이는 원인을 확인하지 못했습니다. 2027년 기준환율 계산에는 2026년 환율이 들어가지 않습니다."},"premiumYears":[2021,2022,2023,2024,2025],"premiumPct":1.31473992564782,"premiumMethod":"한국의 각 연도 원화 명목 (GNI ÷ GDP − 1) × 100의 산술평균","gdp2026":44619,"gni2026":45205,"gni2027":50000,"gni2027Basis":"연평균 환율을 gniFxExact로 두었을 때 도달하는 목표값","gdpFx":1388.7,"gniFx":1407,"gdpFxExact":1388.7249181694506,"gniFxExact":1406.9830391260443,"sources":[{"label":"재정경제부 · 2027년 경제정책방향 상세브리핑, 2026.12.22","url":"https://www.korea.kr/briefing/policyBriefingView.do?newsId=156794974"},{"label":"국가데이터처 KOSIS · 전국 장래인구추계","url":"https://kosis.kr/visual/nsportalStats/detailContents.do?listId=A&statJipyoId=3640&vStatJipyoId=5072"},{"label":"한국은행 ECOS · 연간 국민계정 200Y101, 일별 원/달러 환율 731Y003","url":"https://ecos.bok.or.kr/"},{"label":"세계은행 WDI · 한국 명목 GDP, 원화","url":"https://data.worldbank.org/indicator/NY.GDP.MKTP.CN?locations=KR"},{"label":"세계은행 WDI · 한국 명목 GNI, 원화","url":"https://data.worldbank.org/indicator/NY.GNP.MKTP.CN?locations=KR"},{"label":"연합뉴스 · 2026년 12월 21일까지의 평균 환율과 GDP 계산, 2026.12.23","url":"https://www.hankyung.com/article/202612236566Y"}]},"countries":[{"id":"CHE","name":"스위스","first50":1995,"entry":51977.09,"firstExit":1997,"lowYear":2001,"low":41631.38,"reentry":2003,"latestYear":2025,"latest":110628.71,"consecutiveYears":23,"series":[{"year":1993,"value":40688.39},{"year":1994,"value":44318.12},{"year":1995,"value":51977.09},{"year":1996,"value":50020.44},{"year":1997,"value":43900.38},{"year":1998,"value":45129.43},{"year":1999,"value":44487.52},{"year":2000,"value":41784.75},{"year":2001,"value":41631.38},{"year":2002,"value":44158.89},{"year":2003,"value":53072.97},{"year":2004,"value":58619.16},{"year":2005,"value":61620.89},{"year":2006,"value":64122.21},{"year":2007,"value":66350.15},{"year":2008,"value":70266.3},{"year":2009,"value":73834.59},{"year":2010,"value":81974.25},{"year":2011,"value":92487.63},{"year":2012,"value":88754.44},{"year":2013,"value":90330.28},{"year":2014,"value":90460.45},{"year":2015,"value":85922.34},{"year":2016,"value":82511.43},{"year":2017,"value":82151.53},{"year":2018,"value":84422.05},{"year":2019,"value":82174.84},{"year":2020,"value":84368.5},{"year":2021,"value":93480.68},{"year":2022,"value":94243.24},{"year":2023,"value":100045.77},{"year":2024,"value":104337.69},{"year":2025,"value":110628.71}]},{"id":"DNK","name":"덴마크","first50":2006,"entry":52749.32,"firstExit":null,"lowYear":2015,"low":54731.66,"reentry":null,"latestYear":2025,"latest":80347.65,"consecutiveYears":20,"series":[{"year":2004,"value":46682.21},{"year":2005,"value":49319.15},{"year":2006,"value":52749.32},{"year":2007,"value":58921.21},{"year":2008,"value":65333.99},{"year":2009,"value":58992.61},{"year":2010,"value":59053.92},{"year":2011,"value":63111.95},{"year":2012,"value":59764.96},{"year":2013,"value":63315.14},{"year":2014,"value":64790.81},{"year":2015,"value":54731.66},{"year":2016,"value":55869.43},{"year":2017,"value":58785.81},{"year":2018,"value":63041.06},{"year":2019,"value":61131.37},{"year":2020,"value":62958.46},{"year":2021,"value":72093.59},{"year":2022,"value":69624.19},{"year":2023,"value":69703.26},{"year":2024,"value":74486.5},{"year":2025,"value":80347.65}]},{"id":"IRL","name":"아일랜드","first50":2007,"entry":53080.12,"firstExit":2009,"lowYear":2012,"low":39955.49,"reentry":2016,"latestYear":2025,"latest":88743.17,"consecutiveYears":10,"series":[{"year":2005,"value":44110.25},{"year":2006,"value":47637.5},{"year":2007,"value":53080.12},{"year":2008,"value":53108.65},{"year":2009,"value":43551.87},{"year":2010,"value":40865.73},{"year":2011,"value":42909.51},{"year":2012,"value":39955.49},{"year":2013,"value":44259.74},{"year":2014,"value":48296.93},{"year":2015,"value":49915.42},{"year":2016,"value":52235.45},{"year":2017,"value":56606.92},{"year":2018,"value":61225.5},{"year":2019,"value":61659.12},{"year":2020,"value":63165.78},{"year":2021,"value":74043.74},{"year":2022,"value":71898.97},{"year":2023,"value":79594.88},{"year":2024,"value":84814.99},{"year":2025,"value":88743.17}]},{"id":"NLD","name":"네덜란드","first50":2007,"entry":51461.48,"firstExit":2015,"lowYear":2015,"low":45138.78,"reentry":2018,"latestYear":2025,"latest":71953.72,"consecutiveYears":8,"series":[{"year":2005,"value":41591.22},{"year":2006,"value":44815.83},{"year":2007,"value":51461.48},{"year":2008,"value":55404.75},{"year":2009,"value":51290.17},{"year":2010,"value":51065.97},{"year":2011,"value":54661.33},{"year":2012,"value":50047.37},{"year":2013,"value":52337.6},{"year":2014,"value":53017.44},{"year":2015,"value":45138.78},{"year":2016,"value":45459.73},{"year":2017,"value":48686.7},{"year":2018,"value":53725.56},{"year":2019,"value":52458.2},{"year":2020,"value":51922.17},{"year":2021,"value":61209.04},{"year":2022,"value":58602.89},{"year":2023,"value":63782.21},{"year":2024,"value":66391.15},{"year":2025,"value":71953.72}]},{"id":"AUS","name":"호주","first50":2010,"entry":50365.55,"firstExit":2016,"lowYear":2016,"low":49121.36,"reentry":2017,"latestYear":2025,"latest":63551.47,"consecutiveYears":9,"series":[{"year":2008,"value":47821.56},{"year":2009,"value":41499.22},{"year":2010,"value":50365.55},{"year":2011,"value":60423.79},{"year":2012,"value":66429.72},{"year":2013,"value":66914.96},{"year":2014,"value":61300.31},{"year":2015,"value":56048.93},{"year":2016,"value":49121.36},{"year":2017,"value":52856.4},{"year":2018,"value":55865.54},{"year":2019,"value":53510.84},{"year":2020,"value":51012.73},{"year":2021,"value":60209.32},{"year":2022,"value":62817.68},{"year":2023,"value":62384.81},{"year":2024,"value":62556.69},{"year":2025,"value":63551.47}]},{"id":"USA","name":"미국","first50":2011,"entry":50865.78,"firstExit":null,"lowYear":2012,"low":52937.42,"reentry":null,"latestYear":2025,"latest":89887.28,"consecutiveYears":15,"series":[{"year":2009,"value":47059.75},{"year":2010,"value":49082.83},{"year":2011,"value":50865.78},{"year":2012,"value":52937.42},{"year":2013,"value":54118.36},{"year":2014,"value":56331.44},{"year":2015,"value":57822.45},{"year":2016,"value":58526.82},{"year":2017,"value":60736.76},{"year":2018,"value":63566.22},{"year":2019,"value":65908.87},{"year":2020,"value":64739.78},{"year":2021,"value":71781.53},{"year":2022,"value":78465.06},{"year":2023,"value":81873.52},{"year":2024,"value":85273.88},{"year":2025,"value":89887.28}]},{"id":"JPN","name":"일본","first50":2011,"entry":50540.45,"firstExit":2013,"lowYear":2024,"low":35854.22,"reentry":null,"latestYear":2025,"latest":38305.12,"consecutiveYears":0,"series":[{"year":2009,"value":42716.85},{"year":2010,"value":46576.41},{"year":2011,"value":50540.45},{"year":2012,"value":50984.05},{"year":2013,"value":42776.28},{"year":2014,"value":40603.28},{"year":2015,"value":37039.97},{"year":2016,"value":41585.28},{"year":2017,"value":41116.77},{"year":2018,"value":42166.14},{"year":2019,"value":43008.34},{"year":2020,"value":42567.52},{"year":2021,"value":43494.28},{"year":2022,"value":37650.94},{"year":2023,"value":37240.84},{"year":2024,"value":35854.22},{"year":2025,"value":38305.12}]},{"id":"SGP","name":"싱가포르","first50":2011,"entry":52039.67,"firstExit":null,"lowYear":2015,"low":51848.75,"reentry":null,"latestYear":2025,"latest":82117.99,"consecutiveYears":15,"series":[{"year":2009,"value":36907.69},{"year":2010,"value":46726.31},{"year":2011,"value":52039.67},{"year":2012,"value":53077.48},{"year":2013,"value":53899.04},{"year":2014,"value":55562.34},{"year":2015,"value":51848.75},{"year":2016,"value":53823.34},{"year":2017,"value":57454.15},{"year":2018,"value":58634.64},{"year":2019,"value":58111.31},{"year":2020,"value":54115.09},{"year":2021,"value":68666.93},{"year":2022,"value":73558.41},{"year":2023,"value":69614.77},{"year":2024,"value":78455.68},{"year":2025,"value":82117.99}]},{"id":"CAN","name":"캐나다","first50":2011,"entry":51237.44,"firstExit":2015,"lowYear":2016,"low":41797.13,"reentry":2021,"latestYear":2025,"latest":55013.74,"consecutiveYears":5,"series":[{"year":2009,"value":40171.08},{"year":2010,"value":46620.73},{"year":2011,"value":51237.44},{"year":2012,"value":51735.64},{"year":2013,"value":51836.36},{"year":2014,"value":50137.41},{"year":2015,"value":42926.34},{"year":2016,"value":41797.13},{"year":2017,"value":44555.7},{"year":2018,"value":45747.96},{"year":2019,"value":45800.5},{"year":2020,"value":43222.38},{"year":2021,"value":52400.57},{"year":2022,"value":55681.55},{"year":2023,"value":53994.25},{"year":2024,"value":54154.42},{"year":2025,"value":55013.74}]},{"id":"DEU","name":"독일","first50":2018,"entry":50840.21,"firstExit":2019,"lowYear":2020,"low":48598.95,"reentry":2021,"latestYear":2025,"latest":62661.81,"consecutiveYears":5,"series":[{"year":2016,"value":44181.18},{"year":2017,"value":46712.08},{"year":2018,"value":50840.21},{"year":2019,"value":49420.28},{"year":2020,"value":48598.95},{"year":2021,"value":54099.73},{"year":2022,"value":52016.1},{"year":2023,"value":56551.15},{"year":2024,"value":58036.48},{"year":2025,"value":62661.81}]},{"id":"GBR","name":"영국","first50":2024,"entry":52750.22,"firstExit":null,"lowYear":2025,"low":57009.71,"reentry":null,"latestYear":2025,"latest":57009.71,"consecutiveYears":2,"series":[{"year":2022,"value":47238.27},{"year":2023,"value":49635.19},{"year":2024,"value":52750.22},{"year":2025,"value":57009.71}]}],"trade":[1734,3403]};
+const DATA={"o":{"country":"KOR","asOf":"2027-01-01","kind":"conditional","unit":"1인당 명목 미 달러, 연평균 원/달러","note":"정부의 명목 GDP 성장률 전망을 적용한 조건부 추산입니다. 두 환율은 각각 1인당 5만 달러가 되는 경계값입니다. 정부가 발표한 환율이나 GNI 전망치는 아닙니다.","first30":2014,"gni2014":30809,"lastActual":2025,"gni2025":36958,"gdpKrw2025":2676674800000000,"growth2026":23.8,"growth2027":8.7,"population2026":51846054,"population2027":51875174,"fx2026":1428.1833333333334,"fx2026Through":"2026-12-31","fx2026Basis":"한국은행 ECOS 731Y003 · 0000003 오후 3시 30분 종가 252건의 단순평균","fx2026CrossCheck":{"source":"한국은행 ECOS 731Y003 · 0000003","through":"2026-12-31","rows":252,"meanOfReportedObservations":1428.1833333333334,"gdpPerCapita":44752,"gniPerCapita":45341,"note":"연평균 산출에 2026년 일별 오후 3시 30분 종가를 사용했다. 2027년 조건부 추산에는 사용하지 않았다."},"premiumYears":[2021,2022,2023,2024,2025],"premiumPct":1.31473992564782,"premiumMethod":"한국의 각 연도 원화 명목 (GNI ÷ GDP − 1) × 100의 산술평균","gdp2026":44752,"gni2026":45341,"gni2027":50000,"gni2027Basis":"연평균 환율을 gniFxExact로 두었을 때 도달하는 목표값","gdpFx":1388.7,"gniFx":1407,"gdpFxExact":1388.7249181694506,"gniFxExact":1406.9830391260443,"sources":[{"label":"재정경제부 · 2027년 경제정책방향 상세브리핑, 2026.12.22","url":"https://www.korea.kr/briefing/policyBriefingView.do?newsId=156794974"},{"label":"국가데이터처 KOSIS · 전국 장래인구추계","url":"https://kosis.kr/visual/nsportalStats/detailContents.do?listId=A&statJipyoId=3640&vStatJipyoId=5072"},{"label":"한국은행 ECOS · 연간 국민계정 200Y101, 일별 원/달러 환율 731Y003","url":"https://ecos.bok.or.kr/"},{"label":"세계은행 WDI · 한국 명목 GDP, 원화","url":"https://data.worldbank.org/indicator/NY.GDP.MKTP.CN?locations=KR"},{"label":"세계은행 WDI · 한국 명목 GNI, 원화","url":"https://data.worldbank.org/indicator/NY.GNP.MKTP.CN?locations=KR"}]},"countries":[{"id":"CHE","name":"스위스","first50":1995,"entry":51977.09,"firstExit":1997,"lowYear":2001,"low":41631.38,"reentry":2003,"latestYear":2025,"latest":110628.71,"consecutiveYears":23,"series":[{"year":1993,"value":40688.39},{"year":1994,"value":44318.12},{"year":1995,"value":51977.09},{"year":1996,"value":50020.44},{"year":1997,"value":43900.38},{"year":1998,"value":45129.43},{"year":1999,"value":44487.52},{"year":2000,"value":41784.75},{"year":2001,"value":41631.38},{"year":2002,"value":44158.89},{"year":2003,"value":53072.97},{"year":2004,"value":58619.16},{"year":2005,"value":61620.89},{"year":2006,"value":64122.21},{"year":2007,"value":66350.15},{"year":2008,"value":70266.3},{"year":2009,"value":73834.59},{"year":2010,"value":81974.25},{"year":2011,"value":92487.63},{"year":2012,"value":88754.44},{"year":2013,"value":90330.28},{"year":2014,"value":90460.45},{"year":2015,"value":85922.34},{"year":2016,"value":82511.43},{"year":2017,"value":82151.53},{"year":2018,"value":84422.05},{"year":2019,"value":82174.84},{"year":2020,"value":84368.5},{"year":2021,"value":93480.68},{"year":2022,"value":94243.24},{"year":2023,"value":100045.77},{"year":2024,"value":104337.69},{"year":2025,"value":110628.71}]},{"id":"DNK","name":"덴마크","first50":2006,"entry":52749.32,"firstExit":null,"lowYear":2015,"low":54731.66,"reentry":null,"latestYear":2025,"latest":80347.65,"consecutiveYears":20,"series":[{"year":2004,"value":46682.21},{"year":2005,"value":49319.15},{"year":2006,"value":52749.32},{"year":2007,"value":58921.21},{"year":2008,"value":65333.99},{"year":2009,"value":58992.61},{"year":2010,"value":59053.92},{"year":2011,"value":63111.95},{"year":2012,"value":59764.96},{"year":2013,"value":63315.14},{"year":2014,"value":64790.81},{"year":2015,"value":54731.66},{"year":2016,"value":55869.43},{"year":2017,"value":58785.81},{"year":2018,"value":63041.06},{"year":2019,"value":61131.37},{"year":2020,"value":62958.46},{"year":2021,"value":72093.59},{"year":2022,"value":69624.19},{"year":2023,"value":69703.26},{"year":2024,"value":74486.5},{"year":2025,"value":80347.65}]},{"id":"IRL","name":"아일랜드","first50":2007,"entry":53080.12,"firstExit":2009,"lowYear":2012,"low":39955.49,"reentry":2016,"latestYear":2025,"latest":88743.17,"consecutiveYears":10,"series":[{"year":2005,"value":44110.25},{"year":2006,"value":47637.5},{"year":2007,"value":53080.12},{"year":2008,"value":53108.65},{"year":2009,"value":43551.87},{"year":2010,"value":40865.73},{"year":2011,"value":42909.51},{"year":2012,"value":39955.49},{"year":2013,"value":44259.74},{"year":2014,"value":48296.93},{"year":2015,"value":49915.42},{"year":2016,"value":52235.45},{"year":2017,"value":56606.92},{"year":2018,"value":61225.5},{"year":2019,"value":61659.12},{"year":2020,"value":63165.78},{"year":2021,"value":74043.74},{"year":2022,"value":71898.97},{"year":2023,"value":79594.88},{"year":2024,"value":84814.99},{"year":2025,"value":88743.17}]},{"id":"NLD","name":"네덜란드","first50":2007,"entry":51461.48,"firstExit":2015,"lowYear":2015,"low":45138.78,"reentry":2018,"latestYear":2025,"latest":71953.72,"consecutiveYears":8,"series":[{"year":2005,"value":41591.22},{"year":2006,"value":44815.83},{"year":2007,"value":51461.48},{"year":2008,"value":55404.75},{"year":2009,"value":51290.17},{"year":2010,"value":51065.97},{"year":2011,"value":54661.33},{"year":2012,"value":50047.37},{"year":2013,"value":52337.6},{"year":2014,"value":53017.44},{"year":2015,"value":45138.78},{"year":2016,"value":45459.73},{"year":2017,"value":48686.7},{"year":2018,"value":53725.56},{"year":2019,"value":52458.2},{"year":2020,"value":51922.17},{"year":2021,"value":61209.04},{"year":2022,"value":58602.89},{"year":2023,"value":63782.21},{"year":2024,"value":66391.15},{"year":2025,"value":71953.72}]},{"id":"AUS","name":"호주","first50":2010,"entry":50365.55,"firstExit":2016,"lowYear":2016,"low":49121.36,"reentry":2017,"latestYear":2025,"latest":63551.47,"consecutiveYears":9,"series":[{"year":2008,"value":47821.56},{"year":2009,"value":41499.22},{"year":2010,"value":50365.55},{"year":2011,"value":60423.79},{"year":2012,"value":66429.72},{"year":2013,"value":66914.96},{"year":2014,"value":61300.31},{"year":2015,"value":56048.93},{"year":2016,"value":49121.36},{"year":2017,"value":52856.4},{"year":2018,"value":55865.54},{"year":2019,"value":53510.84},{"year":2020,"value":51012.73},{"year":2021,"value":60209.32},{"year":2022,"value":62817.68},{"year":2023,"value":62384.81},{"year":2024,"value":62556.69},{"year":2025,"value":63551.47}]},{"id":"USA","name":"미국","first50":2011,"entry":50865.78,"firstExit":null,"lowYear":2012,"low":52937.42,"reentry":null,"latestYear":2025,"latest":89887.28,"consecutiveYears":15,"series":[{"year":2009,"value":47059.75},{"year":2010,"value":49082.83},{"year":2011,"value":50865.78},{"year":2012,"value":52937.42},{"year":2013,"value":54118.36},{"year":2014,"value":56331.44},{"year":2015,"value":57822.45},{"year":2016,"value":58526.82},{"year":2017,"value":60736.76},{"year":2018,"value":63566.22},{"year":2019,"value":65908.87},{"year":2020,"value":64739.78},{"year":2021,"value":71781.53},{"year":2022,"value":78465.06},{"year":2023,"value":81873.52},{"year":2024,"value":85273.88},{"year":2025,"value":89887.28}]},{"id":"JPN","name":"일본","first50":2011,"entry":50540.45,"firstExit":2013,"lowYear":2024,"low":35854.22,"reentry":null,"latestYear":2025,"latest":38305.12,"consecutiveYears":0,"series":[{"year":2009,"value":42716.85},{"year":2010,"value":46576.41},{"year":2011,"value":50540.45},{"year":2012,"value":50984.05},{"year":2013,"value":42776.28},{"year":2014,"value":40603.28},{"year":2015,"value":37039.97},{"year":2016,"value":41585.28},{"year":2017,"value":41116.77},{"year":2018,"value":42166.14},{"year":2019,"value":43008.34},{"year":2020,"value":42567.52},{"year":2021,"value":43494.28},{"year":2022,"value":37650.94},{"year":2023,"value":37240.84},{"year":2024,"value":35854.22},{"year":2025,"value":38305.12}]},{"id":"SGP","name":"싱가포르","first50":2011,"entry":52039.67,"firstExit":null,"lowYear":2015,"low":51848.75,"reentry":null,"latestYear":2025,"latest":82117.99,"consecutiveYears":15,"series":[{"year":2009,"value":36907.69},{"year":2010,"value":46726.31},{"year":2011,"value":52039.67},{"year":2012,"value":53077.48},{"year":2013,"value":53899.04},{"year":2014,"value":55562.34},{"year":2015,"value":51848.75},{"year":2016,"value":53823.34},{"year":2017,"value":57454.15},{"year":2018,"value":58634.64},{"year":2019,"value":58111.31},{"year":2020,"value":54115.09},{"year":2021,"value":68666.93},{"year":2022,"value":73558.41},{"year":2023,"value":69614.77},{"year":2024,"value":78455.68},{"year":2025,"value":82117.99}]},{"id":"CAN","name":"캐나다","first50":2011,"entry":51237.44,"firstExit":2015,"lowYear":2016,"low":41797.13,"reentry":2021,"latestYear":2025,"latest":55013.74,"consecutiveYears":5,"series":[{"year":2009,"value":40171.08},{"year":2010,"value":46620.73},{"year":2011,"value":51237.44},{"year":2012,"value":51735.64},{"year":2013,"value":51836.36},{"year":2014,"value":50137.41},{"year":2015,"value":42926.34},{"year":2016,"value":41797.13},{"year":2017,"value":44555.7},{"year":2018,"value":45747.96},{"year":2019,"value":45800.5},{"year":2020,"value":43222.38},{"year":2021,"value":52400.57},{"year":2022,"value":55681.55},{"year":2023,"value":53994.25},{"year":2024,"value":54154.42},{"year":2025,"value":55013.74}]},{"id":"DEU","name":"독일","first50":2018,"entry":50840.21,"firstExit":2019,"lowYear":2020,"low":48598.95,"reentry":2021,"latestYear":2025,"latest":62661.81,"consecutiveYears":5,"series":[{"year":2016,"value":44181.18},{"year":2017,"value":46712.08},{"year":2018,"value":50840.21},{"year":2019,"value":49420.28},{"year":2020,"value":48598.95},{"year":2021,"value":54099.73},{"year":2022,"value":52016.1},{"year":2023,"value":56551.15},{"year":2024,"value":58036.48},{"year":2025,"value":62661.81}]},{"id":"GBR","name":"영국","first50":2024,"entry":52750.22,"firstExit":null,"lowYear":2025,"low":57009.71,"reentry":null,"latestYear":2025,"latest":57009.71,"consecutiveYears":2,"series":[{"year":2022,"value":47238.27},{"year":2023,"value":49635.19},{"year":2024,"value":52750.22},{"year":2025,"value":57009.71}]}],"exportsAnnual":[{"y":2025,"chip":173410000000,"total":709300000000,"pct":24.4,"preliminary":false},{"y":2026,"chip":534190000000,"total":1193100000000,"pct":44.8,"preliminary":true}]};
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)],id=s=>document.getElementById(s);
-const {o,countries,trade}=DATA;
+const {o,countries,exportsAnnual}=DATA;
+const trade=exportsAnnual.map(row=>row.chip/1e8);
 const lastItem=list=>list[list.length-1];
 const gdp=o.gdpKrw2025*(1+o.growth2026/100)*(1+o.growth2027/100)/o.population2027,won=gdp*(1+o.premiumPct/100);
 const int=n=>Math.round(n).toLocaleString('en-US'),dec=(n,k=2)=>n.toLocaleString('en-US',{minimumFractionDigits:k,maximumFractionDigits:k});
@@ -1049,24 +1050,25 @@ function renderTrade(t){
  $('#strips h2').style.opacity=ramp(17.85,18.6,t)
 }
 const fxSentence=id('fxSentence'),fall=id('fall'),price=$('#price span'),rateVal=id('rateVal');
-const autoRate=t=>Math.round(1400+50*ramp(32,37,t));
+const fxLabel=n=>Number.isInteger(n)?int(n):dec(n,1);
+const autoRate=t=>Math.round(1320+80*ramp(27.5,30.3,t)+50*ramp(32,37,t));
 const currentRate=()=>state.rate??(cueTime()>=301?1400:autoRate(state.t-introSec))
 function renderFx(t){
  const v=span(24.58,25.84,41.48,42.56,t);
  show('fx',v);stage.classList.toggle('fxlight',v>.56);
  if(!v)return;
  const n=currentRate(),value=won/n,below=value<50000,delta=value-50000,precision=state.rate!==null||Math.abs(delta)<1;
- rate.value=n;rate.style.setProperty('--p',(n-1350)+'%');once(rateVal,int(n)+'원');
- rate.setAttribute('aria-valuetext',int(n)+'원, 1인당 명목 국민소득 '+dec(value)+'달러');
+ rate.value=n;rate.style.setProperty('--p',(100*(n-rate.min)/(rate.max-rate.min))+'%');once(rateVal,fxLabel(n)+'원');
+ rate.setAttribute('aria-valuetext',fxLabel(n)+'원, 1인당 명목 국민소득 '+dec(value)+'달러');
  once(price,precision?dec(value):int(value));
  fall.classList.toggle('down',below);
- let h=Math.abs(delta)/2200*(mobile.matches?15:15.5);
+ let h=Math.abs(delta)/4700*(mobile.matches?13:12);
  if(precision&&h>.001&&h<.32)h=.32;
  const base=mobile.matches?44:48;
  fall.style.top=(below?base:base-h)+'%';fall.style.height=h+'%';fall.style.setProperty('--dot',below?'100%':'0%');
  const message=state.rate!==null?
-   (state.play?'원화 기준 국민소득은 그대로다.':'5만 달러보다 '+dec(Math.abs(delta))+'달러 '+(below?'낮다.':'높다.')):
-   t<31.8?'5만 달러를 조금 넘는다.':t<36.35?'환율만 바꿔 보면': '원화 기준 국민소득은 그대로다.';
+   ('5만 달러보다 '+dec(Math.abs(delta))+'달러 '+(below?'낮다.':'높다.')):
+   n===1320?'1,320원이라면 5만 달러를 넘는다.':n===1400?'1,400원이라면 약 '+int(delta)+'달러 높다.':n===1450?'원화 기준 국민소득은 그대로다.':'환율만 바꿔 보면';
  once(fxSentence,message);
  visible(id('fxControls'),ramp(25.57,26.33,t));
  visible(fall,ramp(25.26,26.25,t));
@@ -1139,7 +1141,7 @@ const anchors={
  bok:['한국은행 국민계정','https://www.bok.or.kr/portal/bbs/B0000501/view.do?menuNo=200690&nttId=10098382'],
  gov:['재정경제부 성장률 전망','https://www.korea.kr/briefing/policyBriefingView.do?newsId=156794974'],
  pop:['국가데이터처 장래인구추계','https://kosis.kr/visual/nsportalStats/detailContents.do?listId=A&statJipyoId=3640&vStatJipyoId=5072'],
- chips:['산업통상부 수출 집계','https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172316/view?mno=&pageIndex=1'],
+ chips:['산업통상부 수출 집계','https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172611/view?mno=&pageIndex=1'],
  gni:['세계은행 명목 GNI','https://data.worldbank.org/indicator/NY.GNP.MKTP.CD'],
  people:['총인구','https://data.worldbank.org/indicator/SP.POP.TOTL'],
  data:['연도별 원자료','https://50k.databrew.co.kr/edition/paths.json'],
@@ -1198,19 +1200,22 @@ function openSheet(key,code){
   const fx=currentRate();
   details.innerHTML=title('2027년, 어떤 조건에서 가능할까?')+
   '<p>정부의 성장률 전망 등을 활용한 <b>databrew의 조건부 계산</b>이다. 정부가 5만 달러 달성이나 특정 환율을 공식 전망한 것은 아니다.</p>'+
-  '<h3>연평균 1달러를 '+int(fx)+'원으로 가정하면</h3>'+
+  '<h3>연평균 1달러를 '+fxLabel(fx)+'원으로 가정하면</h3>'+
   compareTable(['2027년 1인당','원화','미 달러'],[['명목 GDP',int(gdp)+'원',dec(gdp/fx)],['명목 GNI',int(won)+'원',dec(won/fx)]])+
   '<p>경계 환율은 약 '+dec(won/50000,3)+'원이다. 1,407원에서는 49,999.40달러로 단 60센트가 부족하다. 반올림하기 전 금액으로 판정한다.</p>'+
+  '<h3>왜 1,400원일까?</h3><p>5만 달러의 경계에 가까운 1,400원을 비교 기준으로 골랐다. 2027년 연평균 환율을 예측한 값은 아니다. 2026년 12월 31일 오후 3시 30분 종가 1,325.9원도 한 해 평균이 그 수준이라고 가정할 때만 비교할 수 있다.</p>'+
+  compareTable(['연평균 가정','1인당 GNI','5만 달러와 차이'],[1320,1325.9,1400,1450].map(v=>[fxLabel(v)+'원',dec(won/v)+'달러',(won/v>=50000?'+':'')+dec(won/v-50000)+'달러']))+
+  '<p class="sub">한국은행 ECOS 731Y003 · 2026년 오후 3시 30분 종가 252개 단순평균 '+dec(o.fx2026)+'원</p>'+
   '<h3>원화 기준 국민총소득은 어떻게 구했나</h3>'+
   '<p>2025년 한국은행의 잠정 1인당 명목 GNI는 36,963달러였다. 2027년 값은 아래 세 단계로 추산했다.</p>'+
   '<p>① 2025년 명목 GDP 2,676.6748조 원에 정부의 2026년과 2027년 명목 성장률 전망 '+o.growth2026+'%, '+o.growth2027+'%를 차례로 적용했다.</p>'+
   '<p>② 국내에서 생산한 부가가치인 GDP에 국외순수취본원소득을 더하면 GNI가 된다. 2021~2025년 연도별 원화 GNI/GDP 비율을 산술평균한 값 '+dec(1+o.premiumPct/100,10)+'를 곱했다.</p>'+
   '<p>③ 2027년 추계인구 '+int(o.population2027)+'명으로 나눈 1인당 명목 GNI는 '+dec(won)+'원이다. 이를 연평균 원/달러 환율로 나눴다.</p>'+
   '<p class="sub">가계·기업·정부를 포함하는 국민계정 지표로 개인 연봉과 다르다. 이 실험에서는 환율이 생산과 국외소득에 미치는 영향은 고정한다.</p>'+links('bok','gov','pop');
- }else if(['annual','nine','trade'].includes(key)){
-  details.innerHTML=title(key==='annual'?'2025년 한 해의 수출액':key==='nine'?'2026년 첫 아홉 달':'반도체 수출의 두 기간')+
-  compareTable(['집계 기간','한국 반도체 수출액'],[['2025년 1~12월','1,734억 달러'],['2026년 1~9월','3,403억 달러']])+
-  '<p>2026년 9월까지의 누계가 전년 한 해의 '+dec(trade[1]/trade[0])+'배에 이르렀다. 기간이 다르므로 전년 동기 대비 증가율로 읽을 수 없다.</p>'+
+ }else if(['annual','annual26','trade'].includes(key)){
+  details.innerHTML=title(key==='annual'?'2025년 한 해의 수출액':key==='annual26'?'2026년 반도체 수출 잠정치':'두 해의 반도체 수출액')+
+  compareTable(['집계 기간','한국 반도체 수출액'],[['2025년 한 해','1,734억 달러'],['2026년 한 해','5,342억 달러']])+
+  '<p>2026년 연간 잠정치는 전년의 '+dec(trade[1]/trade[0])+'배다. 증가율은 208.1%다.</p>'+
   '<p>정부는 성장률 전망을 설명하면서 반도체 가격 상승을 짚었다. 수출 가격이 오르면 같은 물량을 팔아도 명목 수출액은 커진다. 수출액 전체가 국내 부가가치가 되는 것은 아니다. 추산에 수출액을 다시 더하지 않았다.</p>'+links('chips','gov')+sheetButton('calc','국민소득 계산 과정');
  }else if(key==='world'){
   details.innerHTML=title('11개국을 어떻게 비교했나')+
@@ -1252,7 +1257,7 @@ const chapters=[
  [281,'다시 한강으로',282.5],[286,'한국에 남은 여유',293.8],[296,'대한민국의 자격',299],
  [302,'한국이 2만 달러를 넘은 두 해',314],[316,'다시 웨이퍼 앞에서',318.7],
  [321,'반도체와 수출',328.4],[331,'호황이 지나간 뒤',334],[338,'두 산업의 생산성',346],
- [349,'줄어든 인구, 늘어난 취업자',365],[369,'국경을 넘는 소득',374],[377,'249달러의 여유',383],
+ [349,'줄어든 인구, 늘어난 취업자',365],[369,'국경을 넘는 소득',374],[377,'환율에 따른 차이',383],
  [387,'환율이 오르는 해',403.6],[410,'에필로그',411],[428,'두 지붕',429],[434,'골목',438]
 ];
 const films=[['dawn',0,10],['wafer',10,15],['ship',21,25],['street',42,50],['train',82,90],['people',101,107],['after',140,150],["dublin",150,156],["office",167,175],["swiss",187,195],["us",231,234.5],["singapore",234.5,238],["han",271,281],["chip6",306,311],["flow",321,328],["freight",359,367],["morning",400,408],["people7",408,418],["eaves",418,424],["alley7",424,438]].map(([key,a,b])=>{
@@ -1971,7 +1976,7 @@ function startOver(){pause();state.ready=true;state.t=0;state.rate=null;state.ch
 function toggle(){state.play?pause():play()}
 function directRate(n){
  if(state.play)pause(false);
- state.ready=false;state.rate=clamp(Math.round(n),1350,1450);
+ state.ready=false;state.rate=clamp(Math.round(n*10)/10,+rate.min,+rate.max);fLoss=0;
  syncButtons();render()
 }
 id('manual').onclick=inspect;id('play').onclick=toggle;id('restart').onclick=startOver;
@@ -2343,7 +2348,7 @@ function fDrawFall(t){
 id('fReduce').oninput=e=>{fLoss=+e.target.value;render()};
 id('fReset').onclick=()=>{state.rate=1400;fLoss=0;render()};
 function fDrawHome(t){
- const manual=!state.play&&!state.finished,rate=manual?(state.rate??1400):1400,baseline=won/rate;
+ const manual=!state.play&&!state.finished,rate=state.rate??1400,baseline=won/rate;
  const test=manual&&baseline>=50000,loss=test?fLoss:0;
  const value=baseline*(1-loss/100),gap=value-50000,more=gap>=0;
  const showTest=manual&&t>=307.6;
@@ -2352,16 +2357,16 @@ function fDrawHome(t){
  id('fExperiment').hidden=!showTest;
  id('fReduce').hidden=!test;
  $('label[for=fReduce]').hidden=!test;
- id('fReduce').value=loss;id('fReduce').style.setProperty('--p',(loss/2)*100+'%');
+ id('fReduce').value=loss;id('fReduce').style.setProperty('--p',(loss/+id('fReduce').max)*100+'%');
  once(id('fPercent'),dec(loss)+'%');
- once(id('fFX'),'조건부 추산　·　연평균 1달러 '+int(rate)+'원');
+ once(id('fFX'),'조건부 추산　·　연평균 1달러 '+fxLabel(rate)+'원');
  once($('#fHome .fKicker button:first-child'),showTest&&t>=313?'6장　대한민국의 자격　·　2027년 1인당 명목 GNI':'한국　2027년 1인당 명목 GNI');
  const amt=id('fAmount');
- fHtml(amt,(manual&&Math.abs(gap)<1?dec(value):int(value))+'<small>달러</small>');
+ fHtml(amt,(Math.abs(gap)<1?dec(value):int(value))+'<small>달러</small>');
  amt.style.opacity=ramp(306.26,307.27,t);amt.style.transform='translateX(-50%) scale('+(1-.23*p)+')';
  const bar=$('#fHorizon i');
- bar.style.height=Math.abs(gap)/2200*6+'dvh';bar.style.transform='translateX(-50%) scaleY('+(more?1:-1)+')';
- fHtml(id('fBalance'),(more?'선 위에 남은 여유':'5만 달러까지')+' <b>'+(manual?dec(Math.abs(gap)):'약 '+int(Math.abs(gap)))+'</b>달러'+(more?'':' 부족'));
+ bar.style.height=Math.abs(gap)/5200*6+'dvh';bar.style.transform='translateX(-50%) scaleY('+(more?1:-1)+')';
+ fHtml(id('fBalance'),(more?'선 위에 남은 여유':'5만 달러까지')+' <b>'+(manual||Math.abs(gap)<1?dec(Math.abs(gap)):'약 '+int(Math.abs(gap)))+'</b>달러'+(more?'':' 부족'));
  id('fBalance').style.opacity=manual?1:p;
  once(id('fLast'),more?'이만큼의 여유로 충분할까?':loss?'한 번의 하락으로 선 아래에 섰다.':'환율만으로도 결과는 달라진다.');
  id('fLast').style.opacity=manual?1:ramp(310.74,311.94,t);
@@ -2402,18 +2407,18 @@ function fiveSheet(key){
    const n=state.rate??1400,x=won/n,d=x-50000;
    details.innerHTML=title('한국이 5만 달러를 넘는다면')+
     '<p>정부의 명목 GDP 성장률 전망 등을 적용한 databrew의 조건부 계산이다. 정부가 2027년 5만 달러 달성을 공식 전망한 것은 아니다.</p>'+
-    '<h3>연평균 1달러 '+int(n)+'원일 때</h3><p>원화 기준 1인당 명목 GNI '+int(won)+'원을 달러로 바꾸면 '+dec(x)+'달러다. 5만 달러보다 '+dec(Math.abs(d))+'달러 '+(d>=0?'높다.':'낮다.')+'</p>'+
+    '<h3>연평균 1달러 '+fxLabel(n)+'원일 때</h3><p>원화 기준 1인당 명목 GNI '+int(won)+'원을 달러로 바꾸면 '+dec(x)+'달러다. 5만 달러보다 '+dec(Math.abs(d))+'달러 '+(d>=0?'높다.':'낮다.')+'</p>'+
     (d>=0?'<p>기준선까지의 폭은 '+dec(100*d/x,3)+'%다. 이 값은 달러 표시 금액이 얼마나 하락하면 5만 달러에 닿는지 나타낸다. 환율의 변동률과는 다르다.</p>'+compareTable(['가정한 하락률','1인당 GNI($)','기준선과 차이($)'],Array.from(new Set([0,.5,1,fLoss])).sort((a,b)=>a-b).map(p=>[dec(p)+'%',dec(x*(1-p/100)),fPrint(x*(1-p/100)-50000)])):'')+
-    '<p>작품의 기본 가정인 1,400원에서 1인당 명목 GNI는 '+dec(won/1400)+'달러다. 1%만 하락해도 '+dec(won/1400*.99)+'달러가 된다.</p>'+sheetButton('calc','성장률과 인구 등 계산 전제')+'<button data-go="39">처음 환율 장면으로</button>';
+    '<p>예를 들어 5만 달러 경계에 가까운 1,400원에서 1인당 명목 GNI는 '+dec(won/1400)+'달러다. 1%만 하락해도 '+dec(won/1400*.99)+'달러가 된다.</p>'+sheetButton('calc','성장률과 인구 등 계산 전제')+'<button data-go="39">처음 환율 장면으로</button>';
  }else return false;
  return true
 }
 
-const dSix={"history":[{"year":2004,"usd":17102.7},{"year":2005,"usd":20026.2},{"year":2006,"usd":22529.2},{"year":2007,"usd":25019},{"year":2008,"usd":22246.8},{"year":2009,"usd":19915.9},{"year":2010,"usd":24109.9}],"age":[37571156,37543009,37354839,37036120,36739762,36557801,36307699,35902741],"pop":[51585058,51764822,51836239,51769539,51672569,51712619,51751065,51684564],"jobs":[26822000,27123000,26904000,27273000,28089000,28416000,28576000,28769000],"exports9":[{"y":2025,"chip":119679041000,"total":519552000000,"pct":23.03504577020202},{"y":2026,"chip":340322882000,"total":814724000000,"pct":41.77155478419686}],"lab":[["제조업",158335,129824],["서비스업",78225,113497]],"footage":[{"start":351,"end":354.5,"credit":"사무실 자료화면 · Adrian Frentescu / Pexels","url":"https://www.pexels.com/video/view-from-outside-of-people-working-in-offices-9674159/"},{"start":354.5,"end":358,"credit":"서울 도로 · Alexander Lutkov / Pexels","url":"https://www.pexels.com/video/time-lapse-video-of-traffic-1860079/"},{"start":430,"end":438,"credit":"한강 · 85 Trol / Pexels","url":"https://www.pexels.com/video/the-cityline-in-darkness-5605995/"},{"start":438,"end":448,"credit":"서울 상점가 · 거열 박 / Pexels","url":"https://www.pexels.com/video/people-walking-in-the-street-8275581/"},{"start":448,"end":450.5,"credit":"빗속 기와 · Huu Huynh / Pexels","url":"https://www.pexels.com/video/rain-on-the-roof-tile-17079051/"},{"start":450.5,"end":451.8333333333333,"credit":"AI 재현 · databrew","url":null},{"start":451.8333333333333,"end":454,"credit":"빗속 기와 · Huu Huynh / Pexels","url":"https://www.pexels.com/video/rain-on-the-roof-tile-17079051/"},{"start":454,"end":468,"credit":"홍대 골목 · 거열 박 / Pexels","url":"https://www.pexels.com/ko-kr/video/8275531/"}],"lines":{"A":"우리는 이 소득을 지켜낼 힘을 갖췄을까."}};
+const dSix={"history":[{"year":2004,"usd":17102.7},{"year":2005,"usd":20026.2},{"year":2006,"usd":22529.2},{"year":2007,"usd":25019},{"year":2008,"usd":22246.8},{"year":2009,"usd":19915.9},{"year":2010,"usd":24109.9}],"age":[37571156,37543009,37354839,37036120,36739762,36557801,36307699,35902741],"pop":[51585058,51764822,51836239,51769539,51672569,51712619,51751065,51684564],"jobs":[26822000,27123000,26904000,27273000,28089000,28416000,28576000,28769000],"lab":[["제조업",158335,129824],["서비스업",78225,113497]],"footage":[{"start":351,"end":354.5,"credit":"사무실 자료화면 · Adrian Frentescu / Pexels","url":"https://www.pexels.com/video/view-from-outside-of-people-working-in-offices-9674159/"},{"start":354.5,"end":358,"credit":"서울 도로 · Alexander Lutkov / Pexels","url":"https://www.pexels.com/video/time-lapse-video-of-traffic-1860079/"},{"start":430,"end":438,"credit":"한강 · 85 Trol / Pexels","url":"https://www.pexels.com/video/the-cityline-in-darkness-5605995/"},{"start":438,"end":448,"credit":"서울 상점가 · 거열 박 / Pexels","url":"https://www.pexels.com/video/people-walking-in-the-street-8275581/"},{"start":448,"end":450.5,"credit":"빗속 기와 · Huu Huynh / Pexels","url":"https://www.pexels.com/video/rain-on-the-roof-tile-17079051/"},{"start":450.5,"end":451.8333333333333,"credit":"AI 재현 · databrew","url":null},{"start":451.8333333333333,"end":454,"credit":"빗속 기와 · Huu Huynh / Pexels","url":"https://www.pexels.com/video/rain-on-the-roof-tile-17079051/"},{"start":454,"end":468,"credit":"홍대 골목 · 거열 박 / Pexels","url":"https://www.pexels.com/ko-kr/video/8275531/"}],"lines":{"A":"우리는 이 소득을 지켜낼 힘을 갖췄을까."}};
 function sixCredit(t){
  if(t<336)return '한국은행 ECOS · 1인당 명목 국민총소득';
  if(t<341)return '웨이퍼 · AI 재현 / databrew';
- if(t<351)return '관세청 · 한국무역협회 K-stat　MTI 831';
+ if(t<351)return '산업통상부 · 2026년 연간 잠정치';
  if(t>=358&&t<369)return '국회예산정책처 · 2020년 불변 구매력평가 기준';
  if(t>=369&&t<389)return '세계은행 WDI · 경제활동인구조사';
  if(t>=389&&t<397)return '세계은행 WDI　|　항만 · Glenn Langhorst / Pexels';
@@ -2422,12 +2427,12 @@ function sixCredit(t){
 }
 
 function resetSix(){
- state.six={fx:null,real:2,shock:6,prices:2,pop:-.1,nfi:o.premiumPct};
+ state.six={real:2,shock:6,prices:2,pop:-.1,nfi:o.premiumPct};
 }
 resetSix();
 state.lastLine='A';
 function sixRun(s=state.six){
- const fx=s.fx??state.rate??1400,rateUp=fx*(1+s.shock/100);
+ const fx=state.rate??1400,rateUp=fx*(1+s.shock/100);
  const factor=(1+s.real/100)*(1+s.prices/100)/(1+s.pop/100);
  const krw=[won,...[1,2].map(k=>gdp*factor**k*(1+s.nfi/100))];
  const a=krw.map((v,i)=>v/(i?rateUp:fx)),b=krw.map((v,i)=>v/(i===2?rateUp:fx));
@@ -2438,9 +2443,9 @@ const sFixed=(v,n=1)=>v>0?'+'+dec(v,n):v<0?'−'+dec(-v,n):dec(0,n);
 const sixKeys={xFx:'fx',xReal:'real',xShock:'shock'};
 for(const [k,field] of Object.entries(sixKeys)){
  const box=id(k);
- box.oninput=()=>{if(state.play)pause(false);state.six[field]=+box.value;render()};
+ box.oninput=()=>{if(state.play)pause(false);if(field==='fx'){state.rate=+box.value;fLoss=0}else state.six[field]=+box.value;render()};
 }
-id('xReset').onclick=()=>{resetSix();state.six.fx=1400;render()};
+id('xReset').onclick=()=>{resetSix();state.rate=1400;fLoss=0;render()};
 const sixSvg=(key,h,desc,draw)=>{
  const w=mobile.matches?480:1000,size=mobile.matches?1.15:1;
  const label=(x,y,str,fs=19,color='currentColor',anchor='middle',weight=550)=>
@@ -2469,7 +2474,7 @@ function sPastDraw(t){
  once(id('sHistoryText'),t<326.6?'2005년, 처음으로 2만 달러를 넘었다.':t<330.6?'4년 뒤, 84달러가 모자랐다.':'한국은 2만 달러를 두 번 넘었다.');
 }
 $$('#sChip .sExport').forEach((row,i)=>{
- const n=dSix.exports9[i].pct;
+ const n=exportsAnnual[i].pct;
  once(row.querySelector('strong'),dec(n,1)+'%');
  row.querySelector('.sBar').style.setProperty('--share',n+'%');
 });
@@ -2503,12 +2508,12 @@ function sWorkDraw(t){
 }
 function sMarginDraw(t){
  const {fx,a,gap,fall}=sixRun(),switchAt=t>=400.9;
- once(id('marginFx'),'연평균 1달러 '+int(fx)+'원');
+ once(id('marginFx'),'연평균 1달러 '+fxLabel(fx)+'원');
  once($('#sMarginWord span'),switchAt?(gap>=0?'5만 달러 위의 여유':'5만 달러까지 부족한 금액'):'1인당 명목 GNI');
- id('sHeadroom').innerHTML=int(switchAt?Math.abs(gap):a[0])+'<small>달러</small>';
+ id('sHeadroom').innerHTML=(Math.abs(gap)<1?dec:int)(switchAt?Math.abs(gap):a[0])+'<small>달러</small>';
  id('sHeadroom').style.color=switchAt?(gap>=0?sPos:sNeg):'';
  id('sMarginWord').style.opacity=1-span(400.44,400.89,400.91,401.51,t);
- once(id('sMarginText'),gap>=0?'달러 기준 소득이 약 '+dec(fall,1)+'% 줄면 선에 닿는다.':'이 환율에서는 5만 달러에 미치지 못한다.');
+ once(id('sMarginText'),gap>=0?'달러 기준 소득이 약 '+dec(fall,fall<.1?3:1)+'% 줄면 선에 닿는다.':'이 환율에서는 5만 달러에 미치지 못한다.');
  id('sMarginText').style.opacity=ramp(402.1,403.1,t);
 }
 function sTrialDraw(t){
@@ -2525,7 +2530,7 @@ function sTrialDraw(t){
  if(manual)for(const [key,k] of Object.entries(sixKeys)){
   const el=id(key),value=k==='fx'?fx:s[k];
   el.value=value;el.style.setProperty('--p',100*(value-el.min)/(el.max-el.min)+'%');
-  once(el.previousElementSibling,k==='fx'?int(value)+'원':sFixed(value)+'%');
+  once(el.previousElementSibling,k==='fx'?fxLabel(value)+'원':sFixed(value)+'%');
  }
  sixSvg('sChart',h,'환율 상승 시점만 바꾼 두 경로. 2028년 '+int(a[1])+'달러와 '+int(b[1])+'달러. 2029년 '+int(a[2])+'달러.',(w,txt,line,dot)=>{
  const lo=Math.min(50000,...a,...b),hi=Math.max(50000,...a,...b),r=Math.max(hi-lo,1000);
@@ -2540,7 +2545,7 @@ function sTrialDraw(t){
   out+=line([...set.slice(0,i+1),mid],c,3.7,dash)+dot(mid,c);
   if(u>=.5)out+=dot(set[1],c);
  }
- out+=dot(p[0],'#fff9ed')+txt(x(0),p[0][1]-18,int(a[0]),fs,'currentColor','middle',660);
+ out+=dot(p[0],'#fff9ed')+txt(x(0),p[0][1]-18,(Math.abs(gap)<1?dec:int)(a[0]),fs,'currentColor','middle',660);
  if(e>.45)out+=txt(x(1),p[1][1]+Math.min(h*.14,fs*1.38),int(a[1]),fs,sNeg,'middle',650);
  if(l>.45&&s.shock>0)out+=txt(x(1),q[1][1]-16,int(b[1]),fs,sPos,'middle',650);
  if(e>.94)out+=dot(p[2],'#fff9ed')+txt(x(2),p[2][1]-18,int(a[2]),fs,'currentColor','middle',660);
@@ -2549,7 +2554,7 @@ function sTrialDraw(t){
  const under=a[1]<50000,held=b[1]>=50000&&a[2]>=50000,ok=gap>=0;
  const first=ok?(under?'이듬해, 다시 5만 달러 아래로 내려간다.':'이듬해에도 5만 달러 선 위에 남는다.'):'출발부터 5만 달러에 미치지 못한다.';
  const last=ok&&under&&held?'한 해 더 소득이 쌓이면, 같은 충격에도 선을 지킨다.':s.shock===0?'환율이 그대로면 두 경로는 겹친다.':a[2]<50000?'두 경우 모두 2029년에는 5만 달러를 밑돈다.':!ok?'2027년에는 미달하지만 2029년에는 선을 넘는다.':under?'두 경우 모두 한 해는 5만 달러를 밑돈다.':'두 경우 모두 5만 달러 선을 지킨다.';
- once(id('sResult'),manual?last:t<411?'환율이 '+int(fx)+'원에서 '+dec(rateUp,rateUp%1?1:0)+'원으로 바뀐다면.':t<418?first:t<421.1?'같은 변화가 1년 늦게 온다면.':t<425.8?last:'두 경로 모두 2029년에는 '+int(a[2])+'달러다.');
+ once(id('sResult'),manual?last:t<411?'환율이 '+fxLabel(fx)+'원에서 '+dec(rateUp,rateUp%1?1:0)+'원으로 바뀐다면.':t<418?first:t<421.1?'같은 변화가 1년 늦게 온다면.':t<425.8?last:'두 경로 모두 2029년에는 '+int(a[2])+'달러다.');
 }
 function renderSix(t){
 
@@ -2577,7 +2582,7 @@ function renderSix(t){
 function sLink(href,name){return '<a href="'+href+'" target="_blank" rel="noopener noreferrer">'+name+'</a>'}
 function sixTable(){
  const {fx,rateUp,krw,a,b,gap,gain,fall}=sixRun();
- return '<p>2027년에는 연평균 1달러 '+int(fx)+'원에서 <b>'+dec(a[0])+'달러</b>다. 5만 달러보다 '+dec(Math.abs(gap))+'달러 '+(gap>=0?'높다. 이 금액의 '+dec(fall,3)+'%가 기준선까지의 여유다.':'낮다. 기준선에 닿으려면 '+dec(-fall,3)+'% 늘어야 한다.')+'</p>'+
+ return '<p>2027년에는 연평균 1달러 '+fxLabel(fx)+'원에서 <b>'+dec(a[0])+'달러</b>다. 5만 달러보다 '+dec(Math.abs(gap))+'달러 '+(gap>=0?'높다. 이 금액의 '+dec(fall,3)+'%가 기준선까지의 여유다.':'낮다. 기준선에 닿으려면 '+dec(-fall,3)+'% 늘어야 한다.')+'</p>'+
  '<p>2028년의 원화 기준 1인당 명목 GNI 증감률은 '+sFixed(gain,2)+'%다. 두 경로의 원화 소득은 같다. 연평균 환율은 한 번 '+dec(rateUp,2)+'원으로 바뀐 뒤 유지한다.</p>'+
  compareTable(['가정','2027','2028','2029'],[['1인당 GNI(원)',...krw.map(int)],['2028년 변동($)',...a.map(n=>dec(n))],['2029년 변동($)',...b.map(n=>dec(n))],['2028년 변동 시 차이($)',...a.map(n=>sFixed(n-50000,2))],['2029년 변동 시 차이($)',...b.map(n=>sFixed(n-50000,2))]]);
 }
@@ -2588,17 +2593,17 @@ function sixSheet(key){
  let out='';
  if(key==='six'){
   out=title('대한민국의 자격')+'<p>같은 소득을 달러로 바꾸는 조건과, 그 소득을 만들어 내는 힘을 따로 살펴봤다.</p>'+
-  [['past','2만 달러의 기록'],['chips6','같은 아홉 달의 반도체 수출'],['output6','산업별 생산성'],['work6','인구와 취업자'],['income6','국외에서 받은 순소득'],['conditions','2027년 조건과 환율 실험'],['credits7','에필로그와 제작 정보']].map(([k,n])=>go(k,n)).join('')+
+  [['past','2만 달러의 기록'],['chips6','반도체의 연간 수출 비중'],['output6','산업별 생산성'],['work6','인구와 취업자'],['income6','국외에서 받은 순소득'],['conditions','2027년 조건과 환율 실험'],['credits7','에필로그와 제작 정보']].map(([k,n])=>go(k,n)).join('')+
   '<p>기준선 위의 여유는 달러 표시 1인당 명목 GNI가 얼마나 하락하면 5만 달러가 되는지 나타낸다. 위기 대응 역량이나 하락 확률을 측정하지 않는다.</p>';
  }else if(key==='past'){
   out=title('두 번 넘은 2만 달러')+'<p>한국은 2005년 처음으로 1인당 명목 국민총소득 2만 달러를 넘었다. 2009년에는 84.1달러 모자랐다. 2010년에 다시 선을 넘었다.</p>'+
   compareTable(['연도','1인당 GNI($)','2만 달러와 차이($)'],dSix.history.map(d=>[d.year,dec(d.usd,1),sFixed(d.usd-20000)]))+src(sLink('https://ecos.bok.or.kr/','한국은행 ECOS')+'　200Y101 · 1010601, 연간 미 달러')+go('six','6장 자료와 가정');
  }else if(key==='chips6'){
-  const [a,b]=dSix.exports9;
-  out=title('같은 아홉 달, 달라진 수출 구성')+'<p>매년 1~9월의 반도체 수출액을 같은 기간 상품수출 총액으로 나눴다. 비중은 반올림 전 기준으로 '+dec(b.pct-a.pct,2)+'%포인트 늘었다.</p>'+
-   compareTable(['통관 수출액','2025년 1~9월','2026년 1~9월'],[['반도체(억 달러)',...[a,b].map(r=>dec(r.chip/1e8))],['전체(억 달러)',...[a,b].map(r=>dec(r.total/1e8))],['비중',...[a,b].map(r=>dec(r.pct,2)+'%')]])+
-   '<p>분자는 무역협회 K-stat의 MTI 831 월별 수출액을 합산했다. 분모는 관세청의 통관 기준 수출 총액 확정치다. 두 기관의 반도체 품목 분류가 달라 품목액은 두 해 모두 MTI 831로 고정했다.</p><p>상품수출액에는 수입 부품의 가치도 들어간다. 수출에서 차지하는 비중으로 국내 부가가치나 국민소득 기여율을 알 수는 없다.</p>'+
-   src(links([['https://stat.kita.net/','한국무역협회 K-stat · 2026.10.18 저장'],['https://www.customs.go.kr/kcs/na/ntt/selectNttInfo.do?bbsId=1362&mi=2891&nttSn=10179763&nttSnUrl=94e483116f9b898190458b9bf79546a3','관세청 · 2026.10.15 확정치'],['https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172316/view?mno=&pageIndex=1','산업통상부 · 2026년 1~9월 누계 대조']]))+go('six','6장 자료와 가정');
+  const [a,b]=exportsAnnual;
+  out=title('전체 수출에서 반도체가 차지한 비중')+'<p>한 해의 반도체 수출액을 같은 해의 총수출액으로 나눴다. 두 해의 비중 차이는 약 '+dec(b.pct-a.pct,1)+'%포인트다.</p>'+
+   compareTable(['연간 수출액','2025년','2026년 잠정'],[['반도체(억 달러)',...[a,b].map(r=>int(r.chip/1e8))],['전체(억 달러)',...[a,b].map(r=>int(r.total/1e8))],['비중',...[a,b].map(r=>dec(r.pct,1)+'%')]])+
+   '<p>수출액에는 수입 부품의 가치도 포함된다. 이 비중만으로 국내 부가가치나 국민소득에 기여한 정도를 판단할 수 없다.</p>'+
+   src(sLink('https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172611/view','산업통상부 · 2026년 연간 수출입 동향, 2027년 1월 1일'))+go('six','6장 자료와 가정');
  }else if(key==='output6'){
   out=title('한 사람이 만들어 내는 부가가치')+'<p>2023년 산업별 부가가치를 해당 산업 취업자 수로 나눴다. 제조업은 OECD 제조업 평균과, 서비스업은 OECD 서비스업 평균과 비교한다. 100의 기준액이 서로 다르다.</p>'+
    compareTable(['취업자당','한국','OECD 평균','평균=100'],dSix.lab.map(([k,a,b])=>[k,int(a),int(b),dec(100*a/b,1)]))+

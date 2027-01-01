@@ -28,6 +28,7 @@ export default function Future({sim,korea,example}: {sim:SimulatorConfig; korea:
   return <>
     <h1>한국, 5만 달러를 지키려면</h1>
     <p className="lab-lead">{start}년 실적 {fmtUsd(sim.base_values.gni_pc_usd)}를 기준으로 {end}년까지의 경로를 모의실험합니다.</p>
+    <p className="lab-note"><strong>2026년 성장률 급등 미반영</strong> · 2025년 실적에서 출발한 모의실험으로, 2026년 반도체 호황에 따른 명목 성장률 급등과 정부 전망을 반영하지 않았습니다. 본편의 2027년 조건부 추산과 가정이 다릅니다.</p>
     {example!=null&&shock===true&&shockRate===example&&shockYear!=null&&<p className="lab-note">비교 사례에서 가져온 환율 상승률 {fmtPct(example,2)}를 진입 이듬해에만 적용합니다.</p>}
     <div className="lab-pair lab-cases">
       <div className="lab-switch" role="group" aria-label="시나리오">

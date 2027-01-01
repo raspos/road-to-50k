@@ -1,3 +1,4 @@
+import annual from "../../../data/raw/motir_annual_exports.json";
 import { useEffect, useId, useState } from "react";
 import type { SimulatorConfig } from "../types";
 import { breakEvenFx, projectPaths, shockFx } from "./model";
@@ -24,20 +25,17 @@ const wdi = "https://data.worldbank.org/indicator/";
 const pct = (n: number) => n.toFixed(2) + "%";
 const integer = (n: number) => Math.round(n).toLocaleString("ko-KR");
 
-// Annual merchandise totals and semiconductor exports in USD 100 million.
-const chips2024 = 100 * 1419 / 6838;
-const chips2025 = 100 * 1734 / 7097;
+const [prior, recent] = annual.rows;
 const chips: Note = {
-  number: chips2025.toFixed(1), unit: "%", caption: "2025년 한국 상품 수출 중 반도체 비중",
+  number: recent.pct.toFixed(1), unit: "%", caption: recent.y + "년 한국 상품 수출 중 반도체 비중(잠정)",
   chart: "전체 상품 수출액 대비 반도체 수출액", format: n => n.toFixed(1) + "%",
-  rows: [["2024년", chips2024], ["2025년", chips2025, true]],
-  title: "반도체가 수출의 약 4분의 1을 차지했다",
-  evidence: "2025년 한국의 상품 수출액 7,097억 달러 가운데 반도체가 1,734억 달러를 차지했다. 반도체 가격과 수요가 흔들리면 전체 수출 실적도 영향을 받기 쉽다.",
+  rows: [[prior.y + "년", prior.pct], [recent.y + "년 잠정", recent.pct, true]],
+  title: "수출 100달러 중 약 " + Math.round(recent.pct) + "달러가 반도체",
+  evidence: recent.y + "년 상품 수출액 " + integer(recent.total / 1e8) + "억 달러 가운데 반도체가 " +
+    integer(recent.chip / 1e8) + "억 달러를 차지했다. 전년 반도체 수출액 " + integer(prior.chip / 1e8) +
+    "억 달러의 " + (recent.chip / prior.chip).toFixed(2) + "배다.",
   takeaway: "수출액에는 수입한 원재료 값도 들어간다. 반도체 경기가 꺾일 때 다른 업종이 국내에서 얼마나 많은 부가가치를 만들어 내는지도 살펴야 한다.",
-  sources: [
-    ["산업부 2024년 수출 실적", "https://english.motir.go.kr/eng/article/EATCLdfa319ada/2185/view?bbsCdN=2&pageIndex=1"],
-    ["산업부 2025년 수출 실적", "https://english.motir.go.kr/eng/article/EATCLdfa319ada/2470/view"],
-  ],
+  sources: [[annual.source, annual.url]],
 };
 
 function exchangeRate(sim: SimulatorConfig): Note | undefined {
@@ -53,8 +51,8 @@ function exchangeRate(sim: SimulatorConfig): Note | undefined {
     chart: next.year + "년 가정별 1인당 명목 GNI", format: n => integer(n) + "달러",
     rows: [["환율 그대로", next.value], ["환율 +" + shockFx + "%", stressed.value, true]],
     title: "5만 달러를 넘은 뒤 원화가 약해진다면",
-    evidence: "기준 경로에서 한국은 " + first.year + "년 " + integer(first.value) + "달러로 처음 5만 달러를 넘는다. 이듬해 달러당 원화 환율이 " + shockFx + "% 오르면 달러 소득은 " + integer(stressed.value) + "달러로 내려간다.",
-    takeaway: "실질 GDP와 GDP 디플레이터가 각각 연 2% 오르고, 인구가 0.1% 줄며, 순본원소득이 GDP의 1.7%를 유지한다는 가정이다. 성장률이 달라지면 감당할 수 있는 환율 상승폭도 바뀐다.",
+    evidence: "2026년 성장률 급등을 반영하지 않은 장기 모의실험에서 한국은 " + first.year + "년 " + integer(first.value) + "달러로 처음 5만 달러를 넘는다. 이듬해 달러당 원화 환율이 " + shockFx + "% 오르면 달러 소득은 " + integer(stressed.value) + "달러로 내려간다.",
+    takeaway: "본편의 2027년 조건부 계산과 달리 2025년부터 실질 GDP와 GDP 디플레이터가 각각 연 2% 오르고, 인구가 0.1% 줄며, 순본원소득이 GDP의 1.7%를 유지한다는 가정이다. 성장률이 달라지면 감당할 수 있는 환율 상승폭도 바뀐다.",
     sources: [["계산 근거와 가정", "./edition/retention.md"]],
   };
 }

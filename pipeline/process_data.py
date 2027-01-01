@@ -649,7 +649,6 @@ def main():
 
     # 6. Section 7: $50K SIMULATOR baseline & presets for Korea
     imf_raw = json.loads((RAW_DIR / "imf_weo_kor_peers.json").read_text(encoding="utf-8"))
-    bok_raw = json.loads((RAW_DIR / "bok_ecos_reference.json").read_text(encoding="utf-8"))
 
     kor_f = formula_countries["KOR"]["series"]
     base_year = max(int(year) for year in kor_f)
@@ -776,7 +775,9 @@ def main():
     semicon_engine = None
     if semicon_raw_path.exists():
         s_raw = json.loads(semicon_raw_path.read_text(encoding="utf-8"))
-        m_list = s_raw["monthly"]
+        m_list = sorted(s_raw["monthly"], key=lambda row: row["ym"])
+        if len({row["ym"] for row in m_list}) != len(m_list):
+            raise ValueError("Duplicate K-stat month")
         by_year: dict[int, list] = {}
         for row in m_list:
             yr = int(row["ym"][:4])
@@ -803,7 +804,7 @@ def main():
 
             annual_semicon.append({
                 "year": yr,
-                "label": f"{yr} (1~9월)" if months_count < 12 else str(yr),
+                "label": f"{yr} (1~{months_count}월)" if months_count < 12 else str(yr),
                 "months": months_count,
                 "total_semicon_usd_b": round(tot_usd / 1e9, 2),
                 "dram_usd_b": round(dram_usd / 1e9, 2),
@@ -815,7 +816,7 @@ def main():
                 "semicon_to_gdp_pct": semicon_gdp_pct,
             })
 
-        # Monthly trajectory from 2021-01 to 2026-09 for high-resolution supercycle view
+        # Keep the monthly K-stat series separate from MOTIR annual releases.
         recent_monthly = []
         for r in m_list:
             if r["ym"] >= "2021-01":
@@ -831,22 +832,32 @@ def main():
                     "total_yoy_pct": round(r["total_semicon"]["value_yoy_pct"], 1) if r["total_semicon"].get("value_yoy_pct") is not None else None,
                 })
 
+        annual_exports = json.loads((RAW_DIR / "motir_annual_exports.json").read_text(encoding="utf-8"))
+        for row in annual_exports["rows"]:
+            if not 0 < row["chip"] <= row["total"] or row["pct"] != round(100 * row["chip"] / row["total"], 1):
+                raise ValueError(f"Annual semiconductor share mismatch in {row['y']}")
+        latest = m_list[-1]
+        summary = {}
+        for code, key in (("total_semicon", "total_semicon"), ("DRAM", "dram"), ("MCP", "mcp"), ("FLASH", "flash")):
+            summary[key + "_usd_b"] = round(latest[code]["export_usd"] / 1e9, 2)
+            yoy = latest[code].get("value_yoy_pct")
+            summary[key + "_yoy_pct"] = round(yoy, 1) if yoy is not None else None
+        # Old API keys refer to fixed historical periods, never to the latest month.
+        for key, start, end, count in (("y2025_annual_usd_b", "2025-01", "2025-12", 12),
+                                       ("y2026_ytd_9m_usd_b", "2026-01", "2026-09", 9)):
+            period = [r["total_semicon"]["export_usd"] for r in m_list if start <= r["ym"] <= end]
+            if len(period) != count:
+                raise ValueError(f"Missing K-stat month in {key}")
+            summary[key] = round(sum(period) / 1e9, 2)
+        for year, months in by_year.items():
+            if [item["ym"] for item in months] != [f"{year}-{i:02d}" for i in range(1, len(months) + 1)]:
+                raise ValueError(f"Incomplete K-stat monthly sequence in {year}")
         semicon_engine = {
             "source": s_raw["source"],
-            "period": "2007.01–2026.09 (237개월 통관실적)",
-            "latest_month": "2026-09",
-            "latest_month_summary": {
-                "total_semicon_usd_b": 60.30,
-                "total_semicon_yoy_pct": 262.8,
-                "dram_usd_b": 16.78,
-                "dram_yoy_pct": 532.1,
-                "mcp_usd_b": 15.01,
-                "mcp_yoy_pct": 186.9,
-                "flash_usd_b": 3.30,
-                "flash_yoy_pct": 366.5,
-                "y2025_annual_usd_b": 173.41,
-                "y2026_ytd_9m_usd_b": 340.32,
-            },
+            "period": f"{m_list[0]['ym'].replace('-', '.')}–{latest['ym'].replace('-', '.')} ({len(m_list)}개월 통관실적)",
+            "latest_month": latest["ym"],
+            "latest_month_summary": summary,
+            "annual_exports": annual_exports,
             "annual_series": annual_semicon,
             "monthly_supercycle": recent_monthly,
             "bok_macro_trade": s_raw["bok_macro_trade"],
@@ -869,7 +880,17 @@ def main():
     dna_narratives_path = RAW_DIR / "dna_country_narratives.json"
     dna_exhibition = None
     if dna_narratives_path.exists():
-        dna_exhibition = json.loads(dna_narratives_path.read_text(encoding="utf-8"))
+        narratives = json.loads(dna_narratives_path.read_text(encoding="utf-8"))
+        # Only publish the fields used for editorial illustrations. Numeric
+        # comparisons belong to the sourced series, never the hand-written copy.
+        dna_exhibition = {key: narratives[key] for key in ("source", "methodology_note")}
+        dna_exhibition["countries"] = {}
+        for iso, profile in narratives["countries"].items():
+            entry = {key: profile[key] for key in ("iso3", "name_ko", "epithet_ko", "headline_ko", "photo")}
+            entry["core_industries"] = [
+                {"name": item["name"], "companies": item["companies"]} for item in profile["core_industries"]
+            ]
+            dna_exhibition["countries"][iso] = entry
 
     hero_summary = {
         "country": "KOR",
@@ -903,7 +924,6 @@ def main():
                 "total_sovereign_1m": rank_2024["total_pop_1m_sovereign"],
             },
         },
-        "bok_ecos_comparison": bok_raw,
     }
 
     # Package race trajectories (1980-2025) for all countries that have data

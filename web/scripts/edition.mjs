@@ -1,5 +1,7 @@
 import {readFile,writeFile,access} from 'node:fs/promises'
 import assert from 'node:assert/strict'
+import {checkRevision} from './check-revision.mjs'
+await checkRevision(await readFile('index.html','utf8'))
 const prefix='public/edition/'
 const read=async p=>JSON.parse(await readFile(p,'utf8'))
 const db=await read(prefix+'paths.json'), primary=await read('public/data/road_to_50k_data.json')

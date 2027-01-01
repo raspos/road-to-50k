@@ -1,0 +1,22 @@
+{
+  "source": "산업통상부 · 2026년 12월 및 연간 수출입 동향",
+  "url": "https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172611/view",
+  "published": "2027-01-01",
+  "unit": "USD",
+  "rows": [
+    {
+      "y": 2025,
+      "chip": 173410000000,
+      "total": 709300000000,
+      "pct": 24.4,
+      "preliminary": false
+    },
+    {
+      "y": 2026,
+      "chip": 534190000000,
+      "total": 1193100000000,
+      "pct": 44.8,
+      "preliminary": true
+    }
+  ]
+}

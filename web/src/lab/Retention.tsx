@@ -97,7 +97,7 @@ function Explore({data,initial,onTry}:Props & {data:Report}) {
         <div className="ret-ticks" aria-hidden="true"><span>0</span><b style={{left:50000/max*100+"%"}}>5만</b><span>{max/10000}만 달러</span></div>
         <div className="lab-insight">
           <h2>한국도 같은 환율 변화를 겪는다면</h2>
-          <p className="lab-note">한국의 기준 경로에서 진입 이듬해의 환율 상승률만 바꿉니다.</p>
+          <p className="lab-note">2026년 성장률 급등을 반영하지 않은 한국의 장기 모의실험에서 진입 이듬해의 환율 상승률만 바꿉니다.</p>
           <div className="lab-links">{trial.map(c=>
             <button key={c.iso3} onClick={()=>onTry(c.worst.fxPct!)}>{c.name} {c.worst.year}년 {signed(c.worst.fxPct)} 적용 →</button>)}</div>
           {trial.length<2 && <small>환산율이 상승한 사례만 선택할 수 있습니다.</small>}

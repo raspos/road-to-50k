@@ -263,10 +263,17 @@ def test_semicon_export_engine_data():
     data = load_data()
     eng = data["dna"].get("semicon_export_engine")
     assert eng is not None, "semicon_export_engine must be populated in DNA section"
-    assert eng["latest_month"] == "2026-09"
-    assert eng["latest_month_summary"]["total_semicon_usd_b"] == 60.30
-    assert eng["latest_month_summary"]["y2025_annual_usd_b"] == 173.41
-    assert eng["latest_month_summary"]["y2026_ytd_9m_usd_b"] == 340.32
+    months = json.loads((RAW_DIR / "kstat_bok_semicon_export.json").read_text(encoding="utf-8"))["monthly"]
+    latest = max(months, key=lambda row: row["ym"])
+    assert eng["latest_month"] == latest["ym"]
+    assert eng["latest_month_summary"]["total_semicon_usd_b"] == round(latest["total_semicon"]["export_usd"] / 1e9, 2)
+    assert eng["annual_exports"] == json.loads((RAW_DIR / "motir_annual_exports.json").read_text(encoding="utf-8"))
+    for row in eng["annual_exports"]["rows"]:
+        assert row["pct"] == round(100 * row["chip"] / row["total"], 1)
+    for row in eng["annual_series"]:
+        same_year = [m for m in months if int(m["ym"][:4]) == row["year"]]
+        assert row["months"] == len(same_year)
+        assert row["total_semicon_usd_b"] == round(sum(m["total_semicon"]["export_usd"] for m in same_year) / 1e9, 2)
 
     alloc = eng["bok_576_trillion_allocation"]
     assert alloc["total_krw_trillion"] == 576
@@ -283,8 +290,16 @@ def test_dna_exhibition_7_countries():
         assert iso in exh["countries"], f"{iso} must be present in dna.exhibition.countries"
         c = exh["countries"][iso]
         assert len(c["core_industries"]) == 3, f"{iso} must have exactly 3 core industries"
-        assert len(c["sector_chart"]["bars"]) >= 4, f"{iso} must have sector chart bars"
-        assert len(c["structure_shift"]["items"]) == 4, f"{iso} must have 4 past vs present structure shift items"
-        assert len(c["korea_lesson"]) > 15, f"{iso} must have a concise strategic lesson for Korea"
+        assert all(i["name"] and i["companies"] for i in c["core_industries"])
+
+
+def test_no_unsourced_country_numbers_in_download():
+    public = json.loads(WEB_FILE.read_text(encoding="utf-8"))
+    for data in (load_data(), public):
+        assert "bok_ecos_comparison" not in data["hero"]
+        for profile in data["dna"]["exhibition"]["countries"].values():
+            assert set(profile) == {"iso3", "name_ko", "epithet_ko", "headline_ko", "photo", "core_industries"}
+            for industry in profile["core_industries"]:
+                assert set(industry) == {"name", "companies"}
 
 
