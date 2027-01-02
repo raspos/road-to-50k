@@ -5,7 +5,13 @@ const read=name=>readFile(new URL(name,dist),'utf8');
 const html=await read('index.html'),article=await read('analysis.html'),sim=await read('simulator/index.html');
 const brand='5만 달러의 조건 · ROAD TO $50K | databrew BREWMENTARY 001';
 assert.ok(html.includes('<title>'+brand+'</title>'));
+const downloaded=JSON.parse(await read('data/road_to_50k_data.json'));
+assert.equal(downloaded.metadata.project,brand);
+assert.equal(downloaded.metadata.edition,'001');
+assert.equal(downloaded.metadata.runtime_seconds,278);
 for(const page of [html,article,sim]){
+ assert.ok(page.includes('<title>'+brand+'</title>'));
+ for (const field of ['og:title','twitter:title']) assert(page.includes(field+'" content="'+brand+'"'),field);
  assert.doesNotMatch(page,/5만 달러의 자격|BREWMENTARY[ -]003|7분 28초|watch-0728|review-[a-f0-9]{32}/);
  assert.ok(page.includes('BREWMENTARY 001'));
  assert.ok(page.includes('brewmentary-001-0438.jpg'));

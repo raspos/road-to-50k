@@ -1,9 +1,9 @@
 [
   {
     "file": "analysis.html",
-    "bytes": 93298,
-    "sha256": "a5a181ce60f063fb8a12fd83acd08faf6bcf2764d058aa5cbc558e5dc47e6726",
-    "md5": "83e8c1771367bb387f7a099132d998db",
+    "bytes": 93229,
+    "sha256": "d29de3a64d2857cd10328e50a88c3a4370e93ebc2f95d1ba884921d0255d08cf",
+    "md5": "9fe56317e2029caf1b5d82a949132dbc",
     "source": "approved/analysis.html"
   },
   {
@@ -49,9 +49,10 @@
   },
   {
     "file": "data/road_to_50k_data.json",
-    "bytes": 4135810,
-    "sha256": "6274a79a2342ebf17322ca58df049c0284f9a8b9dbe8a40804d7267df6873b25",
-    "md5": "80d67a1f09d0d2299d7fa268f3f448a4"
+    "bytes": 4135860,
+    "sha256": "0a3acad98edf4863de5a0a4de0d7510467274c96834263df0fc9bf5267c46bcf",
+    "md5": "4c37f22cd4cbc97f4ce9c15ca69adfdf",
+    "source": "public/data/road_to_50k_data.json"
   },
   {
     "file": "databrew-analytics.css",
@@ -629,9 +630,9 @@
   },
   {
     "file": "simulator",
-    "bytes": 93955,
-    "sha256": "c8342d8fb114b54c0698db52c9b18c82a4c926e2fa9690c11fe46c7711c72082",
-    "md5": "a9f80ddbb123e41832e063fedfb3058f",
+    "bytes": 93907,
+    "sha256": "3b5db3a082460efbef315bec447299b1cbefc8a8dc09db6531dbcaffced818db",
+    "md5": "88ddaa2e428539b5c3197931f5b2f78a",
     "source": "approved/simulator.html"
   },
   {
