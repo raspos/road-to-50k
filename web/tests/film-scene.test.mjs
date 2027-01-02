@@ -58,7 +58,9 @@ test("exact 2029 threshold is handled explicitly", () => {
 });
 
 test("below-threshold 2027 starting point is not rounded up to a pass", () => {
-  assert.match(trialComment(-1, -1, -1, -1, 6), /2027년부터 5만 달러에 미치지 못한다/);
+  const message = trialComment(-1, -1, -1, -1, 6);
+  assert.match(message, /2027년부터 5만 달러에 미치지 못한다/);
+  assert.match(message, /2029년에는 두 경로 모두 5만 달러를 넘지 못한다/);
 });
 
 test("scene exposes dynamic exchange-rate labels and staged captions", () => {
