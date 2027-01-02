@@ -6,9 +6,9 @@
   "scripts": {
     "dev": "vite",
     "test": "node --experimental-strip-types --test",
-    "build": "node scripts/approved.mjs && node scripts/check-publication.mjs",
+    "build": "node scripts/approved.mjs && node scripts/check-publication.mjs && node --experimental-strip-types scripts/audit-001.mjs --built",
     "preview": "vite preview",
-    "build:analysis": "node --experimental-strip-types scripts/edition.mjs && tsc -b && vite build --outDir analysis-dist"
+    "build:analysis": "node --experimental-strip-types scripts/edition.mjs && tsc --noEmit && vite build --outDir analysis-dist && node scripts/prerender.mjs"
   },
   "dependencies": {
     "react": "^19.1.0",

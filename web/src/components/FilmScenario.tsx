@@ -10,7 +10,12 @@ const rateLabels: Record<keyof FilmControls,string> = {
   pop: "총인구 증감률", nfi: "명목 GDP 대비 국외순수취본원소득", shock: "환율 상승폭"
 };
 const won = (v: number) => fmtNum(v) + "원";
-const fmtGap = (gap: number) => fmtNum(Math.abs(gap),Math.abs(gap) < 1 && gap !== 0 ? 2 : 0)
+const thresholdValue = (v:number) => {
+  const d = Math.abs(v - 50000);
+  if (d > 0 && d < .005) return v < 50000 ? "<50,000" : ">50,000";
+  return fmtNum(v, d > 0 && d < 1 ? 2 : 0);
+};
+const fmtGap = (gap: number) => gap === 0 ? "기준선과 일치" : Math.abs(gap) < .005 ? "0.01달러 미만 " + (gap < 0 ? "부족" : "여유") : fmtNum(Math.abs(gap),Math.abs(gap) < 1 && gap !== 0 ? 2 : 0)
   + "달러 " + (gap >= 0 ? "여유" : "부족");
 export function FilmScenario({ value, change }: Props) {
   const result = filmOutlook(value);
@@ -38,7 +43,7 @@ export function FilmScenario({ value, change }: Props) {
       <div>
         <div className="film-supra">2027년 조건부 계산 · 1인당 명목 GNI</div>
         <div className="film-figure" aria-live="polite" aria-atomic="true">
-          <strong>{fmtUsd(result.early[0])}</strong>
+          <strong>${thresholdValue(result.early[0])}</strong>
           <span className={result.gap < 0 ? "film-loss" : ""}>{fmtGap(result.gap)}</span>
         </div>
         <p>원화 기준 <b>{fmtNum(result.won/10_000)}만 원</b>을 달러로 환산한 값이다. 5만 달러의 경계는 연평균 {fmtNum(result.boundary, 3)}원이다.</p>
@@ -82,7 +87,7 @@ export function FilmScenario({ value, change }: Props) {
           <tbody>{[result.early, result.late].map((rows,i)=><tr key={i}>
             <th scope="row">{i+2028}년</th>
             {rows.map((usd,j)=><td key={j} className={usd < 50000 ? "film-loss" : ""}>
-              {fmtNum(usd)}<small>{usd < 50000 ? "미만" : "이상"}</small>
+              {thresholdValue(usd)}<small>{usd < 50000 ? "미만" : "이상"}</small>
             </td>)}
           </tr>)}</tbody>
         </table>

@@ -1025,7 +1025,7 @@ body.ready #stage #front:before{display:block;background:radial-gradient(ellipse
         <p>1인당 GNI 증가액 <b id="ch4-rise"></b></p>
         <div id="ch4-share"><i></i></div>
         <button data-sheet="swiss" id="ch4-fx">
-          <span>환산율 변동 기여분 <b id="ch4-fxusd"></b></span>
+          <span>달러 환산 효과 <b id="ch4-fxusd"></b></span>
           <strong id="ch4-percent"></strong>
         </button>
       </div>
@@ -1217,8 +1217,9 @@ const {o,countries,trade}=DATA;
 const lastItem=list=>list[list.length-1];
 const gdp=o.gdpKrw2025*(1+o.growth2026/100)*(1+o.growth2027/100)/o.population2027,won=gdp*(1+o.premiumPct/100);
 const int=n=>Math.round(n).toLocaleString('en-US'),dec=(n,k=2)=>n.toLocaleString('en-US',{minimumFractionDigits:k,maximumFractionDigits:k});
-const sideOfLine=v=>Math.abs(v-50000)<=1e-9?0:v>50000?1:-1;
+const sideOfLine=v=>Math.abs(v-50000)<=Number.EPSILON*50000?0:v>50000?1:-1;
 const levelText=v=>sideOfLine(v)===0?'50,000':Math.abs(v-50000)<.5?(Math.abs(v-50000)<.005?(v<50000?'50,000 미만':'50,000 초과'):dec(v)):int(v);
+const spokenAmount=v=>sideOfLine(v)!==0&&Math.abs(v-50000)<.005?'50,000달러 '+(v<50000?'미만':'초과'):levelText(v)+'달러';
 const differenceText=d=>Math.abs(d)<.005?'0.01달러 미만':dec(Math.abs(d))+'달러';
 const vsLine=v=>sideOfLine(v)===0?'정확히 5만 달러다.':'5만 달러보다 '+differenceText(v-50000)+' '+(v<50000?'낮다.':'높다.');
 const clamp=(n,a=0,b=1)=>Math.min(b,Math.max(a,n)),ease=n=>n*n*(3-2*n),ramp=(a,b,t)=>ease(clamp((t-a)/(b-a))),lerp=(a,b,n)=>a+(b-a)*n;
@@ -1445,12 +1446,12 @@ function openSheet(key,code){
  if(key==='calc'){
   const fx=currentRate();
   details.innerHTML=title('2027년, 어떤 조건에서 가능할까?')+
-  '<p>정부 성장률 전망 등을 토대로 한 <b>databrew의 조건부 추산</b>이다. 정부가 5만 달러 달성이나 특정 환율을 공식 전망한 것은 아니다.</p>'+
+  '<p>정부의 명목 성장률 전망과 추계인구, 과거 국외소득 비율을 활용한 <b>databrew의 조건부 추산</b>이다. 환율 변동이 수출과 생산, 물가 등에 미치는 추가 영향은 반영하지 않았다. 정부가 5만 달러 달성이나 특정 환율을 공식 전망한 것은 아니다.</p>'+
   '<h3>연평균 1달러를 '+int(fx)+'원으로 가정하면</h3>'+
   compareTable(['2027년 1인당','원화','미 달러'],[['명목 GDP',int(gdp)+'원',dec(gdp/fx)],['명목 GNI',int(won)+'원',dec(won/fx)]])+
   '<p>경계 환율은 약 '+dec(won/50000,3)+'원이다. 1,407원에서는 49,999.40달러로 단 60센트가 부족하다. 반올림하기 전 금액으로 판정한다.</p>'+
   '<h3>원화 기준 국민총소득은 어떻게 구했나</h3>'+
-  '<p>2025년 한국은행의 잠정 1인당 명목 GNI는 36,963달러였다. 2027년 값은 아래 세 단계로 추산했다.</p>'+
+  '<p>한국은행이 2026년 6월 발표한 2025년 잠정 1인당 명목 GNI는 36,963달러였다. 2027년 값은 아래 세 단계로 추산했다.</p>'+
   '<p>① 2025년 명목 GDP 2,676.6748조 원에 정부의 2026년과 2027년 명목 성장률 전망 '+o.growth2026+'%, '+o.growth2027+'%를 차례로 적용했다.</p>'+
   '<p>② 국내에서 생산한 부가가치인 GDP에 국외순수취본원소득을 더하면 GNI가 된다. 2021~2025년 연도별 원화 GNI/GDP 비율을 산술평균한 값 '+dec(1+o.premiumPct/100,10)+'를 곱했다.</p>'+
   '<p>③ 2027년 추계인구 '+int(o.population2027)+'명으로 나눈 1인당 명목 GNI는 '+dec(won)+'원이다. 이를 연평균 원/달러 환율로 나눴다.</p>'+
@@ -1462,7 +1463,7 @@ function openSheet(key,code){
   '<p>정부는 성장률 전망을 설명하면서 반도체 가격 상승을 짚었다. 수출 가격이 오르면 같은 물량을 팔아도 명목 수출액은 커진다. 수출액 전체가 국내 부가가치가 되는 것은 아니다. 추산에 수출액을 다시 더하지 않았다.</p>'+links('chips','gov')+sheetButton('calc','국민소득 계산 과정');
  }else if(key==='world'){
   details.innerHTML=title('11개국을 어떻게 비교했나')+
-  '<p>ROAD TO $50K의 비교 대상 14개국에서 한국을 제외한 13개국을 살폈다. 1970~2025년 중 5만 달러에 이르지 못한 프랑스와 이탈리아를 제외하면 11개국이다.</p>'+
+  '<p>비교 대상은 한국을 포함해 선정한 14개국이다. 기존 소득 비교표와 같은 나라를 추적해 진입 전후의 흐름을 비교했다. 분석 결과는 세계 전체의 5만 달러 진입·이탈 비율이나 한국의 향후 이탈 확률을 의미하지 않는다.</p><p>이 분석은 각 연도의 시장환율로 환산한 명목 국민소득을 비교했다. 물가 변화에 따른 달러의 구매력 차이는 반영하지 않았다.</p><p>한국을 제외한 13개국을 살폈다. 1970~2025년 중 5만 달러에 이르지 못한 프랑스와 이탈리아를 제외하면 11개국이다.</p>'+
   '<p>세계은행의 당해 미 달러 GNI를 총인구로 나눴다. 첫 5만 달러 이상을 진입으로, 이후 처음 5만 달러 미만이 된 해를 하회로, 그 뒤 처음 다시 5만 달러 이상인 해를 복귀로 셌다.</p>'+
   compareTable(['나라','첫 진입','첫 하회','첫 복귀'],countries.map(c=>['<button data-country="'+c.id+'">'+c.name+'</button>',c.first50,c.firstExit||'—',c.reentry||(c.firstExit?'미복귀':'—')]))+
   '<p class="sub">점은 기준을 밑돈 경험을 표시한다. 한 나라가 여러 번 하락해도 한 번만 센다. 국가마다 관측 기간이 다르며 하락 원인이 모두 환율인 것은 아니다. 한국의 하락 확률이나 세계 전체의 비율로 해석할 수 없다.</p>'+links('gni','people','data');
@@ -1470,7 +1471,7 @@ function openSheet(key,code){
  details.innerHTML=title('자료와 산식')+
  '<p>5만 달러의 조건　·　ROAD TO $50K</p>'+
  '<details><summary>이용 방법</summary><p>스크롤하거나 그래프를 짚으면 그 자리에서 멈춘다. 재생을 누르면 같은 위치에서 이어진다. 스페이스바로 재생과 일시정지를 전환하고, 좌우 방향키로 3초씩 이동한다.</p></details><details><summary>직접 탐색</summary><button data-explore="world">11개국의 기록</button><button data-explore="japan">일본의 다섯 요인</button><button data-explore="cities">미국·싱가포르</button><button data-explore="vote">덴마크·네덜란드</button><button data-explore="margin">하락 여유 계산</button><button data-explore="chips">반도체 수출 비중</button></details>'+
- '<details open><summary>수치와 계산</summary>'+sheetButton('calc','2027년 조건부 추산')+sheetButton('trade','반도체 수출')+sheetButton('world','11개국 비교')+sheetButton('jp','일본과 한국')+sheetButton('ireland','아일랜드와 수정 GNI')+sheetButton('swiss','스위스의 환산 기여')+sheetButton('decade','9개국의 10년')+sheetButton('decompose','미국과 싱가포르')+sheetButton('margin','덴마크와 네덜란드')+sheetButton('house','가계소득과 1953년의 기록')+sheetButton('korea','5만 달러를 웃도는 금액')+'</details>'+
+ '<details open><summary>수치와 계산</summary>'+sheetButton('calc','2027년 조건부 추산')+sheetButton('trade','반도체 수출')+sheetButton('world','11개국 비교')+sheetButton('jp','일본과 한국')+sheetButton('ireland','아일랜드와 수정 GNI')+sheetButton('swiss','스위스의 달러 환산 효과')+sheetButton('decade','9개국의 10년')+sheetButton('decompose','미국과 싱가포르')+sheetButton('margin','덴마크와 네덜란드')+sheetButton('house','가계소득과 1953년의 기록')+sheetButton('korea','5만 달러를 웃도는 금액')+'</details>'+
  '<details><summary>장면 이동</summary>'+chapters.map(([t,s,target])=>'<button data-go="'+target+'">'+clock(t)+'　'+s+'</button>').join('')+'</details>'+
  '<details><summary>영상·사진·음악 출처</summary>'+productionInfo+'<p>한강과 서울 거리, 도쿄 지하철은 Pexels 영상이다. 웨이퍼는 ROAD TO $50K에서 제작한 AI 재현 영상이다. 항만은 기존 프로젝트에 사용한 Pexels 자료 화면으로 특정 수출항을 가리키지 않는다.</p>'+links('dawn','port','street','tokyo')+'<p>일본 편의 횡단보도는 <a href="https://www.pexels.com/video/time-lapse-video-of-the-busy-famous-shibuya-crossing-4200101/" target="_blank" rel="noopener noreferrer">도쿄 시부야 교차로 · Sheraz Khan / Pexels ↗</a> 자료 영상이다. 당시 생활수준을 보여주는 기록으로 사용하지 않았다. 같은 촬영분의 서로 다른 구간을 골라 화면과 속도를 조정했다.</p>'+
  '<p>3·4장 자료 영상은 촬영 당시의 도시와 업무 현장을 담았다. 통계 대상 연도에 촬영한 기록은 아니며, 사무실 화면은 특정 기업이나 국가를 지칭하지 않는다.<br><a href="https://www.pexels.com/video/drone-footage-of-samuel-beckett-bridge-4003029/" target="_blank" rel="noopener noreferrer">더블린 리피강 · Luciann Photography / Pexels ↗</a><br><a href="https://www.pexels.com/video/view-from-outside-of-people-working-in-offices-9674159/" target="_blank" rel="noopener noreferrer">사무실 자료화면 · Adrian Frentescu / Pexels ↗</a><br><a href="https://www.pexels.com/video/ridding-a-trams-in-the-city-4995943/" target="_blank" rel="noopener noreferrer">취리히 트램 · Amer Mansour / Pexels ↗</a><br><a href="https://www.pexels.com/video/finance-nyse-wall-street-new-york-city-4319342/" target="_blank" rel="noopener noreferrer">뉴욕증권거래소 · CityXcape / Pexels ↗</a><br><a href="https://www.pexels.com/video/view-of-city-in-timelapse-mode-1824697/" target="_blank" rel="noopener noreferrer">싱가포르 마리나베이 · Thet Tun Aung / Pexels ↗</a></p><p class="sub">본편 음악은 기존 프로젝트의 Sound 오리지널 음원을 재편집했다. 일본 편에서는 열차 장면부터 다음 곡으로 이어진다. 서체는 Pretendard와 본 프로젝트의 명조체를 사용했다.</p></details>'+ "<details class=\"fonts\"><summary>서체 라이선스</summary><h4>Pretendard</h4><pre lang=\"en\">Copyright (c) 2021, Kil Hyung-jin (https://github.com/orioncactus/pretendard),\nwith Reserved Font Name Pretendard.\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttps://scripts.sil.org/OFL\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION &amp; CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n</pre><h4>Serif</h4><pre lang=\"en\">Copyright 2012 Google Inc. All Rights Reserved.\n\nThis Font Software is licensed under the SIL Open Font License,\nVersion 1.1.\n\nThis license is copied below, and is also available with a FAQ at:\nhttp://scripts.sil.org/OFL\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font\ncreation efforts of academic and linguistic communities, and to\nprovide a free and open framework in which fonts may be shared and\nimproved in partnership with others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded,\nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply to\nany document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software\ncomponents as distributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to,\ndeleting, or substituting -- in part or in whole -- any of the\ncomponents of the Original Version, by changing formats or by porting\nthe Font Software to a new environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION &amp; CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed,\nmodify, redistribute, and sell modified and unmodified copies of the\nFont Software, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components, in\nOriginal or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the\ncorresponding Copyright Holder. This restriction only applies to the\nprimary font name as presented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created using\nthe Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n</pre></details>";
@@ -1502,7 +1503,7 @@ const JAPAN_DATA={"JPN":[{"year":2011,"usd":50540.45064585467,"lc":4033482.74702
 /* One chapter, one clock. Manual readings stay separate from the narrated observations. */
 const jpEl=id('jp'),jpSvg=id('jp-chart'),jpSlider=id('jp-year'),jpTargets=id('jp-select');
 const jpSeries=JAPAN_DATA,jpNames={JPN:'일본',KOR:'한국',CAN:'캐나다',SGP:'싱가포르',USA:'미국'};
-const jpFactors=['real','price','ofi','pop','fx'],jpTerms=['실질 생산','물가','국외소득','인구','달러 환산'];
+const jpFactors=['real','price','ofi','pop','fx'],jpTerms=['실질 생산','물가','국외소득','인구','달러 환산 효과'];
 const jpSign=(n,d=0)=>(Math.abs(n)<1e-7?'':n<0?'−':'+')+dec(Math.abs(n),d);
 const jpPct=(a,b)=>jpSign((a/b-1)*100,1)+'%';
 const jpFactorTotal=c=>c.real+c.price+c.ofi+c.pop;
@@ -1814,7 +1815,7 @@ function jpNotes(){
  '<p>로그평균 디비지아 지수 분해(LMDI)를 사용했다. 두 해의 달러 소득을 A와 B라 할 때 로그평균은 (B − A) ÷ ln(B/A)이고, 같으면 A다. 각 요인 값의 비율에 자연로그를 취한 뒤 로그평균을 곱한다. 인구와 환산율은 역수를 쓴다.</p>'+
  '<p>기여액은 변화를 나눠 본 회계상 수치다. 환율을 한 해의 값으로 고정한 가정과 다르며, 정책 효과나 인과관계를 식별할 수 없다. 달러 표시액만으로 가계의 실질 구매력을 판단할 수도 없다.</p></details>'+
  '<h3>비교 기준과 출처</h3><p class="sub">세계은행 WDI 2026년 12월 16일 갱신 자료와 ROAD TO $50K 분석을 사용했다. 1인당 명목 GNI는 당해 미 달러 GNI 총액을 인구로 나눈 값이다. 아틀라스 방식 및 구매력평가 환산액과 구분한다. 앞서 살펴본 11개국 가운데 2011년에 처음 도달한 네 나라를 모두 표시했다.</p>'+
- '<p class="sub">국가 간 비교에는 한국도 WDI를 썼다. 한국의 2025년 값은 36,957.67달러로, 한국은행 국민계정의 국내 공표액 36,963.4달러와 조금 다르다.</p>'+
+ '<p class="sub">국가 간 비교에는 한국도 WDI를 썼다. 한국의 2025년 값은 36,957.67달러로, 한국은행 국민계정의 국내 공표액 36,963.4달러와 조금 다르다. 같은 원화 GNI와 인구에 각 자료의 연평균 원·달러 환율(세계은행 1,422.4408원, 한국은행 1,422.22원)을 적용하면 두 수치가 재현된다. 국내 설명에는 한국은행, 14개국 비교에는 세계은행 값을 썼다.</p>'+
  links('gni','people','data')+
  '<p class="sub">'+[['NY.GNP.MKTP.CN','자국 통화 GNI'],['NY.GDP.MKTP.KN','실질 GDP'],['NY.GDP.MKTP.CN','명목 GDP']].map(([k,x])=>'<a href="https://data.worldbank.org/indicator/'+k+'" target="_blank" rel="noopener noreferrer">'+x+' ↗</a>').join('　')+'</p>';
  const slider=id('jp-note-year'),chart=id('jp-note-plot'),J=jpSeries.JPN,K=jpSeries.KOR;
@@ -2462,7 +2463,7 @@ function ch4Swiss(t){
  once(ch4Get('window'),year+' → 2003');
  ch4Get('trace').setAttribute('d',ch4Line(i));
  const slider=ch4Get('base');
- slider.value=year;slider.setAttribute('aria-valuetext',year+'년, 환산율 변동 기여분 '+dec(share*100,1)+'%');
+ slider.value=year;slider.setAttribute('aria-valuetext',year+'년, 달러 환산 효과 '+dec(share*100,1)+'%');
  [...ch4Get('points').children].forEach((dot,j)=>{
    dot.className=j===i?'chosen':j>=i?'active':'';
    dot.firstElementChild.hidden=j!==i&&j!==6;
@@ -2536,11 +2537,11 @@ function fourSheet(key){
  const d=ch4CH[year-1997],result=ch4Balance(d);
  details.innerHTML=title('스위스의 출발점을 바꾸면')+
   '<p>1995년 처음 5만 달러를 넘고 1997년 다시 밑돌았다. 2001년 저점을 거쳐 2003년 5만 달러를 되찾았다. 복귀한 해 실질 GDP는 전년보다 0.28% 줄었다.</p>'+
-  '<h3>'+year+'년부터 2003년까지</h3><p>1인당 명목 GNI는 '+dec(d.gni)+'달러에서 '+dec(ch4End.gni)+'달러로 올랐다. 증가액 '+dec(result.gain)+'달러 중 환산율 변동 기여분은 <b>'+dec(result.amount)+'달러('+dec(100*result.share,1)+'%)</b>다.</p>'+
-  compareTable(['항목','기여액 · 미 달러'],['실질 GDP','GDP 디플레이터','GNI와 GDP의 비율','인구','환산율 변동'].map((name,i)=>[name,ch4Signed(result.terms[i])]))+
+  '<h3>'+year+'년부터 2003년까지</h3><p>1인당 명목 GNI는 '+dec(d.gni)+'달러에서 '+dec(ch4End.gni)+'달러로 올랐다. 증가액 '+dec(result.gain)+'달러 중 환율 변동에 따른 달러 환산 효과는 <b>'+dec(result.amount)+'달러('+dec(100*result.share,1)+'%)</b>다.</p>'+
+  compareTable(['항목','기여액 · 미 달러'],['실질 GDP','GDP 디플레이터','GNI와 GDP의 비율','인구','달러 환산 효과'].map((name,i)=>[name,ch4Signed(result.terms[i])]))+
   '<p class="sub">기여액은 두 시점의 차이를 항목별로 나눈 회계상 금액이다. 정책 효과나 인과관계를 추정하지 않았다. 반올림으로 합계가 다를 수 있다.</p>'+
   '<h3>복귀한 해를 2003년으로 고정하면</h3><p class="sub">각 해부터 2003년까지의 증가액 중 환산 항목의 비중을 비교했다. 환산율은 명목 GNI의 프랑 금액을 달러 금액으로 나눈 내재 환산율이다. 공식 연평균 시장환율과 다를 수 있다.</p>'+
-  compareTable(['연도','GNI · 달러','프랑/달러','환산율 변동 기여율'],ch4CH.map(x=>[x.year,dec(x.gni),dec(x.fx,4),x===ch4End?'―':dec(ch4Balance(x).share*100,1)+'%']))+
+  compareTable(['연도','GNI · 달러','프랑/달러','달러 환산 효과(%)'],ch4CH.map(x=>[x.year,dec(x.gni),dec(x.fx,4),x===ch4End?'―':dec(ch4Balance(x).share*100,1)+'%']))+
   '<details><summary>일본과 반대 방향으로 작용한 환산</summary><p>비교 기간 일본은 1달러와 바꾸는 데 필요한 엔화가 늘었다. 반면 스위스에서는 '+year+'년 '+dec(d.fx,4)+'프랑에서 2003년 '+dec(ch4End.fx,4)+'프랑으로 줄었다. 같은 프랑 금액을 더 많은 달러로 바꿀 수 있었다.</p>'+sheetButton('jp','일본과 한국 비교')+'</details>'+
   '<details><summary>로그평균 디비지아 지수 분해법</summary><p>실질 GDP × GDP 디플레이터 × (명목 GNI ÷ 명목 GDP) ÷ 인구 ÷ 환율로 1인당 달러 GNI를 계산한다. 환율은 1달러당 프랑 값이다.</p><p>끝 금액을 B, 시작 금액을 A라 하면 각 항목 기여액은 (B − A) ÷ ln(B/A)에 해당 항목의 변화 배율에 대한 자연로그를 곱한 값이다. 인구와 환율은 역수로 계산한다. 이 방법으로 다섯 기여액을 더하면 반올림 전 실제 증가액과 일치한다.</p></details>'+
   '<p class="sub">세계은행　'+[['NY.GNP.MKTP.CD','달러 GNI'],['NY.GNP.MKTP.CN','프랑 GNI'],['NY.GDP.MKTP.CN','명목 GDP'],['NY.GDP.MKTP.KN','실질 GDP'],['NY.GDP.MKTP.KD.ZG','성장률'],['SP.POP.TOTL','인구']].map(([k,l])=>ch4Source(k,'CH',l)).join('　')+'</p>';
@@ -2750,7 +2751,7 @@ function fiveSheet(key){
   '<h3>마지막 해에 가려진 기록</h3><p>10년째 5만 달러 이상이었던 '+fNum+'개국 중 '+fRows.filter(c=>c.end&&!c.continuous).map(c=>c.name).join('·')+' 등 4개국은 도중에 5만 달러를 밑돌았다. 한 차례도 밑돌지 않은 나라는 '+fKept+'개국이었다. 10년 뒤에도 5만 달러 미만인 2개국은 '+fRows.filter(c=>!c.end).map(c=>c.name).join('·')+'였다.</p>'+source+sheetButton('world','처음 선정한 11개국');
  }else if(key==='decompose'){
   details.innerHTML=title('같은 10년, 다른 환산액')+'<p>2011년에서 2021년까지 1인당 명목 GNI가 얼마나 늘었는지 요인별로 나눴다. 미국은 자국 통화가 곧 달러다. 싱가포르에서는 달러 환산 항목이 증가액을 약 3,953달러 줄이는 쪽으로 작용했다.</p>'+
-   compareTable(['미 달러','미국','싱가포르'],[['2011년',...['USA','SGP'].map(k=>dec(fFind(k).entry))],...['실질 생산','물가','GNI/GDP 비율','인구','달러 환산'].map((name,i)=>[name,...['USA','SGP'].map(k=>fPrint(fContrib[k][i]))]),['증가액',...['USA','SGP'].map(k=>fPrint(fContrib[k].reduce((a,b)=>a+b)))],['2021년',...['USA','SGP'].map(k=>dec(fFind(k).rows[9].value))]])+
+   compareTable(['미 달러','미국','싱가포르'],[['2011년',...['USA','SGP'].map(k=>dec(fFind(k).entry))],...['실질 생산','물가','GNI/GDP 비율','인구','달러 환산 효과'].map((name,i)=>[name,...['USA','SGP'].map(k=>fPrint(fContrib[k][i]))]),['증가액',...['USA','SGP'].map(k=>fPrint(fContrib[k].reduce((a,b)=>a+b)))],['2021년',...['USA','SGP'].map(k=>dec(fFind(k).rows[9].value))]])+
    '<p>싱가포르는 2015년에 51,848.75달러로 선에 가장 가까워졌다. 미국은 2020년에 전년보다 감소했지만 64,739.78달러였다.</p><button data-country="USA">미국의 기록</button><button data-country="SGP">싱가포르의 기록</button>'+
    '<details><summary>기여액 계산 방법</summary><p>1인당 달러 GNI를 실질 GDP × GDP 디플레이터 × 명목 GNI/GDP × 인구의 역수 × 자국 통화 한 단위당 달러로 표현한다. 각 요인의 두 시점 간 로그 차이에 1인당 달러 GNI의 로그평균을 곱한 값이 기여액이다. 이 다섯 값은 반올림 전에 전체 증감과 일치한다.</p><p>환산 항목은 달러 GNI를 현지 통화 GNI로 나눈 비율로 구했다. 각 항목은 회계상 분해한 값이다. 정책이나 환율 변화가 경제에 미친 인과 효과를 뜻하지 않는다.</p></details>'+source;
  }else if(key==='margin'){
@@ -2793,6 +2794,9 @@ function sixRun(s=state.six){
  const gap=a[0]-50000;
  return {fx,rateUp,krw,a,b,gap,fall:gap*100/a[0],gain:100*(krw[1]/krw[0]-1)};
 }
+const usdPrecision=v=>{let d=2;while(d<8&&v!==50000&&Number(v.toFixed(d))===50000)d++;return d};
+const detailAmount=v=>sideOfLine(v)===0?'50,000.00':usdPrecision(v)===8&&v!==50000&&Number(v.toFixed(8))===50000?levelText(v):dec(v,usdPrecision(v));
+const detailGap=v=>sideOfLine(v)===0?'0.00':Math.abs(v-50000)<5e-9&&v!==50000?(v<50000?'−':'＋')+'0.00000001 미만':sFixed(v-50000,usdPrecision(v));
 const sFixed=(v,n=1)=>v>0?'+'+dec(v,n):v<0?'−'+dec(-v,n):dec(0,n);
 const sixKeys={xFx:'fx',xReal:'real',xShock:'shock'};
 for(const [k,field] of Object.entries(sixKeys)){
@@ -2907,7 +2911,7 @@ function sTrialDraw(t){
   el.value=value;el.style.setProperty('--p',100*(value-el.min)/(el.max-el.min)+'%');
   once(el.previousElementSibling,k==='fx'?int(value)+'원':sFixed(value)+'%');
  }
- sixSvg('sChart',h,'환율 상승 시점만 바꾼 두 경로. 2028년 '+int(a[1])+'달러와 '+int(b[1])+'달러. 2029년 '+int(a[2])+'달러.',(w,txt,line,dot)=>{
+ sixSvg('sChart',h,'환율 상승 시점만 바꾼 두 경로. 2028년 '+spokenAmount(a[1])+'와 '+spokenAmount(b[1])+'. 2029년 '+spokenAmount(a[2])+'.',(w,txt,line,dot)=>{
  const lo=Math.min(50000,...a,...b),hi=Math.max(50000,...a,...b),r=Math.max(hi-lo,1000);
  const x=i=>w*(.115+i*.385),y=v=>h*(.73-.5*(v-lo)/r);
  const pts=values=>values.map((v,i)=>[x(i),y(v)]),p=pts(a),q=pts(b);
@@ -2929,7 +2933,7 @@ function sTrialDraw(t){
  const [base,y28,y29]=a.map(sideOfLine),late28=sideOfLine(b[1]);
  const first=base<0?'2027년부터 5만 달러에 미치지 못한다.':base===0?'2027년은 정확히 5만 달러다.':y28<0?'이듬해, 다시 5만 달러 아래로 내려간다.':y28===0?'이듬해 소득은 정확히 5만 달러다.':'이듬해에도 5만 달러를 웃돈다.';
  const last=trialComment(base,y28,y29,late28,s.shock);
- once(id('sResult'),manual?last:t<411?(s.shock===0?'환율이 그대로라면?':'환율이 '+int(fx)+'원에서 '+dec(rateUp,2).replace(/\.?0+$/,'')+'원으로 바뀐다면?'):t<418?first:t<421.1?(s.shock===0?'두 경로가 겹친다.':'같은 변화가 1년 늦게 온다면?'):t<425.8?last:'두 경로 모두 2029년에는 '+levelText(a[2])+'달러다.');
+ once(id('sResult'),manual?last:t<411?(s.shock===0?'환율이 그대로라면?':'환율이 '+int(fx)+'원에서 '+dec(rateUp,2).replace(/\.?0+$/,'')+'원으로 바뀐다면?'):t<418?first:t<421.1?(s.shock===0?'두 경로가 겹친다.':'같은 변화가 1년 늦게 온다면?'):t<425.8?last:'두 경로 모두 2029년에는 '+spokenAmount(a[2])+'다.');
 
 
 
@@ -2961,8 +2965,8 @@ function sLink(href,name){return '<a href="'+href+'" target="_blank" rel="noopen
 function sixTable(){
  const {fx,rateUp,krw,a,b,gap,gain,fall}=sixRun();
  return '<p>2027년에는 연평균 1달러 '+int(fx)+'원에서 <b>'+dec(a[0])+'달러</b>다. '+vsLine(a[0])+(sideOfLine(a[0])===0?'':gap>0?' 이 금액의 '+dec(fall,3)+'%가 기준선까지의 여유다.':' 기준선에 닿으려면 '+dec(-fall,3)+'% 늘어야 한다.')+'</p>'+
- '<p>2028년의 원화 기준 1인당 명목 GNI 증감률은 '+sFixed(gain,2)+'%다. 두 경로의 원화 소득은 같다. 연평균 환율은 한 번 '+dec(rateUp,2)+'원으로 바뀐 뒤 유지한다.</p>'+
- compareTable(['가정','2027','2028','2029'],[['1인당 GNI(원)',...krw.map(int)],['2028년 변동($)',...a.map(n=>dec(n))],['2029년 변동($)',...b.map(n=>dec(n))],['2028년 변동 시 차이($)',...a.map(n=>sFixed(n-50000,2))],['2029년 변동 시 차이($)',...b.map(n=>sFixed(n-50000,2))]]);
+ '<p>2028년의 원화 기준 1인당 명목 GNI 증감률은 '+sFixed(gain,2)+'%다. 두 경로의 원화 소득은 같다. 연평균 환율은 '+(fx===rateUp?dec(fx,2)+'원으로 유지한다.':'한 번 '+dec(rateUp,2)+'원으로 바뀐 뒤 유지한다.')+'</p>'+
+ compareTable(['가정','2027','2028','2029'],[['1인당 GNI(원)',...krw.map(int)],['2028년 변동($)',...a.map(detailAmount)],['2029년 변동($)',...b.map(detailAmount)],['2028년 변동 시 차이($)',...a.map(detailGap)],['2029년 변동 시 차이($)',...b.map(detailGap)]]);
 }
 function sixSheet(key){
  const go=(k,n)=>'<button data-sheet="'+k+'">'+n+'</button>';
@@ -2983,7 +2987,7 @@ function sixSheet(key){
    '<p>분자는 무역협회 K-stat의 MTI 831 월별 수출액을 합산했다. 분모는 관세청의 통관 기준 수출 총액 확정치다. 두 기관의 반도체 품목 분류가 달라 품목액은 두 해 모두 MTI 831로 고정했다.</p><p>상품수출액에는 수입 부품의 가치도 들어간다. 수출에서 차지하는 비중으로 국내 부가가치나 국민소득 기여율을 알 수는 없다.</p>'+
    src(links([['https://stat.kita.net/','한국무역협회 K-stat · 2026.10.18 저장'],['https://www.customs.go.kr/kcs/na/ntt/selectNttInfo.do?bbsId=1362&mi=2891&nttSn=10179763&nttSnUrl=94e483116f9b898190458b9bf79546a3','관세청 · 2026.10.15 확정치'],['https://www.motir.go.kr/kor/article/ATCL3f49a5a8c/172316/view?mno=&pageIndex=1','산업통상부 · 2026년 1~9월 누계 대조']]))+go('six','7장 자료와 가정');
  }else if(key==='output6'){
-  out=title('한 사람이 만들어 내는 부가가치')+'<p>2023년 산업별 부가가치를 해당 산업 취업자 수로 나눴다. 제조업은 OECD 제조업 평균과, 서비스업은 OECD 서비스업 평균과 비교한다. 100의 기준액이 서로 다르다.</p>'+
+  out=title('한 사람이 만들어 내는 부가가치')+'<p>2023년 취업자당 노동생산성을 구매력평가 기준으로 비교했다. 자료를 확보할 수 있는 OECD 회원국은 제조업 37개국, 서비스업 33개국이다. 각 산업의 OECD 평균을 100으로 환산했다. 100의 기준액이 달라 두 지수로 산업 간 절대 생산성을 비교할 수 없다.</p>'+
    compareTable(['취업자당','한국','OECD 평균','평균=100'],dSix.lab.map(([k,a,b])=>[k,int(a),int(b),dec(100*a/b,1)]))+
    '<p>2020년 불변 구매력평가 달러 기준이다. 근로시간이나 산업 구성에 따라 값이 달라질 수 있다. 환율·물가·인구 변화도 달러 기준 1인당 국민소득에 영향을 준다. 개인의 임금이나 숙련도와 구분해야 한다.</p>'+
    src(sLink('https://www.nabo.go.kr/board/file/down.do?fid=33318971#page=52','국회예산정책처 · 표 Ⅱ-10, Ⅱ-11'))+go('work6','일하는 사람의 수는 어떻게 변했을까');
@@ -3000,7 +3004,7 @@ function sixSheet(key){
  }else if(key==='conditions'){
   out=title('환율이 오르는 해가 달라지면')+'<p>2027년은 정부의 명목 GDP 성장률 전망 등을 활용한 databrew의 조건부 추산이다. 5만 달러 달성은 정부의 공식 전망이 아니다. 이후 2년은 시점의 차이를 보기 위한 가정이다.</p>'+
    go('calc','2027년 원화 소득의 출발점')+'<h3>2028·2029년의 가정</h3><div class="sAdvanced">'+
-   [['real','연 실질 GDP 성장률',-3,7,.1],['prices','연 GDP 디플레이터 상승률',-2,6,.1],['pop','연 총인구 증감률',-2,2,.1],['nfi','국외순수취본원소득 / 명목 GDP',-3,5,.00001],['shock','일회성 원·달러 환율 상승폭',0,15,.1]].map(([k,n,min,max,step])=>'<label for="extra-'+k+'">'+n+'<output>'+sFixed(state.six[k],k==='nfi'?3:1)+'%</output></label><input id="extra-'+k+'" data-extra="'+k+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+state.six[k]+'">').join('')+
+   [['real','연 실질 GDP 성장률',-3,7,.1],['prices','연 GDP 디플레이터 상승률',-2,6,.1],['pop','연 총인구 증감률',-2,2,.1],['nfi','국외순수취본원소득 / 명목 GDP',-3,5,.00001],['shock','일회성 원·달러 환율 상승폭',0,15,.1]].map(([k,n,min,max,step])=>'<label for="extra-'+k+'">'+n+'<output>'+sFixed(state.six[k],k==='nfi'?5:1)+'%</output></label><input id="extra-'+k+'" data-extra="'+k+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+state.six[k]+'">').join('')+
    '</div><div id="sReadout">'+sixTable()+'</div><p>원화 1인당 명목 GDP는 전년 값에 (1 + 실질 성장률) × (1 + GDP 디플레이터 상승률) ÷ (1 + 인구 증감률)을 곱했다. 여기에 (1 + 해당 연도 국외순수취본원소득의 GDP 대비 비율)을 한 번 곱하고 연평균 원·달러 환율로 나눴다. 모든 비율은 소수로 변환한다.</p>'+
    '<p>국외소득 비율의 기본값은 2027년에 적용한 5년 평균이다. 이 비율을 매년 성장률에 더하지 않는다. 환율은 지정한 해에만 오르고 그 밖의 해에는 전년과 같다. 환율이 생산·물가 등에 미치는 파급은 제외했다.</p>'+
    '<p>기준선과의 차이는 1인당 명목 GNI에서 5만 달러를 뺀 값이다. 하락 여력은 이 차이를 출발 금액으로 나눈 비율이다. 국가의 위기 대응력이나 향후 하락 확률을 뜻하지 않는다.</p><button data-go="249">두 경로를 한 화면에서 보기</button>'+go('six','7장 자료와 가정');
@@ -3014,7 +3018,7 @@ function sixSheet(key){
  $$('[data-extra]').forEach(el=>el.oninput=()=>{
   const k=el.dataset.extra;
   state.six[k]=+el.value;
-  once(el.previousElementSibling.querySelector('output'),sFixed(+el.value,k==='nfi'?3:1)+'%');
+  once(el.previousElementSibling.querySelector('output'),sFixed(+el.value,k==='nfi'?5:1)+'%');
   id('sReadout').innerHTML=sixTable();render();
  });
  return true;

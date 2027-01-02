@@ -27,6 +27,13 @@ def test_threshold_equality_missingness_and_time_direction():
 
 def test_web_snapshot_and_existing_race_match_every_country_year():
     edition = build()
+    # The archival file displays cents. The analysis file must retain the source ratio.
+    def values(code):
+        records = read(ROOT / "data/raw" / f"wb_{code}.json")["records"]
+        return {(r["countryiso3code"], int(r["date"])): r["value"]
+                for r in records if r["value"] is not None}
+
+    totals, population = values("NY.GNP.MKTP.CD"), values("SP.POP.TOTL")
     # Poll timestamps and API URLs can change even when every value is identical.
     # The release-only --check also compares source metadata.
     saved = read(EDITION / "paths.json")
@@ -41,17 +48,24 @@ def test_web_snapshot_and_existing_race_match_every_country_year():
     assert {iso for iso, c in countries.items() if c["series"]} == previous.keys()
     for iso, row in previous.items():
         c = countries[iso]
-        assert row["series_1980_2025"] == [
+        exact = {y: totals[iso, y] / population[iso, y]
+                 for y in range(edition["meta"]["startYear"], edition["meta"]["endYear"] + 1)
+                 if (iso, y) in totals and population.get((iso, y), 0) > 0}
+        assert c["series"] == [dict(year=y, value=round(v, 2)) for y, v in exact.items()], iso
+        assert row["series_1980_2025"] == [dict(year=y, gni_pc=v) for y, v in exact.items() if y >= 1980], iso
+        assert [dict(year=p["year"], gni_pc=round(p["gni_pc"], 2)) for p in row["series_1980_2025"]] == [
             dict(year=p["year"], gni_pc=p["value"]) for p in c["series"] if p["year"] >= 1980
         ]
         assert row["first_reached"] == {f"k{k}": c[f"first{k}"] for k in (10, 20, 30, 40, 50)}
-        assert c["peak"] == row["peak_gni_pc"]
-        assert c["latest"] == row["latest_gni_pc"]
+        assert row["peak_gni_pc"] == max(exact.values())
+        assert row["latest_gni_pc"] == exact[max(exact)]
+        assert c["peak"] == round(row["peak_gni_pc"], 2)
+        assert c["latest"] == round(row["latest_gni_pc"], 2)
         if not c["first50"]:
             continue
         if c["years30to50"] is not None:
             assert c["years30to50"] == row["durations"]["30k_to_50k"]
-        sub = {r["year"]: r["value"] for r in c["series"] if r["year"] >= c["first50"]}
+        sub = {year: v for year, v in exact.items() if year >= c["first50"]}
         below = [y for y, v in sub.items() if v < 50_000]
         assert below == (row["post_50k_drop"] or {}).get("drop_years", [])
         assert c["exits"] == [y for y in below if y - 1 in sub and y - 1 not in below]
@@ -60,7 +74,8 @@ def test_web_snapshot_and_existing_race_match_every_country_year():
             worst = min([0.0] + [100 * (sub[t] / sub[s] - 1) for s, t in combinations(sub, 2)])
             assert abs(worst - c["drawdownPct"]) < 0.0001, iso
         for t in (5, 10, 15):
-            assert c[f"plus{t}"] == sub.get(c["first50"] + t)
+            future = sub.get(c["first50"] + t)
+            assert c[f"plus{t}"] == (None if future is None else round(future, 2))
     with (EDITION / "paths.csv").open(encoding="utf-8-sig", newline="") as file:
         rows = list(csv.DictReader(file))
         assert len(rows) == len(countries) and {r["세계은행 코드"] for r in rows} == countries.keys()

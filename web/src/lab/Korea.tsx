@@ -54,7 +54,7 @@ function exchangeRate(sim: SimulatorConfig): Note | undefined {
     rows: [["환율 그대로", next.value], ["환율 +" + shockFx + "%", stressed.value, true]],
     title: "5만 달러를 넘은 뒤 원화가 약해진다면",
     evidence: "기준 경로에서 한국은 " + first.year + "년 " + integer(first.value) + "달러로 처음 5만 달러를 넘는다. 이듬해 달러당 원화 환율이 " + shockFx + "% 오르면 달러 소득은 " + integer(stressed.value) + "달러로 내려간다.",
-    takeaway: "실질 GDP와 GDP 디플레이터가 각각 연 2% 오르고, 인구가 0.1% 줄며, 순본원소득이 GDP의 1.7%를 유지한다는 가정이다. 성장률이 달라지면 감당할 수 있는 환율 상승폭도 바뀐다.",
+    takeaway: "실질 GDP와 GDP 디플레이터가 각각 연 2% 오르고, 인구가 0.1% 줄며, 순본원소득 비율은 GDP의 1.7%로 둔 별도 실험이다. 2025년 실적이나 본편의 5년 평균과 구분한다. 성장률이 달라지면 감당할 수 있는 환율 상승폭도 바뀐다.",
     sources: [["계산 근거와 가정", "./edition/retention.md"]],
   };
 }

@@ -136,7 +136,7 @@ export function decomposeGniChange(row0: FormulaYearRow, row1: FormulaYearRow): 
     },
     {
       key: "fx",
-      label_ko: "달러 환산율 변화",
+      label_ko: "달러 환산 효과",
       usd_change: cFx,
       log_pct: ((row1.fx_lcu_per_usd / row0.fx_lcu_per_usd) - 1) * 100,
       share_of_change_pct: share(cFx),

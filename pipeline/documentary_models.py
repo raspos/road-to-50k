@@ -6,6 +6,7 @@ import json
 import math
 import subprocess
 from itertools import product
+from functools import lru_cache
 
 from pipeline.documentary import ROOT, indicator, read
 
@@ -53,16 +54,23 @@ def lmdi(factors, iso, a, b):
     return [L * math.log(end / start) for start, end in zip(x, y)]
 
 
+@lru_cache
+def korea_base():
+    return indicator("NY.GNP.MKTP.CD")[0]["KOR", 2025] / indicator("SP.POP.TOTL")[0]["KOR", 2025]
+
+
 def verify_path(path, assumptions, shock):
     """Use direct year powers and replace exactly one FX term on the shock path."""
     g, d, n, f, s = (k / 100 for k in assumptions)
-    levels = {2025: 36_957.67}
+    base = korea_base()
+    premium = 2_717_062.8 / 2_676_674.8
+    levels = {2025: base}
     first = None
     for t in range(1, 36):
         rate = (1 + f) ** t
         if shock == "early" or (shock is True and first is not None):
             rate *= 1.10 / (1 + f)
-        value = 36_957.67 * (1 + g)**t * (1 + d)**t * (1 + s) / (1.0151 * (1 + n)**t * rate)
+        value = base * (1 + g)**t * (1 + d)**t * (1 + s) / (premium * (1 + n)**t * rate)
         if first is None and value >= 50_000:
             first = 2025 + t
         levels[2025 + t] = value
@@ -94,7 +102,8 @@ def main():
             print(code, iso, *(f"{by_year[iso, year]:.2f}%" for year in (2011, 2022)))
     sim = read(ROOT / "data/processed/road_to_50k_data.json")["simulator"]
     assert sim["base_year"] == 2025 and sim["max_horizon_year"] == 2060
-    assert sim["base_values"]["nfi_gdp_share_pct"] == 1.51
+    assert round(sim["base_values"]["nfi_gdp_share_pct"], 2) == 1.51
+    assert abs(sim["base_values"]["nfi_gdp_share_pct"]-100*(2_717_062.8/2_676_674.8-1)) < 1e-12
     assert {item["id"] for item in actual["paths"]} == PARAMS.keys()
     for item in actual["paths"]:
         name = item["id"]

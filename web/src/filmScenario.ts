@@ -14,6 +14,10 @@ export const filmRanges: Record<keyof FilmControls,[number,number,number]> = {
 };
 
 export function filmOutlook(p: FilmControls) {
+  for (const key of Object.keys(filmRanges) as (keyof FilmControls)[]) {
+    const [min,max] = filmRanges[key];
+    if (!Number.isFinite(p[key]) || p[key] < min || p[key] > max) throw new RangeError("Invalid input " + key);
+  }
   const o = filmBasis;
   const gdp = o.gdpKrw2025 * (1 + o.growth2026/100) * (1 + o.growth2027/100) / o.population2027;
   const won = gdp * (1 + o.premiumPct/100);

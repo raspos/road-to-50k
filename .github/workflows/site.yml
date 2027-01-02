@@ -12,7 +12,7 @@ on:
         options: [data, pages]
         default: data
   push:
-    branches: [main]
+    branches: [main, 'review/001-gpt-data']
 
 permissions:
   contents: read
@@ -25,6 +25,7 @@ jobs:
     if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.job == 'data')
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    # Candidate inputs never replace main. Missing ECOS credentials must fail closed.
     permissions:
       contents: write
     steps:
@@ -35,9 +36,27 @@ jobs:
         with:
           python-version: '3.12'
           cache: pip
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
       - run: pip install -r requirements.txt
-      - run: python -m pipeline.update
       - run: python -m pytest -q tests
+      - run: python -m pipeline.update
+        env:
+          ECOS_API_KEY: ${{ secrets.ECOS_API_KEY }}
+      - run: python -m pipeline.edition_guard monthly
+      - name: Verify the independently regenerated candidate
+        run: python -m pytest -q tests/test_data_and_math.py tests/test_narratives.py tests/test_ecos.py tests/test_release_001.py::test_rebuild_matches_all_downloaded_fields
+      - name: Archive comparison or provider failure without publishing
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: review-only-${{ github.run_id }}-${{ github.run_attempt }}
+          if-no-files-found: warn
+          path: |
+            artifacts/ecos/
+            artifacts/data-review/
+            data/raw/wb_*.json
       - name: Preserve candidate data separately for editorial review
         run: |
           git config user.name "databrew-bot"
@@ -49,7 +68,7 @@ jobs:
           fi
 
   build-pages:
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.job == 'pages'))
+    if: github.event_name == 'push' || (github.ref == 'refs/heads/main' && github.event_name == 'workflow_dispatch' && inputs.job == 'pages')
     runs-on: ubuntu-latest
     outputs:
       archive: ${{ format('github-pages-{0}', github.run_attempt) }}
@@ -74,7 +93,10 @@ jobs:
         working-directory: web
       - run: npm run build
         working-directory: web
+      - name: Verify frozen release after build
+        run: python -m pipeline.edition_guard verify
       - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main'
         with:
           name: github-pages-${{ github.run_attempt }}
           path: web/dist

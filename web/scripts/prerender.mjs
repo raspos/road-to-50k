@@ -13,9 +13,9 @@ const server = await createServer({
 try {
   const { default: Story, loadArticle } = await server.ssrLoadModule("/src/Story.tsx");
   const story = renderToString(createElement(Story, { initialArticle: await loadArticle() }));
-  const file = new URL("../dist/analysis.html", import.meta.url);
+  const file = new URL("../analysis-dist/analysis.html", import.meta.url);
   const html = await readFile(file, "utf8");
-  const manifest = JSON.parse(await readFile(new URL("../dist/.vite/manifest.json", import.meta.url), "utf8"));
+  const manifest = JSON.parse(await readFile(new URL("../analysis-dist/.vite/manifest.json", import.meta.url), "utf8"));
   const entry = manifest["analysis.html"];
   const initial = (entry?.dynamicImports ?? []).map(id => manifest[id]).filter(Boolean);
   const styles = [...new Set(initial.flatMap(chunk => chunk.css ?? []))].map(path => `<link rel="stylesheet" href="./${path}">`);

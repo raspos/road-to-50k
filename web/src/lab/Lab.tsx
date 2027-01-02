@@ -27,7 +27,7 @@ async function load(paths?: PathData) {
   const list = Object.values(source.countries).sort((a,b)=>a.name.localeCompare(b.name,"ko"));
   const eligible = list.filter(c=>dataset.formula.countries[c.iso3]?.available_years.length >= 2);
   if (source.meta.endYear !== dataset.simulator.base_year ||
-    source.countries.KOR.latest !== dataset.simulator.base_values.gni_pc_usd ||
+    source.countries.KOR.latest !== Number(dataset.simulator.base_values.gni_pc_usd.toFixed(2)) ||
     source.meta.gni.collected_at !== dataset.metadata.sources["NY.GNP.MKTP.CD"].collected_at) {
     throw new Error("관측 자료와 시뮬레이션 기준 시점이 다릅니다.");
   }

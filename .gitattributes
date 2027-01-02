@@ -1,3 +1,6 @@
 web/index.html -text
 web/approved/** -text
 web/approved.json text eol=lf
+
+web/public/edition/verification.md text eol=lf
+web/public/edition/retention.md text eol=lf

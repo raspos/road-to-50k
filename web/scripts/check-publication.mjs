@@ -13,7 +13,7 @@ for(const page of [html,article,sim]){
  for(const k of page.matchAll(/<script type="application\/ld\+json">([^]*?)<\/script>/g))JSON.parse(k[1]);
 }
 assert.doesNotMatch(html,/noindex|media\/eaves|score-0728|watch-0748/);
-for(const s of ['<dt>기획·제작</dt><dd>김원</dd>','<dt>영상</dt><dd>정인혜·권다빈</dd>','const introSec=10;','const lengthSec=278;','id="sExperiment"','id="sCredits"','id="dcEnd"','id="sEnding"','id="dcHouse"','id="seriesMark"','id="trialTip"','id="fxTip"','id="fYears"','id="jp-year"','id="ch4-base"','우리의 하루는 얼마나 달라질까?','BREWMENTARY-001-0438.mp4','정부 성장률 전망 등을 토대로 한 databrew의 조건부 추산','5만 달러를 겨우 ','2015년 아일랜드 경제는 24.6% 성장했다.','환산율 변동 기여분','직접 계산해 보는 대한민국의 5만 달러'])assert(html.includes(s),s);
+for(const s of ['<dt>기획·제작</dt><dd>김원</dd>','<dt>영상</dt><dd>정인혜·권다빈</dd>','const introSec=10;','const lengthSec=278;','id="sExperiment"','id="sCredits"','id="dcEnd"','id="sEnding"','id="dcHouse"','id="seriesMark"','id="trialTip"','id="fxTip"','id="fYears"','id="jp-year"','id="ch4-base"','우리의 하루는 얼마나 달라질까?','BREWMENTARY-001-0438.mp4','정부 성장률 전망 등을 토대로 한 databrew의 조건부 추산','5만 달러를 겨우 ','2015년 아일랜드 경제는 24.6% 성장했다.','달러 환산 효과','환율 변동에 따른 달러 환산 효과','직접 계산해 보는 대한민국의 5만 달러'])assert(html.includes(s),s);
 assert.match(html,/<a id="begin" href="\.\/watch-0438\.mp4\?v=[^"]+"/);
 assert.equal(html.match(/download="BREWMENTARY-001-0438\.mp4"/g).length,3);
 for(const p of ['cover','race','dna','formula','simulator','illusion','epilogue']){

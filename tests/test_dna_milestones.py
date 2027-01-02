@@ -37,5 +37,11 @@ def test_structures_match_wdi_in_exact_milestone_and_latest_years():
             assert actual["latest_year"] == latest, (iso, key)
             for field, year in [("at_30k_val", race["first_reached"]["k30"]),
                                 ("at_50k_val", race["first_reached"]["k50"]), ("latest_val", latest)]:
-                value = None if year not in expected else round(expected[year], 4)
-                assert actual[field] == value, (iso, key, field, year)
+                raw_value = expected.get(year)
+                assert actual[field] == raw_value, (iso, key, field, year, "source precision")
+                if raw_value is not None:
+                    assert round(actual[field], 4) == round(raw_value, 4), (iso, key, field, year, "display")
+            # A value rounded before computing a trajectory would break both time windows.
+            for field in ("recent_10y_trajectory", "pre50k_trajectory"):
+                for point in actual[field]:
+                    assert point["value"] == expected[point["year"]], (iso, key, field, point["year"])

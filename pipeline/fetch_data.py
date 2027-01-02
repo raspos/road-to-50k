@@ -1,5 +1,5 @@
 """
-Fetch official raw macroeconomic data from World Bank WDI API and IMF WEO DataMapper API.
+Fetch World Bank WDI and IMF WEO data and verify the dated ECOS reference.
 Stores untouched raw JSON responses in data/raw/ with collection timestamps and metadata.
 """
 import json
@@ -230,7 +230,12 @@ def main():
     imf_path.write_text(json.dumps(imf_raw, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"  Saved {imf_path.name}")
 
-    # The checked-in ECOS benchmark is a dated reference. Preserve its original collection date.
+    # Keep the collected WDI/IMF files for review even when the separate ECOS check fails.
+    if __package__:
+        from .ecos import check_ecos
+    else:
+        from ecos import check_ecos
+    check_ecos()
     print("[fetch_data] Complete.")
 
 

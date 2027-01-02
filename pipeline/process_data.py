@@ -133,9 +133,13 @@ def load_wb_indicator(code: str) -> tuple[dict[str, dict[int, float]], dict]:
     path = RAW_DIR / f"wb_{code}.json"
     payload = json.loads(path.read_text(encoding="utf-8"))
     by_country: dict[str, dict[int, float]] = {}
+    seen = set()
     for row in payload["records"]:
         iso = row["countryiso3code"]
         yr = int(row["date"])
+        if (iso, yr) in seen:
+            raise ValueError(f"Duplicate WDI row {code} {iso} {yr}")
+        seen.add((iso, yr))
         val = row["value"]
         if val is not None:
             by_country.setdefault(iso, {})[yr] = float(val)
@@ -196,7 +200,7 @@ def main():
         series: dict[int, float] = {}
         for yr in sorted(y for y in c_gni if y >= 1970):
             if yr in c_gni and yr in c_pop and c_pop[yr] > 0:
-                series[yr] = round(c_gni[yr] / c_pop[yr], 2)
+                series[yr] = (c_gni[yr] / c_pop[yr])
         if series:
             gni_pc_by_country[iso] = series
 
@@ -209,7 +213,7 @@ def main():
         g_series: dict[int, float] = {}
         for yr in sorted(s.keys()):
             if (yr - 1) in s and s[yr - 1] > 0:
-                g_series[yr] = round(((s[yr] / s[yr - 1]) - 1.0) * 100.0, 4)
+                g_series[yr] = (((s[yr] / s[yr - 1]) - 1.0) * 100.0)
         if g_series:
             wap_growth_by_country[iso] = g_series
 
@@ -247,8 +251,8 @@ def main():
     kor_prev_year = kor_latest_year - 1
     kor_latest_val = kor_series[kor_latest_year]
     kor_prev_val = kor_series.get(kor_prev_year)
-    kor_yoy_pct = round(((kor_latest_val / kor_prev_val) - 1.0) * 100.0, 2) if kor_prev_val else None
-    kor_yoy_diff = round(kor_latest_val - kor_prev_val, 2) if kor_prev_val is not None else None
+    kor_yoy_pct = (((kor_latest_val / kor_prev_val) - 1.0) * 100.0) if kor_prev_val else None
+    kor_yoy_diff = (kor_latest_val - kor_prev_val) if kor_prev_val is not None else None
 
     # Choose ranking year where global coverage is comprehensive (2024 vs 2025)
     # Report both 2025 (latest) and 2024 (comprehensive full-country coverage) if sample size differs
@@ -499,18 +503,18 @@ def main():
 
             avail_years = sorted(s.keys())
             ly = avail_years[-1]
-            lval = round(s[ly], 4)
+            lval = (s[ly])
 
             # Recent 5 available years average (within last 7 years)
             rec_5 = [s[y] for y in avail_years if y >= latest_y - 5]
-            rec_5_avg = round(sum(rec_5) / len(rec_5), 4) if rec_5 else None
+            rec_5_avg = (sum(rec_5) / len(rec_5)) if rec_5 else None
 
             # Recent 10-year trajectory (relative to latest_y: t = -10 .. 0)
             rec_10_traj = []
             for offset in range(-10, 1):
                 ty = latest_y + offset
                 if ty in s:
-                    rec_10_traj.append({"t": offset, "year": ty, "value": round(s[ty], 4)})
+                    rec_10_traj.append({"t": offset, "year": ty, "value": (s[ty])})
 
             # Pre-50k 10-year window (t = -10 .. 0 relative to y50)
             pre50_avg = None
@@ -523,27 +527,27 @@ def main():
                 for offset in range(-10, 1):
                     ty = y50 + offset
                     if ty in s:
-                        val_r = round(s[ty], 4)
+                        val_r = (s[ty])
                         pre50_traj.append({"t": offset, "year": ty, "value": val_r})
                         if offset < 0:  # 10 years leading up to 50k: [y50-10, y50-1]
                             win_vals.append(s[ty])
                 if win_vals:
-                    pre50_avg = round(sum(win_vals) / len(win_vals), 4)
+                    pre50_avg = (sum(win_vals) / len(win_vals))
                 if y50 in s:
-                    at50_val = round(s[y50], 4)
+                    at50_val = (s[y50])
                 # Find earliest available in [y50-10, y50-8] for 10-year delta
                 start_candidates = [s[y50 + off] for off in range(-10, -7) if (y50 + off) in s]
                 end_candidates = [s[y50 + off] for off in range(0, -3, -1) if (y50 + off) in s]
                 if start_candidates and end_candidates:
-                    pre50_start_val = round(start_candidates[0], 4)
-                    pre50_change = round(end_candidates[0] - start_candidates[0], 4)
+                    pre50_start_val = (start_candidates[0])
+                    pre50_change = (end_candidates[0] - start_candidates[0])
 
             indicators_summary[k] = {
                 "latest_year": ly,
                 "latest_val": lval,
                 "recent_5y_avg": rec_5_avg,
                 "pre50k_10y_avg": pre50_avg,
-                "at_30k_val": round(s[y30], 4) if y30 in s else None,
+                "at_30k_val": (s[y30]) if y30 in s else None,
                 "at_50k_val": at50_val,
                 "pre50k_start_val": pre50_start_val,
                 "pre50k_change": pre50_change,
@@ -630,10 +634,10 @@ def main():
                 "gdp_real_lcu": c_gdp_real[y],
                 "deflator_idx": deflator,
                 "nfi_to_gdp_ratio": nfi_ratio,
-                "nfi_pct_of_gdp": round((nfi_ratio - 1.0) * 100.0, 4),
+                "nfi_pct_of_gdp": ((nfi_ratio - 1.0) * 100.0),
                 "pop": c_pop[y],
                 "fx_lcu_per_usd": fx_imp,
-                "fx_official": round(c_fx_off[y], 6) if y in c_fx_off else None,
+                "fx_official": (c_fx_off[y]) if y in c_fx_off else None,
             }
 
         formula_countries[iso] = {
@@ -656,7 +660,7 @@ def main():
     base = kor_f[str(base_year)]
 
     def cagr_pct(v1: float, v0: float, n: int) -> float:
-        return round(((v1 / v0) ** (1.0 / n) - 1.0) * 100.0, 2)
+        return (((v1 / v0) ** (1.0 / n) - 1.0) * 100.0)
 
     benchmarks = {}
     for years in (10, 5):
@@ -670,7 +674,7 @@ def main():
             "deflator_growth_pct": cagr_pct(base["deflator_idx"], start["deflator_idx"], years),
             "pop_growth_pct": cagr_pct(base["pop"], start["pop"], years),
             "fx_change_pct": cagr_pct(base["fx_lcu_per_usd"], start["fx_lcu_per_usd"], years),
-            "nfi_gdp_share_pct": round(base["nfi_pct_of_gdp"], 2),
+            "nfi_gdp_share_pct": (base["nfi_pct_of_gdp"]),
         }
 
     def weo_series(code: str) -> dict[int, float]:
@@ -696,7 +700,7 @@ def main():
     def projection_mean(series):
         if not projection_years or any(y not in series for y in projection_years):
             return None
-        return round(sum(series[y] for y in projection_years) / len(projection_years), 2)
+        return (sum(series[y] for y in projection_years) / len(projection_years))
 
     imf_pop_cagr = None
     if projection_years and min(imf_pop.get(base_year, 0), imf_pop.get(last_projection, 0)) > 0:
@@ -708,15 +712,15 @@ def main():
         "target_gni_pc_usd": 50000,
         "max_horizon_year": base_year + 35,
         "base_values": {
-            "gni_pc_usd": round(base["gni_pc_usd"], 2),
-            "gdp_pc_usd": round(observed_gdp_usd / base["pop"], 2) if observed_gdp_usd else None,
+            "gni_pc_usd": (base["gni_pc_usd"]),
+            "gdp_pc_usd": (observed_gdp_usd / base["pop"]) if observed_gdp_usd else None,
             "gni_usd": base["gni_usd"],
             "gni_krw": base["gni_lcu"],
             "gdp_krw": base["gdp_lcu"],
             "gdp_real_krw": base["gdp_real_lcu"],
             "pop": base["pop"],
-            "fx_krw_per_usd": round(base["fx_official"], 2) if base["fx_official"] else None,
-            "nfi_gdp_share_pct": round(base["nfi_pct_of_gdp"], 2),
+            "fx_krw_per_usd": (base["fx_official"]) if base["fx_official"] else None,
+            "nfi_gdp_share_pct": (base["nfi_pct_of_gdp"]),
         },
         "historical_benchmarks": benchmarks,
         "imf_weo_forecast": {
@@ -725,8 +729,8 @@ def main():
             "avg_real_gdp_growth_pct": projection_mean(imf_real),
             "avg_cpi_inflation_pct": projection_mean(imf_cpi),
             "avg_pop_growth_pct": imf_pop_cagr,
-            "gdp_per_capita_usd_series": {str(y): round(v, 2) for y, v in sorted(imf_gdp_pc.items()) if y >= base_year - 5 and v > 0},
-            "real_gdp_growth_series": {str(y): round(v, 2) for y, v in sorted(imf_real.items()) if y >= base_year - 5},
+            "gdp_per_capita_usd_series": {str(y): (v) for y, v in sorted(imf_gdp_pc.items()) if y >= base_year - 5 and v > 0},
+            "real_gdp_growth_series": {str(y): (v) for y, v in sorted(imf_real.items()) if y >= base_year - 5},
         },
         "presets": [
             {
@@ -797,19 +801,19 @@ def main():
             other_usd = tot_usd - (dram_usd + flash_usd + mcp_usd)
 
             gni_pc_val = kor_gni_pc_map.get(yr)
-            exp_gdp_pct = round(kor_exp_share_map[yr], 2) if yr in kor_exp_share_map else None
+            exp_gdp_pct = (kor_exp_share_map[yr]) if yr in kor_exp_share_map else None
             gdp_val = kor_gdp_usd_map.get(yr)
-            semicon_gdp_pct = round((tot_usd / gdp_val) * 100.0, 2) if gdp_val else None
+            semicon_gdp_pct = ((tot_usd / gdp_val) * 100.0) if gdp_val else None
 
             annual_semicon.append({
                 "year": yr,
                 "label": f"{yr} (1~9월)" if months_count < 12 else str(yr),
                 "months": months_count,
-                "total_semicon_usd_b": round(tot_usd / 1e9, 2),
-                "dram_usd_b": round(dram_usd / 1e9, 2),
-                "flash_usd_b": round(flash_usd / 1e9, 2),
-                "mcp_usd_b": round(mcp_usd / 1e9, 2),
-                "other_semicon_usd_b": round(other_usd / 1e9, 2),
+                "total_semicon_usd_b": (tot_usd / 1e9),
+                "dram_usd_b": (dram_usd / 1e9),
+                "flash_usd_b": (flash_usd / 1e9),
+                "mcp_usd_b": (mcp_usd / 1e9),
+                "other_semicon_usd_b": (other_usd / 1e9),
                 "kor_gni_pc_usd": gni_pc_val,
                 "exports_to_gdp_pct": exp_gdp_pct,
                 "semicon_to_gdp_pct": semicon_gdp_pct,
@@ -821,14 +825,14 @@ def main():
             if r["ym"] >= "2021-01":
                 recent_monthly.append({
                     "ym": r["ym"],
-                    "total_usd_b": round(r["total_semicon"]["export_usd"] / 1e9, 2),
-                    "dram_usd_b": round(r["DRAM"]["export_usd"] / 1e9, 2),
-                    "flash_usd_b": round(r["FLASH"]["export_usd"] / 1e9, 2),
-                    "mcp_usd_b": round(r["MCP"]["export_usd"] / 1e9, 2),
-                    "dram_unit_price": round(r["DRAM"]["usd_per_U"], 2),
-                    "mcp_unit_price": round(r["MCP"]["usd_per_U"], 2),
-                    "flash_unit_price": round(r["FLASH"]["usd_per_U"], 2),
-                    "total_yoy_pct": round(r["total_semicon"]["value_yoy_pct"], 1) if r["total_semicon"].get("value_yoy_pct") is not None else None,
+                    "total_usd_b": (r["total_semicon"]["export_usd"] / 1e9),
+                    "dram_usd_b": (r["DRAM"]["export_usd"] / 1e9),
+                    "flash_usd_b": (r["FLASH"]["export_usd"] / 1e9),
+                    "mcp_usd_b": (r["MCP"]["export_usd"] / 1e9),
+                    "dram_unit_price": (r["DRAM"]["usd_per_U"]),
+                    "mcp_unit_price": (r["MCP"]["usd_per_U"]),
+                    "flash_unit_price": (r["FLASH"]["usd_per_U"]),
+                    "total_yoy_pct": (r["total_semicon"]["value_yoy_pct"]) if r["total_semicon"].get("value_yoy_pct") is not None else None,
                 })
 
         semicon_engine = {
@@ -865,17 +869,19 @@ def main():
             },
         }
 
-    # 7.5 Load 7-Country Visual Exhibition Narratives for GROWTH DNA
-    dna_narratives_path = RAW_DIR / "dna_country_narratives.json"
-    dna_exhibition = None
-    if dna_narratives_path.exists():
-        dna_exhibition = json.loads(dna_narratives_path.read_text(encoding="utf-8"))
+    # Keep the 14-country text and seven featured cards on the same unrounded WDI series.
+    from pipeline.narratives import build_narratives
+    editorial = json.loads((RAW_DIR / "dna_country_narratives.json").read_text(encoding="utf-8"))
+    narratives, dna_exhibition = build_narratives(editorial, ind_data, DEFAULT_PEERS, KO_NAMES)
+    for iso, summary in narratives.items():
+        dna_country_profiles[iso]["narrative"] = summary
 
     hero_summary = {
         "country": "KOR",
         "name_ko": "대한민국",
         "latest_year": kor_latest_year,
-        "gni_per_capita_usd": kor_latest_val,
+        "gni_per_capita_usd": round(kor_latest_val, 2),
+        "gni_per_capita_usd_raw": kor_latest_val,
         "prev_year": kor_prev_year,
         "prev_gni_per_capita_usd": kor_prev_val,
         "target_usd": 50000.0,
@@ -922,7 +928,10 @@ def main():
         "living_standards": build_living(),
         "household_income": build_household(),
         "metadata": {
-            "project": "ROAD TO $50K | 대한민국 소득 5만 달러의 조건",
+            "project": "5만 달러의 조건 · ROAD TO $50K | databrew BREWMENTARY 001",
+            "runtime_seconds": 278,
+            "edition": "001",
+            "data_as_of": ind_meta["NY.GNP.MKTP.CD"]["last_updated"],
             "processed_at": processed_at,
             "primary_metric": "시장환율 기준 1인당 명목 GNI (Current US$, World Bank WDI NY.GNP.MKTP.CD / SP.POP.TOTL)",
             "methodology_note": "국가 간 비교의 일관성을 위해 모든 국가는 World Bank WDI의 시장환율 기준 명목 GNI(NY.GNP.MKTP.CD)를 총인구(SP.POP.TOTL)로 나눈 수치를 사용한다. 세계은행 Atlas 방식(3년 이동평균 환율), 명목 GDP, 구매력평가(PPP) 기준 소득을 혼용하지 않는다.",
@@ -948,6 +957,8 @@ def main():
         "simulator": simulator_config,
     }
 
+    from pipeline.peer_review import build_review
+    full_dataset["peer_review"] = build_review(DEFAULT_PEERS, gni_pc_by_country, ind_meta)
     # Write processed JSON files
     (PROC_DIR / "road_to_50k_data.json").write_text(
         json.dumps(full_dataset, ensure_ascii=False, indent=2), encoding="utf-8"

@@ -1,4 +1,4 @@
-import {readFile,writeFile,access} from 'node:fs/promises'
+import {readFile,writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
 const prefix='public/edition/'
 const read=async p=>JSON.parse(await readFile(p,'utf8'))
@@ -27,6 +27,9 @@ for(const doc of ['verification','verification-paths','retention','ireland','coh
  ].join('\n\n')
  await writeFile(prefix+doc+'.md',page)
 }
-for (const name of ['road-intro-0728.mp4','wafer.mp4','eaves.mp4','alley7.mp4','score-0728.m4a','serif.woff2','pretendard.woff2']) {
- await access('public/media/'+name)
+// Analysis builds are independent of the local cache of the film media.
+// The publication build verifies each actual file and its content hash.
+const published=await read("approved.json")
+for (const name of ['road-intro-0438.mp4','wafer.mp4','alley7.mp4','score-0438.m4a','serif.woff2','pretendard.woff2']) {
+ assert(published.some(f=>f.file==='media/'+name && f.sha256.length===64))
 }
