@@ -1117,15 +1117,15 @@ body.ready #stage #front:before{display:block;background:radial-gradient(ellipse
  <h2 class="sBottom" id="sMarginText"></h2>
 </section>
 <section class="layer f5 sixth" id="sExperiment">
- <div class="fKicker"><span>조건부 실험　<span id="sShock"></span></span><button data-sheet="conditions">1인당 명목 GNI · 달러</button></div>
- <div id="sLegend"><span>2028년 환율 상승</span><span>2029년 환율 상승</span></div>
+ <div class="fKicker"><span>환율 충격 실험　<span id="sShock"></span></span><button data-sheet="conditions" id="sChartTitle">환율이 6% 오르면 어떻게 될까?</button></div>
+ <div id="sLegend"><span>1년 뒤 상승 · 2028년</span><span>2년 뒤 상승 · 2029년</span></div>
  <div id="sGrowth"></div><div id="sChart"></div>
  <h2 class="sBottom" id="sResult"></h2>
  <button type="button" class="tryHere" id="trialTip">환율과 성장률 직접 바꿔보기</button>
  <div id="sInputs">
   <label>2027년 환율 <output for="xFx"></output><input type="range" class="range" id="xFx" min="1300" max="1550" step="1"></label>
   <label>연 실질 GDP 성장률 <output for="xReal"></output><input type="range" class="range" id="xReal" min="-3" max="7" step=".1"></label>
-  <label>환율 상승폭 <output for="xShock"></output><input type="range" class="range" id="xShock" min="0" max="15" step=".1"></label>
+  <label>환율 상승폭 <output for="xShock"></output><input type="range" class="range" id="xShock" min="0" max="15" step=".1"><small id="xShockNote" style="display:block;grid-column:1/-1;color:var(--muted);font-size:.86em"></small></label>
   <div><button id="xReset">초기화</button><button data-sheet="conditions">물가·인구 등 가정</button></div>
  </div>
 </section>
@@ -2880,38 +2880,44 @@ function sMarginDraw(t){
  id('sMarginText').style.opacity=ramp(402.1,403.1,t);
 }
 function trialComment(base,y28,y29,late28,shock){
- 
- if(base<0)return '2027년부터 5만 달러 미만이다. 2029년에는 '+(y29<0?'두 경로 모두 미달한다.':y29===0?'정확히 5만 달러다.':'두 경로 모두 웃돈다.');
- if(base===0)return '2027년 소득은 정확히 5만 달러다. 2029년에는 '+(y29<0?'밑돈다.':y29===0?'같은 금액이다.':'웃돈다.');
- if(y29===0)return '2029년에는 두 경로 모두 정확히 5만 달러다.';
- if(y28===0||late28===0)return '2028년 '+(y28===late28?'두 경로 모두':y28===0?'바로 환율이 오르면':'환율이 그대로면')+' 정확히 5만 달러다.';
- if(!shock)return y28<0&&y29<0?'환율이 그대로여도 2028년과 2029년 모두 5만 달러를 밑돈다.':y28>0&&y29>0?'환율이 그대로면 두 해 모두 5만 달러를 웃돈다.':'환율이 그대로면 두 경로가 겹친다.';
- if(y28<0&&y29>0&&late28>0)return '소득이 한 해 더 늘어나면, 같은 환율 충격에도 5만 달러를 지킬 수 있다.';
- if(y28<0&&y29<0)return '2028년에 환율이 오르면 두 해 모두 5만 달러를 밑돈다.';
- if(y29<0)return '2029년에는 두 경로 모두 5만 달러를 밑돈다.';
- if(y28<0)return '두 경로 모두 2028년에 밑돌고 2029년에 회복한다.';
- return '두 경로 모두 2028년과 2029년에 5만 달러를 웃돈다.';
+ if(base<0)return '2027년부터 5만 달러에 미치지 못한다. 2029년에도 두 경로 모두 '+(y29<0?'5만 달러를 회복하지 못한다.':y29===0?'정확히 5만 달러에 닿는다.':'5만 달러를 웃돈다.');
+ if(base===0)return '2027년 소득은 정확히 5만 달러다. 이후 두 경로의 차이는 환율이 오르는 시점에 달렸다.';
+ if(y29===0)return '2029년에는 두 경로 모두 정확히 5만 달러에 닿는다.';
+ if(!shock)return '환율이 오르지 않으면 두 경로는 겹친다. 2029년에는 '+(y29<0?'5만 달러에 미치지 못한다.':'5만 달러를 웃돈다.');
+ if(y28===0||late28===0){
+  const exact=y28===0&&late28===0?'두 경로 모두':y28===0?'1년 뒤 환율이 오르면':'2년 뒤 환율이 오르면';
+  return '2028년 '+exact+' 정확히 5만 달러에 닿는다. 2029년에는 '+(y29<0?'두 경로 모두 기준선 아래다.':y29===0?'두 경로 모두 정확히 5만 달러다.':'두 경로 모두 기준선을 웃돈다.');
+ }
+ if(y28<0&&late28<0)return y29<0?'환율 상승 시점과 관계없이 두 경로 모두 2028년에 5만 달러 아래로 내려가고 2029년에도 회복하지 못한다.':'환율 상승 시점과 관계없이 두 경로 모두 2028년에 5만 달러 아래로 내려간다. 2029년에는 회복한다.';
+ if(y29<0)return '2029년에도 두 경로 모두 5만 달러를 회복하지 못한다.';
+ if(y28<0&&late28>0)return '2028년에 환율이 먼저 오르면 5만 달러 아래로 내려간다. 한 해 늦게 오르면 5만 달러를 지킬 수 있다.';
+ if(y28>0&&late28>0)return '환율 상승 시점이 달라도 두 경로 모두 2028년과 2029년 5만 달러를 지킨다.';
+ if(y28<0)return '2028년에 환율이 먼저 오르면 미달하지만, 2029년에는 두 경로 모두 회복한다.';
+ if(late28<0)return '환율 상승이 1년 늦어져도 2028년에 5만 달러를 밑돈다. 2029년에는 두 경로 모두 회복한다.';
+ return '두 경로 모두 2029년에는 '+(y29>0?'5만 달러를 웃돈다.':'5만 달러에 닿는다.');
 }
 function sTrialDraw(t){
- const manual=!state.play,exp=id('sExperiment'),{a,b,fx,rateUp,gap,gain}=sixRun(),s=state.six;
+ const manual=!state.play,exp=id('sExperiment'),{a,b,fx,rateUp,gap}=sixRun(),s=state.six;
  exp.classList.toggle('reading',manual);
  const suggest=!manual&&!dcExport&&t>411.15&&t<425.5;
  exp.classList.toggle('offer',suggest);id('trialTip').hidden=!suggest;
  const early=ramp(408,412.2,t),late=ramp(418.1,421.6,t);
  const e=manual?1:early,l=manual?1:late;
  const h=sHeight('sChart'),n=mobile.matches;
- once(id('sShock'),'원·달러 환율 '+sFixed(s.shock)+'%');
- const leg=id('sLegend').children; const same=Math.abs(s.nfi-o.premiumPct)<1e-6;
- once(id('sGrowth'),manual?'2027년　'+(sideOfLine(a[0])===0?'정확히 5만 달러':(gap>0?'초과 ':'부족 ')+differenceText(gap)):(same?'원화 1인당 GNI　연 ':'2028년 원화 1인당 GNI　')+sFixed(gain,2)+'%');
+ const rateBefore=int(fx),rateAfter=int(rateUp),shockPct=dec(s.shock,1);
+ once(id('sShock'),sFixed(s.shock)+'% · '+rateBefore+'원 → '+rateAfter+'원');
+ once(id('sChartTitle'),'환율이 '+shockPct+'% 오르면 어떻게 될까?');
+ const note=id('xShockNote');if(note)once(note,'환율 '+rateBefore+'원 → '+rateAfter+'원');
+ const leg=id('sLegend').children;
+ const gapLabel=sideOfLine(a[0])===0?'5만 달러와 같다.':Math.abs(gap)<.005?'5만 달러와 '+differenceText(gap)+' 차이다.':'5만 달러보다 '+differenceText(gap)+' '+(gap>0?'많다.':'적다.');
+ once(id('sGrowth'),'2027년 · '+gapLabel);
  leg[1].style.opacity=l;
- const ac=s.shock>0?'상승':'유지';
- once(leg[0],'2028년 환율 '+ac);once(leg[1],'2029년 환율 '+ac);
  if(manual)for(const [key,k] of Object.entries(sixKeys)){
   const el=id(key),value=k==='fx'?fx:s[k];
   el.value=value;el.style.setProperty('--p',100*(value-el.min)/(el.max-el.min)+'%');
   once(el.previousElementSibling,k==='fx'?int(value)+'원':sFixed(value)+'%');
  }
- sixSvg('sChart',h,'환율 상승 시점만 바꾼 두 경로. 2028년 '+spokenAmount(a[1])+'와 '+spokenAmount(b[1])+'. 2029년 '+spokenAmount(a[2])+'.',(w,txt,line,dot)=>{
+ sixSvg('sChart',h,'환율 상승 시점에 따른 1인당 명목 국민소득. 2028년 '+spokenAmount(a[1])+'와 '+spokenAmount(b[1])+'. 2029년 두 경로는 '+spokenAmount(a[2])+'에서 만난다.',(w,txt,line,dot)=>{
  const lo=Math.min(50000,...a,...b),hi=Math.max(50000,...a,...b),r=Math.max(hi-lo,1000);
  const x=i=>w*(.115+i*.385),y=v=>h*(.73-.5*(v-lo)/r);
  const pts=values=>values.map((v,i)=>[x(i),y(v)]),p=pts(a),q=pts(b);
@@ -2931,12 +2937,16 @@ function sTrialDraw(t){
  return out;
  });
  const [base,y28,y29]=a.map(sideOfLine),late28=sideOfLine(b[1]);
- const first=base<0?'2027년부터 5만 달러에 미치지 못한다.':base===0?'2027년은 정확히 5만 달러다.':y28<0?'이듬해, 다시 5만 달러 아래로 내려간다.':y28===0?'이듬해 소득은 정확히 5만 달러다.':'이듬해에도 5만 달러를 웃돈다.';
- const last=trialComment(base,y28,y29,late28,s.shock);
- once(id('sResult'),manual?last:t<411?(s.shock===0?'환율이 그대로라면?':'환율이 '+int(fx)+'원에서 '+dec(rateUp,2).replace(/\.?0+$/,'')+'원으로 바뀐다면?'):t<418?first:t<421.1?(s.shock===0?'두 경로가 겹친다.':'같은 변화가 1년 늦게 온다면?'):t<425.8?last:'두 경로 모두 2029년에는 '+spokenAmount(a[2])+'다.');
-
-
-
+ const initial='2027년, 1인당 국민소득은 '+spokenAmount(a[0])+'.';
+ const earlyCaption=s.shock===0?'환율이 그대로면 두 경로가 겹친다. 2028년은 '+spokenAmount(a[1])+'.':
+  '2028년 환율이 '+shockPct+'% 오르면 '+spokenAmount(a[1])+'로, '+(y28<0?'5만 달러 아래로 내려간다.':'5만 달러 '+(y28===0?'경계에 닿는다.':'위에 머문다.'));
+ const lateCaption=s.shock===0?'환율 변화가 없으므로 1년 늦춘 경로도 같다.':
+  '환율이 한 해 늦게 오르면 2028년에는 '+spokenAmount(b[1])+'.';
+ const mergeCaption='2029년에는 두 경로 모두 '+spokenAmount(a[2])+'. 원화 소득과 환율이 같아져 하나로 만난다.';
+ const last='5만 달러 진입보다 어려운 건, 5만 달러를 지키는 일이다.';
+ const caption=manual?trialComment(base,y28,y29,late28,s.shock):
+  t<411?initial:t<418?earlyCaption:t<422.5?lateCaption:t<426.5?mergeCaption:last;
+ once(id('sResult'),caption);
 }
 function renderSix(t){
 
@@ -3003,7 +3013,7 @@ function sixSheet(key){
   src(links([['https://data.worldbank.org/indicator/NY.GNP.MKTP.CN?locations=KR','세계은행 · 원화 GNI'],['https://data.worldbank.org/indicator/NY.GDP.MKTP.CN?locations=KR','원화 GDP']]))+go('conditions','2027년 이후의 실험');
  }else if(key==='conditions'){
   out=title('환율이 오르는 해가 달라지면')+'<p>2027년은 정부의 명목 GDP 성장률 전망 등을 활용한 databrew의 조건부 추산이다. 5만 달러 달성은 정부의 공식 전망이 아니다. 이후 2년은 시점의 차이를 보기 위한 가정이다.</p>'+
-   go('calc','2027년 원화 소득의 출발점')+'<h3>2028·2029년의 가정</h3><div class="sAdvanced">'+
+   go('calc','2027년 원화 소득의 출발점')+'<h3>두 그래프는 왜 다시 만날까?</h3><p>두 경우 모두 원화 기준 국민소득은 같은 속도로 늘어난다고 가정했다. 다른 것은 환율이 오르는 시점이다. 한쪽은 2028년, 다른 쪽은 2029년에 환율이 오르고 이후에는 오른 수준을 유지한다. 2029년에는 두 경우의 원화 소득과 환율이 같아져 달러로 환산한 국민소득도 같아진다.</p><p>이 실험은 환율 변화가 달러 표시 국민소득에 미치는 영향을 살펴보기 위한 것이다. 환율 변동이 수출과 생산, 물가 등에 미치는 추가 영향은 반영하지 않았다.</p><h3>2028·2029년의 가정</h3><div class="sAdvanced">'+
    [['real','연 실질 GDP 성장률',-3,7,.1],['prices','연 GDP 디플레이터 상승률',-2,6,.1],['pop','연 총인구 증감률',-2,2,.1],['nfi','국외순수취본원소득 / 명목 GDP',-3,5,.00001],['shock','일회성 원·달러 환율 상승폭',0,15,.1]].map(([k,n,min,max,step])=>'<label for="extra-'+k+'">'+n+'<output>'+sFixed(state.six[k],k==='nfi'?5:1)+'%</output></label><input id="extra-'+k+'" data-extra="'+k+'" type="range" min="'+min+'" max="'+max+'" step="'+step+'" value="'+state.six[k]+'">').join('')+
    '</div><div id="sReadout">'+sixTable()+'</div><p>원화 1인당 명목 GDP는 전년 값에 (1 + 실질 성장률) × (1 + GDP 디플레이터 상승률) ÷ (1 + 인구 증감률)을 곱했다. 여기에 (1 + 해당 연도 국외순수취본원소득의 GDP 대비 비율)을 한 번 곱하고 연평균 원·달러 환율로 나눴다. 모든 비율은 소수로 변환한다.</p>'+
    '<p>국외소득 비율의 기본값은 2027년에 적용한 5년 평균이다. 이 비율을 매년 성장률에 더하지 않는다. 환율은 지정한 해에만 오르고 그 밖의 해에는 전년과 같다. 환율이 생산·물가 등에 미치는 파급은 제외했다.</p>'+
