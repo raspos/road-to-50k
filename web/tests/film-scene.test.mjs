@@ -21,7 +21,7 @@ test("default film scenario retains the verified 2027-2029 values", () => {
 
 test("early FX shock below 50k differs from delayed shock", () => {
   const message = trialComment(1, -1, 1, 1, 6);
-  assert.match(message, /먼저 오면 5만 달러 아래/);
+  assert.match(message, /환율이 먼저 오르면 5만 달러 아래/);
   assert.match(message, /한 해 늦게 오면 5만 달러를 지킬 수/);
 });
 
