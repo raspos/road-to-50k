@@ -74,7 +74,7 @@ export default function IncomePaths({ peers, target }: { peers: RacePeer[]; targ
     </div>
     {lead !== null && t > 0 && <p className="dna-observation">출발 후 {t}년간의 달러 소득 증가율을 비교하면 {Math.abs(lead) < 0.05 ? "두 나라가 표시 단위에서 같았다." : "한국이 " + formatter.format(Math.abs(lead)) + "%포인트 " + (lead > 0 ? "높았다." : "낮았다.")}</p>}
     <details className="ed-drawer"><summary>5만 달러 최초 도달과 3년 연속 유지 비교</summary>
-      <div className="ed-drawer-content"><p>DataBrew는 3개 달력연도 연속으로 5만 달러 이상을 관측한 세 번째 해를 ‘안착’으로 표시한다. 첫 재하락은 최초 도달 후 다시 5만 달러 미만을 기록한 첫해다. 결측 연도에서 연속 관측은 끊긴다.</p>
+      <div className="ed-drawer-content"><p>databrew는 3개 달력연도 연속으로 5만 달러 이상을 관측한 세 번째 해를 ‘안착’으로 표시한다. 첫 재하락은 최초 도달 후 다시 5만 달러 미만을 기록한 첫해다. 결측 연도에서 연속 관측은 끊긴다.</p>
       <div className="income-table-wrap" role="region" aria-label="국가별 소득 도달 기록" tabIndex={0}><table className="milestone-outcomes"><caption className="econ-sr">선정 비교국의 1인당 명목 GNI 도달·유지·재하락 기록</caption>
         <thead><tr><th scope="col">비교국</th><th scope="col">3만 도달</th><th scope="col">5만 도달</th><th scope="col">도달 기간</th><th scope="col">3년 안착</th><th scope="col">첫 재하락</th></tr></thead>
         <tbody>{peers.map((c) => {

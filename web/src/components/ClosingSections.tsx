@@ -36,6 +36,18 @@ export function IllusionSection({ data }: Props) {
       <div><dt>불변가격 실질 GNI 증가율</dt><dd>{fmtNum((observations.get(last.year)! / observations.get(start.year)! - 1) * 100, 1)}%</dd></div></dl>
       <p>두 값 모두 한국의 1인당 누적 변화다. 가격과 환산 기준이 달라 이 차이만으로 가계 구매력의 변화를 계산할 수 없다.</p></figure>}
     </div>
+    <div className="film-notes film-households">
+      <h3>가계가 소비하거나 저축할 수 있는 몫</h3>
+      <p>2025년 한국은행 국민계정에서 가계와 가계에 봉사하는 비영리단체가 세금과 사회보험료를 내고 연금 등 이전소득을 받은 뒤 처분할 수 있는 소득을 인구로 나눴다. 이 지표가 1인당 가계총처분가능소득(PGDI)이다.</p>
+      <div className="film-table"><table>
+        <caption>한국은행 국민계정 · 1인당 명목 금액, 2025년 잠정</caption>
+        <thead><tr><th scope="col">지표</th><th scope="col">2024년</th><th scope="col">2025년</th><th scope="col">증가율</th></tr></thead>
+        <tbody><tr><th scope="row">GNI</th><td>5,027.2만 원</td><td>5,257만 원</td><td>4.6%</td></tr>
+          <tr><th scope="row">PGDI</th><td>2,803만 원</td><td>2,917.7만 원</td><td>4.1%</td></tr></tbody>
+      </table></div>
+      <p>두 금액의 차이는 개인이 낸 세금이 아니다. 기업과 정부를 포함하는 범위와 소득을 집계하는 단계가 다르다. 어느 쪽도 물가를 반영한 실질 구매력이나 개인 연봉을 뜻하지 않는다.</p>
+      <div className="film-source-links"><a href="https://www.bok.or.kr/portal/bbs/B0000501/view.do?menuNo=200690&amp;nttId=10098382">한국은행 국민계정</a><a href="https://www.index.go.kr/unity/potal/eNara/sub/showStblGams3.do?freq=Y&amp;idx_cd=F0134&amp;period=N&amp;stts_cd=F013401">국가지표체계 원표</a></div>
+    </div>
     <div className="living-ledger"><h3>질문에 따라 달라지는 한국의 소득 지표</h3>
       <dl><div><dt>시장환율 기준 명목 국민소득</dt><dd><b>{fmtUsd(korea.latest_gni_pc)}</b> / 명 · {korea.latest_year}년</dd>
         <dd>당해 미국 달러. 국민총소득을 총인구로 나눈 이 특집의 기준 지표다. <a href={wb+"NY.GNP.MKTP.CD?locations=KR"}>WDI · NY.GNP.MKTP.CD</a> / <a href={wb+"SP.POP.TOTL?locations=KR"}>SP.POP.TOTL</a></dd></div>

@@ -1,0 +1,3 @@
+web/index.html -text
+web/approved/** -text
+web/approved.json text eol=lf

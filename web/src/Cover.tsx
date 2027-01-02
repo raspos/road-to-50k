@@ -121,6 +121,20 @@ export function Cover({ hero, series, milestones }: { hero: HeroData; series: Se
         <dl><dt>5만 달러 달성률</dt><dd>{fmtPct(hero.achievement_rate_pct, 1)}</dd><dd className="target-meter" aria-hidden="true"><i style={{ width: `${Math.min(100, hero.achievement_rate_pct)}%` }} /></dd></dl>
       </div>
     </div>
+    <details className="ed-drawer film-basis" id="income-sources">
+      <summary>2025년, 본편은 36,963달러인데 왜 여기서는 36,958달러일까?</summary>
+      <div className="film-method">
+        <p>본편의 국내 실적은 한국은행이 발표한 1인당 명목 GNI를 썼다. 국제 비교와 중기 시나리오는 14개국에 공통으로 적용한 세계은행 WDI의 당해 미 달러 GNI를 총인구로 나눴다.</p>
+        <p>2025년 원화 GNI 2,717.0628조 원과 인구 51,684,564명을 고정해도 두 자료의 연평균 원·달러 환율을 각각 적용하면 두 값이 재현된다. 소득 차이로 해석할 필요는 없다.</p>
+        <div className="film-table"><table><caption>원화 GNI ÷ 인구 ÷ 연평균 환율 · 2025년</caption>
+          <thead><tr><th scope="col">자료</th><th scope="col">환율</th><th scope="col">산출액</th><th scope="col">달러 표시</th></tr></thead>
+          <tbody><tr><th scope="row">한국은행</th><td>1,422.22원</td><td>$36,963.41</td><td>$36,963</td></tr>
+          <tr><th scope="row">세계은행</th><td>1,422.4408원</td><td>$36,957.67</td><td>$36,958</td></tr></tbody>
+        </table></div>
+        <p>한국은행 ECOS 공표값은 36,963.4달러다. 표는 소수점 아래를 반올림해 표시했다. 세계은행의 연평균 환율은 반올림하기 전 값으로 계산했다.</p>
+        <div className="film-source-links"><a href="https://www.bok.or.kr/portal/bbs/B0000501/view.do?menuNo=200690&amp;nttId=10098382">한국은행 국민계정</a><a href="https://ecos.bok.or.kr/">ECOS 200Y101 · 731Y004</a><a href="https://data.worldbank.org/indicator/NY.GNP.MKTP.CD?locations=KR">WDI 명목 GNI</a><a href="https://data.worldbank.org/indicator/SP.POP.TOTL?locations=KR">총인구</a><a href="https://data.worldbank.org/indicator/PA.NUS.FCRF?locations=KR">연평균 환율</a></div>
+      </div>
+    </details>
     <figure className="threshold-story"><h2>다음 1만 달러까지 걸린 시간</h2>
       <ol>{(["k10", "k20", "k30", "k40", "k50"] as const).map((key, i, keys) => {
         const year = milestones[key];

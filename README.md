@@ -1,29 +1,30 @@
-# ROAD TO $50K | 대한민국 소득 5만 달러의 조건
+# 5만 달러의 조건 · ROAD TO $50K | databrew BREWMENTARY 001
 
-**한국은 어떻게 5만 달러 국가가 될 수 있을까.** — databrew 독립 데이터저널리즘 프로젝트
+한국이 5만 달러를 넘고 그 선을 지키려면 무엇이 필요할까? 14개국의 기록과 한국의 조건부 추산을 함께 살펴보는 4분 38초 인터랙티브 다큐멘터리다.
 
-## 구성 및 아키텍처
+[작품](https://50k.databrew.co.kr/) · [심화 분석](https://50k.databrew.co.kr/analysis.html) · [시뮬레이터](https://50k.databrew.co.kr/simulator) · [버전과 복구 절차](docs/edition-001.md)
 
-- `pipeline/fetch_data.py`: World Bank WDI (16개 거시·구조 지표, 1970–2025), IMF WEO DataMapper (2026–2031 전망), 한국은행 ECOS 국민계정 기준치 수집 (`data/raw/` 원본 보존)
-- `pipeline/process_data.py`: 시장환율 기준 1인당 명목 GNI 산출(`NY.GNP.MKTP.CD / SP.POP.TOTL`), 소득 구간 도달 연도 및 체류 기간 계산, 5만 달러 진입 전 10년 구조 DNA 집계, 로그 평균 디비지아(LMDI) 5대 요인 분해 (`data/processed/` 및 `web/public/data/` 저장)
-- `pipeline/update.py`: 월간 데이터 자동 갱신 엔트리포인트
-- `tests/test_data_and_math.py`: 원본-화면 수치 일치, 도달 연도, 체류 기간, 로그 분해 정합성(잔차 0), 시뮬레이터 산식 자동 검증
-- `web/`은 React, TypeScript와 Vite로 빌드한다. 표지 HTML은 빌드 시 생성하고, 챕터는 공식 JSON에서 뽑은 데이터로 그린다. SVG 시계열과 표 기반 차트가 GitHub Pages 하위 경로에서 작동한다.
-- `.github/workflows/site.yml`: 매월 15일 데이터 자동 갱신·검증 및 GitHub Pages 배포
+## 실행
 
-## 실행 및 검증
+Node 22.18 이상에서 저장소의 web 폴더로 이동한다. 완성본 복원에는 빌드 스크립트와 외부 미디어가 필요하다.
 
-```powershell
-# 1. 데이터 수집 및 가공
-python -m pipeline.update
-
-# 2. 데이터 및 산식 검증 테스트
-python -m pytest -v tests
-
-# 3. 프론트엔드 빌드
+```sh
 cd web
 npm ci
+npm test
 npm run build
+npm run preview
 ```
 
-편집 개편 내역과 배포 검토 절차는 [릴리스 검토 문서](docs/editorial-redesign.md)에 있다. [개선 전후 화면 비교](artifacts/redesign/compare.html)에서 해상도와 챕터를 고를 수 있다.
+본편의 편집 원본은 web/index.html이다. 스타일, 타임라인, 계산식, 그래픽과 탐색 코드를 포함한다. web/approved.json은 이 판본의 SHA-256 목록이다. 빌드는 작업 중인 통계 갱신 결과와 분리돼 있으며 파일이 다르면 멈춘다. 미디어의 원본 위치와 복원 절차는 [제작 기록](docs/edition-001.md)에 있다.
+
+## 취재와 분석
+
+- 세계은행 WDI의 당해 달러 GNI를 인구로 나눴다. 아틀라스 방식의 1인당 GNI와 구별한다.
+- 첫 진입 연도를 제외하고 이듬해부터 연속 10년을 관찰한다. 기준 금액과 같은 값도 포함한다.
+- 스위스는 내재 환산율의 회계상 기여액을 계산한다. 인과관계로 해석하지 않는다.
+- 2027년 숫자는 정부 성장률 전망 등을 토대로 한 databrew의 조건부 추산이다. 2028·2029년은 가정 실험이다.
+
+## 데이터 갱신
+
+저장소 루트에서 Python 3.12로 requirements.txt를 설치한다. python -m pipeline.update 는 조사 데이터를 갱신하고 python -m pytest -q tests 는 산식과 원자료를 검증한다. 이 명령은 별도 검토 브랜치에서 실행한다. 매월 15일 한국시간 정오의 정기 작업도 같은 방식으로 동작한다. 월간 갱신으로 작품이 바뀌지 않는다.

@@ -4,6 +4,7 @@ import { fmtUsd } from "../math";
 import type { ArticleDataset } from "../articleData";
 import { rankedObservations } from "../raceAnalysis";
 import IncomePaths from "./IncomePaths";
+import { CountryNotes } from "./CountryNotes";
 import "./race-formula.css";
 
 interface BarRow {
@@ -110,7 +111,7 @@ export default function RaceSection({ data }: { data: ArticleDataset }) {
   return <section className="ed-section" id="race" aria-labelledby="race-title">
     <div className="ed-sec-head"><div>
       <span className="ed-sec-kicker">02 · THE RACE</span>
-      <h2 id="race-title" className="ed-sec-title">5만 달러를 향한 경주</h2>
+      <h2 id="race-title" className="ed-sec-title">14개국, 5만 달러를 향한 경주</h2>
       <p className="econ-chapter-intro">한국이 3만 달러에 처음 도달한 해는 {korea.first_reached.k30}년이다. 다른 나라들은 3만 달러에서 5만 달러까지 몇 년이 걸렸을까?</p>
     </div></div>
     <div className="race-comparison">
@@ -166,6 +167,7 @@ export default function RaceSection({ data }: { data: ArticleDataset }) {
       </div>
       <p className="econ-source">{source} 해당 연도 자료가 있는 국가만 순위에 포함했다.</p>
     </figure>
+    <CountryNotes data={data} />
     <a className="continue-link" href="#dna">다음 장 <span>성장 DNA →</span></a>
   </section>;
 }

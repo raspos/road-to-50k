@@ -1,0 +1,78 @@
+.film-presets.income-presets {
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  margin-block:1.25rem 1.6rem;
+}
+.film-presets.income-presets button { flex:0 1 auto; padding-inline:15px; font-weight:550; word-break:keep-all; }
+.film-presets.income-presets button:first-child { border-color:var(--green); }
+.income-intro a { color:var(--green); font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+.film-calc, .film-basis, .film-notes { font-variant-numeric:tabular-nums; word-break:keep-all; overflow-wrap:anywhere; line-height:1.72; }
+.film-calc { margin-bottom: 2rem; }
+.film-hero {
+  border-block:1px solid var(--ink);
+  display:grid;
+  grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+  gap:clamp(30px,7vw,90px);
+  align-items:center;
+  padding-block:clamp(22px,3vw,38px);
+}
+.film-supra { font-size:.86rem; color:var(--ink-secondary); font-weight:600; }
+.film-figure { display:flex; flex-wrap:wrap; gap:4px 20px; align-items:baseline; padding:12px 0; color:var(--green); }
+.film-figure strong { font:500 clamp(3.4rem,6.1vw,5.8rem)/1 Georgia,serif; letter-spacing:-.055em; }
+.film-figure span { font-weight:700; font-size:clamp(1rem,1.5vw,1.32rem); }
+.film-loss { color:var(--crimson); }
+.film-hero p,.film-note { font-size:.91rem; color:var(--ink-secondary); }
+.film-note { margin:1rem 0; }
+.film-rates .income-variable { padding-top:0; }
+.film-rates .income-variable-head output { font-size:1.24rem; }
+.film-rates .income-quick-years button { flex:1; }
+.film-table { min-width:0; }
+.film-table table {
+  width:100%;
+  border-collapse:collapse;
+  line-height:1.5;
+  font-size:clamp(.83rem,1.15vw,1rem);
+  border-block:1px solid var(--ink);
+  font-variant-numeric:tabular-nums;
+}
+.film-table :is(td,th) { padding:12px 4px; border-bottom:1px solid var(--rule); text-align:right; }
+.film-table tr>:first-child { text-align:left; }
+.film-table thead th { color:var(--muted); font-size:.9em; font-weight:550; }
+.film-table caption { padding:12px 0; font-weight:600; text-align:left; }
+.film-table :is(td,th) small { display:block; font-size:.8em; }
+.film-table tbody tr:last-child>* { border-bottom:none; }
+.film-calc .film-table td { color:var(--green); font-weight:650; }
+.film-calc .film-table td.film-loss { color:var(--crimson); }
+.film-calc .film-table td small { font-weight:400; }
+.film-notes { margin-block:38px 0; padding-block:28px; border-top:1px solid var(--ink); }
+.film-notes h3 { font:700 clamp(1.3rem,2.5vw,2rem)/1.45 var(--font-serif); letter-spacing:-.04em; }
+.film-notes p, .film-method { max-width:820px; }
+.film-notes p, .film-method :is(p,ol) { margin-block:12px; color:var(--ink-secondary); font-size:.96rem; }
+.film-method ol { list-style:decimal; padding-inline-start:1.4rem; }
+.film-method li { margin-block:8px; }
+.film-method { margin:0 0 14px; }
+.film-notes .ed-drawer { margin:0; }
+.film-notes .ed-drawer:first-of-type { margin-top:24px; }
+.film-notes .ed-drawer:last-of-type { border-bottom:1px solid var(--rule); }
+.film-basis.ed-drawer { margin-top:0; border-top:none; }
+.film-notes summary,.film-basis summary { padding-block:16px; font-size:1rem; cursor:pointer; }
+.film-method .income-quick-years { margin-block:16px; }
+.film-source-links { display:flex; flex-wrap:wrap; align-items:center; gap:0 22px; margin:6px 0; }
+.film-source-links a,.film-table a { color:var(--green); font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+.film-source-links a { padding-block:9px; font-size:.84rem; }
+.film-households { margin-bottom:20px; max-width:820px; }
+@media (max-width:760px){
+  .film-hero { grid-template-columns:minmax(0,1fr); gap:24px; }
+  .film-presets.income-presets { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; }
+  .film-presets.income-presets button { padding:6px 3px; font-size:.8rem; line-height:1.45; }
+  .film-table table { font-size:clamp(.71rem,3.38vw,.9rem); }
+  .film-table :is(td,th) { padding:10px 2px; }
+  .film-method .income-quick-years { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); }
+  .film-basis summary,.film-notes summary { font-size:.91rem; }
+}
+@media (max-width:375px){
+  .film-presets.income-presets { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .film-table table { font-size:.69rem; }
+  .film-source-links { column-gap:13px; }
+}

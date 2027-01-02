@@ -1,3 +1,5 @@
+> 이전 제작 기록입니다. 현재 〈5만 달러의 조건〉은 BREWMENTARY 001, 04:38입니다. [현행 기술 문서](edition-001.md)를 기준으로 복구하세요.
+
 # 5만 달러, 그 이후　|　ROAD TO $50K
 
 databrew · BREWMENTARY · 내레이션 원고

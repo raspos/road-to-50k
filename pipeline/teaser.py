@@ -68,7 +68,7 @@ def title_layers(folder: Path) -> tuple[Path, Path]:
     end = Image.new("RGBA", SIZE)
     center(end, "databrew", 236, outfit, 42, 630, "#eee9e0")
     center(end, "BREWMENTARY", 286, outfit, 17, 430, "#abb3b9", 6)
-    center(end, "5만 달러, 그 이후", 475, serif, 148, 630, "#f7f4ed")
+    center(end, "5만 달러의 조건", 475, serif, 148, 630, "#f7f4ed")
     center(end, "ROAD TO $50K", 634, outfit, 40, 530, "#efc58b", 10)
     a, b = folder / "intertitle.png", folder / "title.png"
     pause.save(a)
@@ -115,7 +115,7 @@ def assemble(folder: Path):
         "-filter_complex", filters, "-map", "[v]", "-map", "[a]", "-t", str(TOTAL/FPS),
         "-map_metadata", "0", "-metadata",
         "comment=Trailer. Added dust and AI reenactments at 2.88–6.25 s. Source film credits: "
-        + metadata(INTRO)["format"]["tags"]["comment"], "-metadata", "title=5만 달러, 그 이후 | ROAD TO $50K · databrew",
+        + metadata(INTRO)["format"]["tags"]["comment"], "-metadata", "title=5만 달러의 조건 | ROAD TO $50K · databrew",
         "-c:v", "libx264", "-preset", "fast", "-crf", "16", "-threads", "4",
         "-pix_fmt", "yuv420p", "-colorspace", "bt709", "-color_range", "tv",
         "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-movflags", "+faststart", str(movie),

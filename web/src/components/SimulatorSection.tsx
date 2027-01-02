@@ -6,6 +6,9 @@ import { defaultView, readView, scenarioPresets, scenarioUrl, simulate, timeDiff
 import type { Mode, ModelView, Variable } from "../scenario";
 import { InversePanel, MatrixPanel } from "./SimulatorModes";
 import { ScenarioShare } from "./ScenarioShare";
+import { FilmScenario } from "./FilmScenario";
+import { filmDefault, filmUrl, readFilm } from "../filmScenario";
+import type { FilmControls } from "../filmScenario";
 import "../sim.css";
 
 const modes: [Mode, string][] = [["forward", "도달 시점"], ["reverse", "목표 조건 역산"], ["matrix", "성장률 × 환율"]];
@@ -67,8 +70,17 @@ function Simulator({ data }: { data: ArticleDataset }) {
   const sim = data.simulator;
   const reference = sim.presets.find((p) => p.id === "baseline")!;
   const [view, setView] = useState(() => defaultView(sim));
+  const [film, setFilm] = useState(true);
+  const [filmValues, setFilmValues] = useState(filmDefault);
   useEffect(() => {
-    const restore = () => setView(readView(window.location.search, sim));
+    const restore = () => {
+      const search = window.location.search;
+      const q = new URLSearchParams(search);
+      const mode = q.get("mode");
+      setFilm(mode === "film" || (!mode && !variables.some(v => q.has(v.slug))));
+      setFilmValues(readFilm(search));
+      setView(readView(search, sim));
+    };
     restore();
     window.addEventListener("popstate", restore);
     return () => window.removeEventListener("popstate", restore);
@@ -77,8 +89,14 @@ function Simulator({ data }: { data: ArticleDataset }) {
   const presets = useMemo(() => scenarioPresets(sim), [sim]);
   const preset = presets.find((p) => variables.every(({ key }) => p.params[key] === params[key]));
   function change(next: ModelView) {
+    setFilm(false);
     setView(next);
     window.history.replaceState(window.history.state, "", scenarioUrl(window.location.href, next, false));
+  }
+  function changeFilm(next: FilmControls) {
+    setFilm(true);
+    setFilmValues(next);
+    window.history.replaceState(window.history.state, "", filmUrl(window.location.href, next, false));
   }
   const observedFx = data.formula.countries.KOR.series[String(sim.base_year)]?.fx_official;
   const baseFx = observedFx != null && Number.isFinite(observedFx) && observedFx > 0 ? observedFx : null;
@@ -120,6 +138,13 @@ function Simulator({ data }: { data: ArticleDataset }) {
         <span className="ed-sec-kicker">05 · SIMULATOR</span>
         <h2 className="ed-sec-title" id="sim-title">대한민국, 언제 5만 달러에 도달할까?</h2>
       </div></div>
+      <p className="income-intro">본편은 2027년의 환율을 바꿔 본다. 중기 기준은 {sim.base_year}년 세계은행 실적에서 출발해 매년 같은 성장률과 환율을 가정한다. 그 경로에서 처음 5만 달러에 닿는 해는 {baseline.reached_year}년이다. <a href="#income-sources" onClick={() => document.getElementById("income-sources")?.setAttribute("open","")}>2025년 두 소득 수치의 차이</a></p>
+      <div className="income-presets film-presets" role="group" aria-label="시나리오 선택">
+        <button type="button" aria-pressed={film} onClick={() => changeFilm(filmValues)}>본편 시나리오</button>
+        {presets.map((p) => <button type="button" key={p.id} aria-pressed={!film && p.id === preset?.id}
+          onClick={() => change({ ...view, params: p.params })}>{p.id === "baseline" ? "중기 기준 시나리오" : p.label}</button>)}
+      </div>
+      {film ? <FilmScenario value={filmValues} change={changeFilm} /> : <>
       <p className="income-intro">{sim.base_year}년 1인당 국민소득 {fmtUsd(sim.base_values.gni_pc_usd)}에서 출발해, 앞으로의 성장률과 환율을 바꾸며 목표 도달 시점을 살펴보세요.</p>
       <div className="income-modes" role="group" aria-label="시뮬레이터 모드">
         {modes.map(([mode, label]) => <button type="button" key={mode} aria-pressed={view.mode === mode}
@@ -140,10 +165,6 @@ function Simulator({ data }: { data: ArticleDataset }) {
       <div className="income-layout">
         <div className="income-controls">
           <h3>시나리오 설정</h3>
-          <div className="income-presets" role="group" aria-label="시나리오">
-            {presets.map((p) => <button type="button" key={p.id} aria-pressed={p.id === preset?.id}
-              onClick={() => change({ ...view, params: p.params })}>{p.label}</button>)}
-          </div>
           <p className="income-preset-note"><b>{preset?.source ?? "직접 설정한 분석 가정"}</b>
             {preset?.note ?? "입력한 값을 매년 유지하는 조건부 경로입니다."}
             {preset?.id === "weo" && <> <a href="https://www.imf.org/external/datamapper/NGDP_RPCH@WEO/KOR">IMF WEO 원자료</a></>}</p>
@@ -174,6 +195,7 @@ function Simulator({ data }: { data: ArticleDataset }) {
       </div>
       <ScenarioShare sim={sim} view={view} preset={preset?.label ?? "직접 설정"} reach={selected.reached_year}
         baseline={baseline.reached_year} baseFx={baseFx} />
+      </>}
       <a className="income-next" href="#illusion">다음 장 · 5만 달러의 착시 <span aria-hidden="true">→</span></a>
     </section>
   );

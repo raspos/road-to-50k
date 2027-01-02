@@ -122,6 +122,7 @@ export function readView(search: string, sim: SimConfig): ModelView {
 export function scenarioUrl(url: string, view: ModelView, clean = true) {
   const next = new URL(url);
   if (clean) next.search = "";
+  for (const key of ["rate","real","prices","pop","nfi","shock"]) next.searchParams.delete(key);
   next.searchParams.set("mode", view.mode);
   for (const v of variables) next.searchParams.set(v.slug, String(view.params[v.key]));
   if (view.mode === "reverse") {

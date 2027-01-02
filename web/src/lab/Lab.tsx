@@ -80,7 +80,7 @@ export default function Lab({ initial, onBack, paths, example, onContinue }:Prop
         {onContinue?<button className="lab-brand chapterNext" onClick={onContinue}>다음 장 재생</button>:<span className="lab-brand">databrew</span>}
       </div>
     </div>
-    <div className="lab-wrap lab-content" role="main" aria-label="5만 달러의 자격 데이터 탐색">
+    <div className="lab-wrap lab-content" role="main" aria-label="5만 달러의 조건 데이터 탐색">
       {error ? <div role="alert">
         <p>같은 시점의 관측 자료와 분석 자료를 불러올 수 없습니다.</p>
         <button className="lab-link" onClick={()=>{setError(false);setRetry(retry+1)}}>다시 불러오기</button>
