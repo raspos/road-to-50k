@@ -11,9 +11,8 @@ on:
         description: Run data review or publish the approved Pages mirror
         options: [data, pages]
         default: data
-  # The final FX review branch runs the same non-deploying verification build.
   push:
-    branches: [main, 'review/001-gpt-data', 'review/001-final-fx']
+    branches: [main, 'review/001-gpt-data']
 
 permissions:
   contents: read
