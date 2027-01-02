@@ -2909,7 +2909,8 @@ function sTrialDraw(t){
  once(id('sChartTitle'),'환율이 '+shockPct+'% 오르면 어떻게 될까?');
  const note=id('xShockNote');if(note)once(note,'환율 '+rateBefore+'원 → '+rateAfter+'원');
  const leg=id('sLegend').children;
- const gapLabel=sideOfLine(a[0])===0?'5만 달러와 같다.':Math.abs(gap)<.005?'5만 달러와 '+differenceText(gap)+' 차이다.':'5만 달러보다 '+differenceText(gap)+' '+(gap>0?'많다.':'적다.');
+ const gapAmount=Math.abs(gap)<.5?'1달러 미만':int(Math.abs(gap))+'달러';
+ const gapLabel=sideOfLine(a[0])===0?'5만 달러와 같다.':'5만 달러보다 '+gapAmount+' '+(gap>0?'많다.':'적다.');
  once(id('sGrowth'),'2027년 · '+gapLabel);
  leg[1].style.opacity=l;
  if(manual)for(const [key,k] of Object.entries(sixKeys)){
