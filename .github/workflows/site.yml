@@ -12,7 +12,7 @@ on:
         options: [data, pages]
         default: data
   push:
-    branches: [main, 'review/001-gpt-data']
+    branches: [main, 'review/001-gpt-data', 'review/001-final-fx']
 
 permissions:
   contents: read
