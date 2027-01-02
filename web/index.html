@@ -2774,7 +2774,7 @@ function sixCredit(t){
  if(t<336)return '한국은행 ECOS · 1인당 명목 국민총소득';
  if(t<341)return '웨이퍼 · AI 재현 / databrew';
  if(t<351)return '관세청 · 한국무역협회 K-stat　MTI 831';
- if(t>=358&&t<369)return '국회예산정책처 · 2020년 불변 구매력평가 기준';
+ if(t>=358&&t<369)return '국회예산정책처(2025) · OECD·한국생산성본부';
  if(t>=369&&t<389)return '세계은행 WDI · 경제활동인구조사';
  if(t>=389&&t<397)return '세계은행 WDI　|　항만 · Glenn Langhorst / Pexels';
  if(t>=397&&t<430)return t<407?'databrew 조건부 추산 · 정부 공식 전망 아님':'databrew 가정 실험 · 예측 아님';
@@ -3001,7 +3001,7 @@ function sixSheet(key){
   out=title('한 사람이 만들어 내는 부가가치')+'<p>2023년 취업자당 노동생산성을 구매력평가 기준으로 비교했다. 자료를 확보할 수 있는 OECD 회원국은 제조업 37개국, 서비스업 33개국이다. 각 산업의 OECD 평균을 100으로 환산했다. 100의 기준액이 달라 두 지수로 산업 간 절대 생산성을 비교할 수 없다.</p>'+
    compareTable(['취업자당','한국','OECD 평균','평균=100'],dSix.lab.map(([k,a,b])=>[k,int(a),int(b),dec(100*a/b,1)]))+
    '<p>2020년 불변 구매력평가 달러 기준이다. 근로시간이나 산업 구성에 따라 값이 달라질 수 있다. 환율·물가·인구 변화도 달러 기준 1인당 국민소득에 영향을 준다. 개인의 임금이나 숙련도와 구분해야 한다.</p>'+
-   src(sLink('https://www.nabo.go.kr/board/file/down.do?fid=33318971#page=52','국회예산정책처 · 표 Ⅱ-10, Ⅱ-11'))+go('work6','일하는 사람의 수는 어떻게 변했을까');
+   src(links([['https://www.nabo.go.kr/board/file/down.do?fid=33318971#page=52','국회예산정책처(2025) · 표 Ⅱ-10·Ⅱ-11'],['https://www.kpc.or.kr/PTWHP004_press_view.do?hrknpno=25867&nbno=4&npno=25867','한국생산성본부(2025.9.16)']]))+go('work6','일하는 사람의 수는 어떻게 변했을까');
  }else if(key==='work6'){
   out=title('두 선이 엇갈린 이유')+'<p>2018~2025년 15~64세 인구는 166만 8,415명 줄었지만 총인구는 9만 9,506명 늘었다. 15세 이상 연평균 취업자는 194만 7천 명 증가했다. 두 통계의 연령 범위가 다르다. 취업자 증가분 전부가 65세 이상에서 나왔다는 뜻은 아니다.</p>'+
    compareTable(['단위 만 명','총인구','15~64세','취업자'],dSix.age.map((a,i)=>[2018+i,...[dSix.pop[i],a,dSix.jobs[i]].map(n=>dec(n/1e4,1))]))+
